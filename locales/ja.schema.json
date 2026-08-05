@@ -37,6 +37,14 @@
           "links_html": {
             "label": "左サイドバー用カスタムリンクリスト HTML",
             "info": "HTML タグと限定的な Tailwind CSS スタイルに対応"
+          },
+          "home_help_title": {
+            "label": "フッターヘルプのタイトル",
+            "default": "まだご不明点がありますか？"
+          },
+          "home_help_description": {
+            "label": "フッターヘルプの説明",
+            "default": "お探しのドキュメントが見つかりませんか？フィードバックをお送りください。"
           }
         }
       },
@@ -81,14 +89,6 @@
           },
           "home_show_recommended": {
             "label": "おすすめリストを表示"
-          },
-          "home_help_title": {
-            "label": "フッターお問い合わせ見出し",
-            "default": "まだ疑問がありますか？"
-          },
-          "home_help_description": {
-            "label": "フッターお問い合わせ説明",
-            "default": "欲しいドキュメントが見つかりませんか？フィードバックでナレッジベースの改善にご協力ください。"
           }
         }
       },
@@ -130,14 +130,6 @@
           },
           "home_show_recommended": {
             "label": "おすすめセクションを表示"
-          },
-          "home_help_title": {
-            "label": "ヘルプ見出し",
-            "default": "お探しの情報が見つかりませんか？"
-          },
-          "home_help_description": {
-            "label": "ヘルプ説明",
-            "default": "抜け、不明瞭な表現、新しいドキュメントの提案があればフィードバックを—一緒にナレッジベースを改善しましょう。"
           }
         }
       },
@@ -183,14 +175,6 @@
           },
           "home_show_recommended": {
             "label": "おすすめを表示"
-          },
-          "home_help_title": {
-            "label": "ヘルプ見出し",
-            "default": "お探しの情報が見つかりませんか？"
-          },
-          "home_help_description": {
-            "label": "ヘルプ説明",
-            "default": "抜け、不明瞭な表現、新しいドキュメントの提案があればフィードバックを—一緒にナレッジベースを改善しましょう。"
           }
         }
       }

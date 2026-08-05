@@ -1,0 +1,29 @@
+{% comment %}
+  Shared home help / feedback CTA banner + modal.
+  Shown when site feedback plugin is enabled.
+  Title/description from page.settings.home_help_title / home_help_description.
+  @param page {Object} required (index page)
+{% endcomment %}
+{% if site.settings.feedback_enabled %}
+  {% assign help_title = page.settings.home_help_title %}
+  {% assign help_desc = page.settings.home_help_description %}
+
+  <section class="rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5 px-6 py-8 text-center">
+    {% if help_title != blank %}
+      <h3 class="mb-2 text-lg font-bold text-base-content">{{ help_title }}</h3>
+    {% endif %}
+    {% if help_desc != blank %}
+      <p class="mx-auto mb-5 max-w-lg text-sm leading-relaxed text-base-content/65">{{ help_desc }}</p>
+    {% endif %}
+    <button
+      type="button"
+      class="btn btn-primary btn-sm rounded-lg px-5"
+      onclick="document.getElementById('home-feedback-modal')?.showModal()"
+    >
+      <i class="ri-feedback-line text-base" aria-hidden="true"></i>
+      {{ 'snippets.home.feedback_btn' | t: '在线反馈' }}
+    </button>
+  </section>
+
+  {% render 'index/home_feedback_modal', page: page %}
+{% endif %}

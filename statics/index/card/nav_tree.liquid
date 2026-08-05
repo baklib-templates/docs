@@ -5,7 +5,12 @@
 <turbo-frame id="index_card_nav_tree_frame_{{ parent_path | replace: '/', '_' }}" class='w-full'>
   {% assign page1 = site.pages[parent_path] %}
   {% assign nav_tree = page1 | nav_tree: 2, include_settings: 'icon' %}
-  {% assign depth = params.depth | presence | default: page1.depth %}
+  {% assign depth = params.depth | presence | default: 1 %}
 
-  {% render 'index/card/nav_tree', nav_tree: nav_tree, depth: depth, current_path: current_path %}
+  {% render 'index/card/nav_tree',
+    nav_tree: nav_tree,
+    depth: depth,
+    current_path: current_path,
+    parent_path: parent_path
+  %}
 </turbo-frame>

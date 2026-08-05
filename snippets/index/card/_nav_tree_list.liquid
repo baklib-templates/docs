@@ -10,11 +10,11 @@
             href="{{ item.path }}"
             data-turbo-frame="main-content-frame"
             data-turbo-action="advance"
-            class="flex min-w-0 items-center gap-2.5 pl-3 text-sm font-semibold line-clamp-1 rounded-lg py-1.5 transition-colors outline-offset-[-1px]"
-            :class="channelPathActive('{{ item.path }}', 0, true) ? 'text-primary' : 'texs-base-content hover:bg-base-200/60'"
+            class="flex min-w-0 items-center gap-2.5 px-1 text-sm font-semibold line-clamp-1 rounded-lg py-1.5 transition-colors outline-offset-[-1px]"
+            :class="channelPathActive('{{ item.path }}', 0, true) ? 'text-primary' : 'text-base-content hover:bg-base-200/60'"
           >{{ item.link_text }}</a>
           {% assign child_page = site.pages[item.path] %}
-          {% render 'index/card/nav_tree_switch', page: child_page, current_path: current_path %}
+          {% render 'index/card/nav_tree_switch', page: child_page, current_path: current_path, depth: 1 %}
         </div>
       {% else %}
         <a

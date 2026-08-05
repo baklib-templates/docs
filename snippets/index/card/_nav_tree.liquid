@@ -25,7 +25,8 @@
         data-title="{{link_text}}"
       >
         <a
-          class="group/minilink flex min-w-0 flex-1 items-start gap-x-3 rounded-xl px-3 py-1.5 text-left outline-offset-[-1px] text-base-content/80 hover:text-base-content"
+          class="group/minilink flex min-w-0 flex-1 items-start gap-x-3 rounded-xl py-1.5 pr-3 text-left outline-offset-[-1px] text-base-content/80 hover:text-base-content"
+          style="padding-left: calc(1rem + {{depth}} * 0.75rem)"
           href="{{path}}"
           data-turbo-frame="main-content-frame"
           data-turbo-action="advance"
@@ -70,7 +71,8 @@
         data-title="{{link_text}}"
       >
         <a
-          class="group flex min-w-0 flex-1 cursor-pointer items-start gap-x-3 rounded-xl px-3 py-1.5 text-left w-full outline-offset-[-1px] text-base-content/80"
+          class="group flex min-w-0 flex-1 cursor-pointer items-start gap-x-3 rounded-xl py-1.5 pr-3 text-left w-full outline-offset-[-1px] text-base-content/80"
+          style="padding-left: calc(1rem + {{depth}} * 0.75rem)"
           href="{{path}}"
           data-turbo-frame="main-content-frame"
           data-turbo-action="advance"

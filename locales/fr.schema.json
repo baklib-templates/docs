@@ -37,6 +37,14 @@
           "links_html": {
             "label": "HTML de liste de liens personnalisée (barre latérale gauche)",
             "info": "Prend en charge les balises HTML et un sous-ensemble de styles Tailwind CSS"
+          },
+          "home_help_title": {
+            "label": "Titre de la bannière d’aide",
+            "default": "Encore des questions ?"
+          },
+          "home_help_description": {
+            "label": "Description de la bannière d’aide",
+            "default": "Vous ne trouvez pas la doc ? Envoyez un retour pour nous aider à améliorer la base de connaissances."
           }
         }
       },
@@ -81,14 +89,6 @@
           },
           "home_show_recommended": {
             "label": "Afficher la liste recommandée"
-          },
-          "home_help_title": {
-            "label": "Titre d’aide en bas de page",
-            "default": "Encore des questions ?"
-          },
-          "home_help_description": {
-            "label": "Description d’aide en bas de page",
-            "default": "Document introuvable ? Envoyez un retour pour améliorer la base de connaissances."
           }
         }
       },
@@ -130,14 +130,6 @@
           },
           "home_show_recommended": {
             "label": "Afficher la section recommandations"
-          },
-          "home_help_title": {
-            "label": "Titre section aide",
-            "default": "Vous ne trouvez pas ce qu’il vous faut ?"
-          },
-          "home_help_description": {
-            "label": "Description section aide",
-            "default": "Lacune, formulation floue ou idée de nouveau doc ? Envoyez un retour à tout moment."
           }
         }
       },
@@ -183,14 +175,6 @@
           },
           "home_show_recommended": {
             "label": "Afficher les recommandations"
-          },
-          "home_help_title": {
-            "label": "Titre section aide",
-            "default": "Vous ne trouvez pas ce qu’il vous faut ?"
-          },
-          "home_help_description": {
-            "label": "Description section aide",
-            "default": "Un manque, une formulation floue ou une idée de doc ? Envoyez un retour—améliorons la base de connaissances ensemble."
           }
         }
       }

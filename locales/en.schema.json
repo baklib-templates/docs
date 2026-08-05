@@ -37,6 +37,14 @@
           "links_html": {
             "label": "Custom link list HTML (left sidebar)",
             "info": "Supports HTML tags and limited Tailwind CSS styles"
+          },
+          "home_help_title": {
+            "label": "Help banner title",
+            "default": "Still have questions?"
+          },
+          "home_help_description": {
+            "label": "Help banner description",
+            "default": "Can't find what you need? Send feedback to help us improve the docs."
           }
         }
       },
@@ -81,14 +89,6 @@
           },
           "home_show_recommended": {
             "label": "Show recommended reading list"
-          },
-          "home_help_title": {
-            "label": "Footer help title",
-            "default": "Still have questions?"
-          },
-          "home_help_description": {
-            "label": "Footer help description",
-            "default": "Can't find the doc you need? Send feedback to help us improve the knowledge base."
           }
         }
       },
@@ -130,14 +130,6 @@
           },
           "home_show_recommended": {
             "label": "Show recommended section"
-          },
-          "home_help_title": {
-            "label": "Help section title",
-            "default": "Can't find what you need?"
-          },
-          "home_help_description": {
-            "label": "Help section description",
-            "default": "Found a gap, unclear wording, or an idea for new docs? Send feedback anytime."
           }
         }
       },
@@ -183,14 +175,6 @@
           },
           "home_show_recommended": {
             "label": "Show recommended section"
-          },
-          "home_help_title": {
-            "label": "Help section title",
-            "default": "Can’t find what you need?"
-          },
-          "home_help_description": {
-            "label": "Help section description",
-            "default": "Spot a gap, unclear wording, or an idea for new docs? Send feedback—we’ll improve the knowledge base together."
           }
         }
       }

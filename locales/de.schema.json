@@ -37,6 +37,14 @@
           "links_html": {
             "label": "Benutzerdefinierte Linkliste HTML (linke Seitenleiste)",
             "info": "Unterstützt HTML-Tags und begrenzte Tailwind-CSS-Stile"
+          },
+          "home_help_title": {
+            "label": "Titel des Hilfe-Banners",
+            "default": "Noch Fragen?"
+          },
+          "home_help_description": {
+            "label": "Beschreibung des Hilfe-Banners",
+            "default": "Dokumentation nicht gefunden? Senden Sie Feedback, damit wir die Wissensdatenbank verbessern können."
           }
         }
       },
@@ -81,14 +89,6 @@
           },
           "home_show_recommended": {
             "label": "Empfohlene Liste anzeigen"
-          },
-          "home_help_title": {
-            "label": "Hilfe-Titel unten",
-            "default": "Noch Fragen?"
-          },
-          "home_help_description": {
-            "label": "Hilfe-Beschreibung unten",
-            "default": "Dokument nicht gefunden? Feedback senden, um die Wissensdatenbank zu verbessern."
           }
         }
       },
@@ -130,14 +130,6 @@
           },
           "home_show_recommended": {
             "label": "Empfehlungsbereich anzeigen"
-          },
-          "home_help_title": {
-            "label": "Hilfe-Titel",
-            "default": "Nicht gefunden, was Sie brauchen?"
-          },
-          "home_help_description": {
-            "label": "Hilfe-Beschreibung",
-            "default": "Lücke, unklare Formulierung oder Idee für neue Docs? Jederzeit Feedback senden."
           }
         }
       },
@@ -183,14 +175,6 @@
           },
           "home_show_recommended": {
             "label": "Empfehlungen anzeigen"
-          },
-          "home_help_title": {
-            "label": "Titel Hilfebereich",
-            "default": "Nicht gefunden, was Sie brauchen?"
-          },
-          "home_help_description": {
-            "label": "Beschreibung Hilfebereich",
-            "default": "Lücke, unklare Formulierung oder Idee für neue Docs? Feedback senden—gemeinsam verbessern wir die Wissensbasis."
           }
         }
       }

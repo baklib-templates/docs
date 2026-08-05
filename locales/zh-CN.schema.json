@@ -37,6 +37,14 @@
           "links_html": {
             "label": "页面左侧自定义链接列表 HTML 代码",
             "info": "支持 HTML 标签和有限的 Tailwind CSS 样式代码"
+          },
+          "home_help_title": {
+            "label": "底部求助标题",
+            "default": "还有疑问？"
+          },
+          "home_help_description": {
+            "label": "底部求助说明",
+            "default": "没找到想要的文档？欢迎提交反馈，帮助我们改进知识库。"
           }
         }
       },
@@ -81,14 +89,6 @@
           },
           "home_show_recommended": {
             "label": "显示推荐阅读列表"
-          },
-          "home_help_title": {
-            "label": "底部求助标题",
-            "default": "还有疑问？"
-          },
-          "home_help_description": {
-            "label": "底部求助说明",
-            "default": "没找到想要的文档？欢迎提交反馈，帮助我们改进知识库。"
           }
         }
       },
@@ -130,14 +130,6 @@
           },
           "home_show_recommended": {
             "label": "显示推荐内容板块"
-          },
-          "home_help_title": {
-            "label": "底部求助标题",
-            "default": "没有找到需要的资料？"
-          },
-          "home_help_description": {
-            "label": "底部求助说明",
-            "default": "如果您发现了文档内容遗漏、描述含糊或者有新的文档贡献想法，欢迎随时发起反馈。"
           }
         }
       },
@@ -183,14 +175,6 @@
           },
           "home_show_recommended": {
             "label": "显示推荐内容区块"
-          },
-          "home_help_title": {
-            "label": "底部帮助区标题",
-            "default": "没有找到需要的资料？"
-          },
-          "home_help_description": {
-            "label": "底部帮助区描述",
-            "default": "如果您发现了文档内容遗漏、描述含糊或者有新的文档贡献想法，欢迎随时发起反馈，共建知识库。"
           }
         }
       }

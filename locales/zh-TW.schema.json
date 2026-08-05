@@ -23,6 +23,14 @@
           "links_html": {
             "label": "頁面左側自訂連結列表 HTML 程式碼",
             "info": "支援 HTML 標籤與有限的 Tailwind CSS 樣式程式碼"
+          },
+          "home_help_title": {
+            "label": "底部求助標題",
+            "default": "還有疑問？"
+          },
+          "home_help_description": {
+            "label": "底部求助說明",
+            "default": "沒找到想要的文件？歡迎提交回饋，幫助我們改進知識庫。"
           }
         }
       },
@@ -67,14 +75,6 @@
           },
           "home_show_recommended": {
             "label": "顯示推薦閱讀列表"
-          },
-          "home_help_title": {
-            "label": "底部求助標題",
-            "default": "還有疑問？"
-          },
-          "home_help_description": {
-            "label": "底部求助說明",
-            "default": "沒找到想要的文件？歡迎提交回饋，幫助我們改進知識庫。"
           }
         }
       },
@@ -116,14 +116,6 @@
           },
           "home_show_recommended": {
             "label": "顯示推薦內容區塊"
-          },
-          "home_help_title": {
-            "label": "底部求助標題",
-            "default": "沒有找到需要的資料？"
-          },
-          "home_help_description": {
-            "label": "底部求助說明",
-            "default": "如果您發現了文件內容遺漏、描述含糊或者有新的文件貢獻想法，歡迎隨時發起回饋。"
           }
         }
       },
@@ -169,14 +161,6 @@
           },
           "home_show_recommended": {
             "label": "顯示推薦內容區塊"
-          },
-          "home_help_title": {
-            "label": "底部幫助區標題",
-            "default": "沒有找到需要的資料？"
-          },
-          "home_help_description": {
-            "label": "底部幫助區描述",
-            "default": "如果您發現了文件內容遺漏、描述含糊或者有新的文件貢獻想法，歡迎隨時發起反饋，共建知識庫。"
           }
         }
       }

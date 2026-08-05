@@ -23,6 +23,14 @@
           "links_html": {
             "label": "왼쪽 사이드바 사용자 지정 링크 목록 HTML",
             "info": "HTML 태그 및 제한된 Tailwind CSS 스타일 지원"
+          },
+          "home_help_title": {
+            "label": "하단 도움말 제목",
+            "default": "아직 궁금한 점이 있나요?"
+          },
+          "home_help_description": {
+            "label": "하단 도움말 설명",
+            "default": "원하는 문서를 찾지 못하셨나요? 피드백을 보내 지식베이스 개선에 참여해 주세요."
           }
         }
       },
@@ -67,14 +75,6 @@
           },
           "home_show_recommended": {
             "label": "추천 목록 표시"
-          },
-          "home_help_title": {
-            "label": "하단 도움말 제목",
-            "default": "아직 궁금한 점이 있으신가요?"
-          },
-          "home_help_description": {
-            "label": "하단 도움말 설명",
-            "default": "원하는 문서를 찾지 못하셨나요? 피드백으로 지식 베이스 개선에 참여해 주세요."
           }
         }
       },
@@ -116,14 +116,6 @@
           },
           "home_show_recommended": {
             "label": "추천 섹션 표시"
-          },
-          "home_help_title": {
-            "label": "도움말 제목",
-            "default": "원하는 자료를 찾지 못하셨나요?"
-          },
-          "home_help_description": {
-            "label": "도움말 설명",
-            "default": "누락, 불명확한 설명, 새 문서 아이디어가 있으면 피드백을 보내 주세요."
           }
         }
       },
@@ -169,14 +161,6 @@
           },
           "home_show_recommended": {
             "label": "추천 표시"
-          },
-          "home_help_title": {
-            "label": "도움말 제목",
-            "default": "원하는 자료를 찾지 못하셨나요?"
-          },
-          "home_help_description": {
-            "label": "도움말 설명",
-            "default": "누락, 불명확한 설명, 새 문서 아이디어가 있으면 피드백을 보내 주세요—함께 지식 베이스를 개선합니다."
           }
         }
       }
