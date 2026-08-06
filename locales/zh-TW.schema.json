@@ -168,6 +168,18 @@
     "page": {
       "description": "內容頁面模板",
       "settings": {
+        "custom_section_header": {
+          "content": "頁面自訂部分"
+        },
+        "custom_section_paragraph": {
+          "content": "以下欄位為頁面自訂欄位，可透過低代碼定制"
+        },
+        "kb_sync_section_header": {
+          "content": "知識庫同步部分"
+        },
+        "kb_sync_section_paragraph": {
+          "content": "以下內容同步自知識庫，無須更改"
+        },
         "show_list": {
           "label": "是否顯示下級頁面列表",
           "info": "如果勾選，將會在頁面底部顯示下級頁面列表"
@@ -205,15 +217,6 @@
         "label": "Logo 圖片",
         "info": "若設置了logo，則頁頭顯示 logo，否則顯示：網站圖標+站點名稱"
       },
-      "company_name": {
-        "label": "公司名稱",
-        "default": "Baklib.cn",
-        "info": "顯示在頁面底部頁腳位置"
-      },
-      "copyright_info": {
-        "label": "備案/版權信息",
-        "default": "蜀ICP備xxxx號"
-      },
       "screen_width": {
         "label": "頁面寬度",
         "choices": {
@@ -228,6 +231,10 @@
       },
       "right_sidebar_width": {
         "label": "右側邊欄寬度(詳細頁面中)"
+      },
+      "enable_ai_chat_search": {
+        "label": "啟用 AI Chat 搜尋",
+        "info": "開啟後，前台顯示 AI 助手入口與對話框；取消勾選則隱藏相關按鈕與引導。仍需站點已開通 AI 搜尋能力。"
       },
       "ai_search_completed_text": {
         "label": "AI回答結束語",
@@ -282,8 +289,8 @@
       },
       "footer_menu_html": {
         "label": "底部區域插入 HTML 代碼(footer 內，footer_menu_html)",
-        "info": "支持HTML標籤和有限的TailwindCSS樣式代碼",
-        "placeholder": "通常在這裡插入公司其他網站的外部導航連結、友情連結、SEO 優化連結等"
+        "info": "頁腳全部內容由此填充（導航、版權、備案等）。支持 HTML 標籤和有限的 TailwindCSS 樣式",
+        "placeholder": "通常在這裡插入頁腳導航、友情連結、版權與備案信息等"
       }
     }
   },

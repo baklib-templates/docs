@@ -158,7 +158,8 @@
       "title": "Dokumentation durchsuchen",
       "placeholder": "Dokumente, Guides und APIs suchen…",
       "results_for": "Ergebnisse für",
-      "back_home": "Zur Dokumentations-Startseite"
+      "back_home": "Zur Dokumentations-Startseite",
+      "view_more": "Weitere Ergebnisse anzeigen"
     },
     "page": {
       "copy_success": "Link kopiert",

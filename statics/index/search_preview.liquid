@@ -1,7 +1,10 @@
 {% layout none %}
+{% comment %} Shared search modal preview for Card / Classic / Tree layouts. {% endcomment %}
 {% assign q = params.q | strip %}
 {% assign empty_message = "templates.search.no_results" | t: "没有找到相关结果" %}
 {% assign featured_label = "templates.search.featured_label" | t: "精选" %}
+{% assign view_more_label = "templates.search.view_more" | t: "查看更多结果" %}
+{% assign idx = 0 %}
 <turbo-frame id="search_preview_frame">
   {% if q == blank %}
   {% else %}
@@ -24,6 +27,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" />
           </svg>
         </a>
+        {% assign idx = idx | plus: 1 %}
       {% endfor %}
 
       {% paginate_tag search.pages, as: 'items', per: 6, page: 1 %}
@@ -60,11 +64,24 @@
           </a>
           {% assign idx = idx | plus: 1 %}
         {% else %}
-          <div class="rounded-xl border border-dashed border-base-300 bg-base-200/30 px-4 py-8 text-center text-sm text-base-content/60">
-            {{ empty_message }}
-          </div>
+          {% if search.extends.size == 0 %}
+            <div class="rounded-xl border border-dashed border-base-300 bg-base-200/30 px-4 py-8 text-center text-sm text-base-content/60">
+              {{ empty_message }}
+            </div>
+          {% endif %}
         {% endfor %}
       {% endpaginate_tag %}
     {% endsearch %}
+
+    <a
+      href="{{ site.search_path }}?q={{ q | url_encode }}"
+      data-turbo-frame="_top"
+      data-search-item
+      data-index="{{ idx }}"
+      class="search-modal__row group mt-1 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-base-300/80 px-2.5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-primary/10"
+    >
+      <span>{{ view_more_label }}</span>
+      <i class="ri-arrow-right-line text-base leading-none transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+    </a>
   {% endif %}
 </turbo-frame>

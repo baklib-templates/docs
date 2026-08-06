@@ -158,7 +158,8 @@
       "title": "문서 검색",
       "placeholder": "문서, 가이드 및 API 검색…",
       "results_for": "검색 결과",
-      "back_home": "문서 홈으로 돌아가기"
+      "back_home": "문서 홈으로 돌아가기",
+      "view_more": "더 많은 결과 보기"
     },
     "page": {
       "copy_success": "링크가 복사되었습니다",

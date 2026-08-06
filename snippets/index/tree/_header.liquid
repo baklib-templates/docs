@@ -37,14 +37,16 @@
         <span class="sr-only">{{ 'search.placeholder' | t: '搜索...' }}</span>
         <i class="ri-search-line text-base leading-none" aria-hidden="true"></i>
       </button>
-      <button
-        type="button"
-        class="btn btn-ghost btn-sm btn-square text-base-content/60"
-        @click="toggleAiAssistant()"
-        aria-label="{{ 'snippets.header.ask_ai' | t: '问 AI' }}"
-      >
-        <i class="ri-sparkling-2-line text-base leading-none text-primary" aria-hidden="true"></i>
-      </button>
+      {% if site.ai_search_enabled? and site.settings.enable_ai_chat_search %}
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm btn-square text-base-content/60"
+          @click="toggleAiAssistant()"
+          aria-label="{{ 'snippets.header.ask_ai' | t: '问 AI' }}"
+        >
+          <i class="ri-sparkling-2-line text-base leading-none text-primary" aria-hidden="true"></i>
+        </button>
+      {% endif %}
 
       {% assign header_menu_html = site.settings.header_menu_html | presence %}
       {% if header_menu_html %}

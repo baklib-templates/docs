@@ -158,7 +158,8 @@
       "title": "搜尋文件",
       "placeholder": "搜尋文件、指南與 API…",
       "results_for": "搜尋結果",
-      "back_home": "返回文件首頁"
+      "back_home": "返回文件首頁",
+      "view_more": "查看更多結果"
     },
     "page": {
       "copy_success": "連結已複製",

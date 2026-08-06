@@ -182,6 +182,18 @@
     "page": {
       "description": "Content page template",
       "settings": {
+        "custom_section_header": {
+          "content": "Page customization"
+        },
+        "custom_section_paragraph": {
+          "content": "The following fields are page-specific and can be customized via low-code"
+        },
+        "kb_sync_section_header": {
+          "content": "Knowledge base sync"
+        },
+        "kb_sync_section_paragraph": {
+          "content": "The following content is synced from the knowledge base and does not need to be edited"
+        },
         "show_list": {
           "label": "Show Sub-page List",
           "info": "If checked, the sub-page list will be displayed on the page"
@@ -219,15 +231,6 @@
         "label": "Logo Image",
         "info": "If logo is set, it will be displayed in header, otherwise: website icon + site name"
       },
-      "company_name": {
-        "label": "Company Name",
-        "default": "Baklib.cn",
-        "info": "Displayed in footer position at bottom of page"
-      },
-      "copyright_info": {
-        "label": "ICP/Copyright Information",
-        "default": "ICP xxxxxx"
-      },
       "screen_width": {
         "label": "Screen Width",
         "choices": {
@@ -242,6 +245,10 @@
       },
       "right_sidebar_width": {
         "label": "Right Sidebar Width (in detail pages)"
+      },
+      "enable_ai_chat_search": {
+        "label": "Enable AI Chat Search",
+        "info": "When enabled, the site shows AI assistant entry points and the chat panel. Uncheck to hide them. The site must still have AI search capability enabled."
       },
       "ai_search_completed_text": {
         "label": "AI Completion Text",
@@ -296,8 +303,8 @@
       },
       "footer_menu_html": {
         "label": "Insert HTML code in bottom area (inside footer, footer_menu_html)",
-        "info": "Supports HTML tags and limited TailwindCSS style code",
-        "placeholder": "Usually used to insert external navigation links, friendly links, SEO optimization links to company's other websites"
+        "info": "The entire footer content (nav, copyright, ICP, etc.). Supports HTML and limited TailwindCSS.",
+        "placeholder": "Usually used for footer nav, friendly links, copyright and ICP notice"
       }
     }
   },

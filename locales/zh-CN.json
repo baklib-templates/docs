@@ -164,7 +164,8 @@
       "title": "搜索文档",
       "placeholder": "搜索文档、指南与 API…",
       "results_for": "搜索结果",
-      "back_home": "返回文档首页"
+      "back_home": "返回文档首页",
+      "view_more": "查看更多结果"
     },
     "page": {
       "copy_success": "链接已复制",

@@ -182,6 +182,18 @@
     "page": {
       "description": "コンテンツページテンプレート",
       "settings": {
+        "custom_section_header": {
+          "content": "ページカスタム部分"
+        },
+        "custom_section_paragraph": {
+          "content": "以下はページ固有のフィールドです。ローコードでカスタマイズできます"
+        },
+        "kb_sync_section_header": {
+          "content": "ナレッジベース同期部分"
+        },
+        "kb_sync_section_paragraph": {
+          "content": "以下はナレッジベースから同期された内容です。変更不要です"
+        },
         "show_list": {
           "label": "リストページを表示",
           "info": "リストページは、現在のセクションのサブページをリスト形式で表示します"
@@ -219,15 +231,6 @@
         "label": "ロゴ画像",
         "info": "ロゴが設定されている場合、ヘッダーに表示されます。それ以外の場合は：サイトアイコン+サイト名"
       },
-      "company_name": {
-        "label": "会社名",
-        "default": "Baklib.cn",
-        "info": "フッターに表示"
-      },
-      "copyright_info": {
-        "label": "著作権情報",
-        "default": "ICP xxxxx"
-      },
       "screen_width": {
         "label": "画面幅",
         "choices": {
@@ -242,6 +245,10 @@
       },
       "right_sidebar_width": {
         "label": "右サイドバー幅（詳細ページ）"
+      },
+      "enable_ai_chat_search": {
+        "label": "AI Chat 検索を有効にする",
+        "info": "有効にすると AI アシスタントの入口とチャットパネルが表示されます。オフにすると非表示になります。サイト側の AI 検索機能も有効である必要があります。"
       },
       "ai_search_completed_text": {
         "label": "AI回答終了文",

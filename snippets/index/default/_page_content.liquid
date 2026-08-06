@@ -84,5 +84,7 @@
     {% render 'index/default/page_pager', page: page %}
   </div>
 
-  {% render 'index/page_ai_input' %}
+  {% if site.ai_search_enabled? and site.settings.enable_ai_chat_search %}
+    {% render 'index/page_ai_input' %}
+  {% endif %}
 </article>

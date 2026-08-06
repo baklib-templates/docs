@@ -158,7 +158,8 @@
       "title": "ドキュメントを検索",
       "placeholder": "ドキュメント、ガイド、API を検索…",
       "results_for": "検索結果",
-      "back_home": "ドキュメントホームへ戻る"
+      "back_home": "ドキュメントホームへ戻る",
+      "view_more": "さらに結果を見る"
     },
     "page": {
       "copy_success": "リンクをコピーしました",

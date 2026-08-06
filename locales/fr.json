@@ -158,7 +158,8 @@
       "title": "Rechercher dans la doc",
       "placeholder": "Rechercher docs, guides et API…",
       "results_for": "Résultats pour",
-      "back_home": "Retour à l’accueil de la doc"
+      "back_home": "Retour à l’accueil de la doc",
+      "view_more": "Voir plus de résultats"
     },
     "page": {
       "copy_success": "Lien copié",

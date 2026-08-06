@@ -164,7 +164,8 @@
       "title": "Search docs",
       "placeholder": "Search docs, guides, and APIs…",
       "results_for": "Results for",
-      "back_home": "Back to docs home"
+      "back_home": "Back to docs home",
+      "view_more": "View more results"
     },
     "page": {
       "copy_success": "Link copied",

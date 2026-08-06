@@ -4,18 +4,24 @@
 {% unless current_root_channel %}
   {% assign current_root_channel = index_page.children_in_list | first %}
 {% endunless %}
-{% assign ai_reading_text = "ai.reading" | t: "正在阅读文档…" | presence %}
-{% assign ai_thinking_text = "ai.thinking" | t: "" | presence %}
-{% unless ai_thinking_text %}{% assign ai_thinking_text = "ai.thinking_status" | t: "AI 正在思考..." %}{% endunless %}
-{% assign ai_network_error = "ai.network_error" | t: "网络错误，请重试" | presence %}
-{% assign ai_timeout_error = "ai.timeout_error" | t: "响应超时，请重试" | presence %}
-{% assign ai_copy_success = "ai.copy_success" | t: "已复制" | presence %}
-{% assign ai_copy_error = "ai.copy_error" | t: "复制失败" | presence %}
-{% assign search_ask_ai_message_tpl = "search.ask_ai_message" | t: "请介绍一下「%{query}」" %}
-{% assign ai_completed_text = site.settings.ai_search_completed_text | presence %}
-{% unless ai_completed_text %}
-  {% assign ai_completed_text = "ai.completed" | t: "AI 回答完毕." | presence %}
-{% endunless %}
+{% assign show_ai_chat = false %}
+{% if site.ai_search_enabled? and site.settings.enable_ai_chat_search %}
+  {% assign show_ai_chat = true %}
+{% endif %}
+{% if show_ai_chat %}
+  {% assign ai_reading_text = "ai.reading" | t: "正在阅读文档…" | presence %}
+  {% assign ai_thinking_text = "ai.thinking" | t: "" | presence %}
+  {% unless ai_thinking_text %}{% assign ai_thinking_text = "ai.thinking_status" | t: "AI 正在思考..." %}{% endunless %}
+  {% assign ai_network_error = "ai.network_error" | t: "网络错误，请重试" | presence %}
+  {% assign ai_timeout_error = "ai.timeout_error" | t: "响应超时，请重试" | presence %}
+  {% assign ai_copy_success = "ai.copy_success" | t: "已复制" | presence %}
+  {% assign ai_copy_error = "ai.copy_error" | t: "复制失败" | presence %}
+  {% assign search_ask_ai_message_tpl = "search.ask_ai_message" | t: "请介绍一下「%{query}」" %}
+  {% assign ai_completed_text = site.settings.ai_search_completed_text | presence %}
+  {% unless ai_completed_text %}
+    {% assign ai_completed_text = "ai.completed" | t: "AI 回答完毕." | presence %}
+  {% endunless %}
+{% endif %}
 
 {% comment %} 指定首页路由时，由哪个页面渲染首页内容 {% endcomment %}
 {% assign base_page = page %}
@@ -28,21 +34,23 @@
 {% endif %}
 
 <div
-  data-controller="header-search ai-search"
-  data-action="ai-send@window->ai-search#sendFromWindow"
+  data-controller="header-search{% if show_ai_chat %} ai-search{% endif %}"
+  {% if show_ai_chat %}data-action="ai-send@window->ai-search#sendFromWindow"{% endif %}
   data-header-search-search-url-value="{{ site.search_path }}"
-  data-header-search-preview-url-value="{{ statics['index/tree/search_preview'] }}"
-  data-header-search-ask-ai-message-template-value="{{ search_ask_ai_message_tpl | escape }}"
-  data-ai-search-url-value="{{ site.index_path }}-/ai-search-completion"
-  data-ai-search-chats-url-value="{{ site.index_path }}-/ai_chats"
-  data-ai-search-timeout-value="60"
-  data-ai-search-messages-value='{"thinking":"{{ ai_thinking_text | escape }}","reading":"{{ ai_reading_text | escape }}","thinking_status":"{{ ai_thinking_text | escape }}","completed":"{{ ai_completed_text | escape }}","network_error":"{{ ai_network_error | escape }}","timeout_error":"{{ ai_timeout_error | escape }}","copy_success":"{{ ai_copy_success | escape }}","copy_error":"{{ ai_copy_error | escape }}"}'
-  data-ai-search-query-value='{"path":"{{ page.path | escape }}"}'
+  data-header-search-preview-url-value="{{ statics['index/search_preview'] }}"
+  {% if show_ai_chat %}
+    data-header-search-ask-ai-message-template-value="{{ search_ask_ai_message_tpl | escape }}"
+    data-ai-search-url-value="{{ site.index_path }}-/ai-search-completion"
+    data-ai-search-chats-url-value="{{ site.index_path }}-/ai_chats"
+    data-ai-search-timeout-value="60"
+    data-ai-search-messages-value='{"thinking":"{{ ai_thinking_text | escape }}","reading":"{{ ai_reading_text | escape }}","thinking_status":"{{ ai_thinking_text | escape }}","completed":"{{ ai_completed_text | escape }}","network_error":"{{ ai_network_error | escape }}","timeout_error":"{{ ai_timeout_error | escape }}","copy_success":"{{ ai_copy_success | escape }}","copy_error":"{{ ai_copy_error | escape }}"}'
+    data-ai-search-query-value='{"path":"{{ page.path | escape }}"}'
+  {% endif %}
   class="flex flex-grow relative bg-base-100 text-base-content"
   x-data="{
     docTab: 'guides',
     isAtBottom: false,
-    isAiOpen: localStorage.getItem('styleTwoIsAiOpen') === 'true',
+    isAiOpen: {% if show_ai_chat %}localStorage.getItem('styleTwoIsAiOpen') === 'true'{% else %}false{% endif %},
     aiSidebarWidth: 350,
     aiSidebarMinWidth: 350,
     aiSidebarMaxWidth: 600,
@@ -107,16 +115,18 @@
     window.addEventListener('resize', lockScroll);
   "
   @scroll.window="isAtBottom = (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 120)"
-  @ai-send.window="isAiOpen = true"
-  @ai-close.window="isAiOpen = false"
-  @keydown.window="
-    if (event.isComposing) return;
-    if (event.key !== 'i' && event.key !== 'I') return;
-    if (!(event.metaKey || event.ctrlKey)) return;
-    if (event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    toggleAiAssistant();
-  "
+  {% if show_ai_chat %}
+    @ai-send.window="isAiOpen = true"
+    @ai-close.window="isAiOpen = false"
+    @keydown.window="
+      if (event.isComposing) return;
+      if (event.key !== 'i' && event.key !== 'I') return;
+      if (!(event.metaKey || event.ctrlKey)) return;
+      if (event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      toggleAiAssistant();
+    "
+  {% endif %}
 >
   <div class="flex min-w-0 flex-1 flex-col">
     {% render 'index/tree/header' %}
@@ -186,7 +196,7 @@
                   {% render 'index/tree/page_content', page: page %}
                 {% endif %}
 
-                {% render 'index/tree/footer' %}
+                {% render 'footer' %}
               </main>
 
               {% comment %} 右侧toc目录：lg+ 且有标题时显示；AI 侧栏打开时关闭 {% endcomment %}
@@ -221,8 +231,10 @@
     </div>
   </div>
 
-  {% comment %} AI 侧边栏 {% endcomment %}
-  {% render 'index/ai_sidebar' %}
+  {% if show_ai_chat %}
+    {% comment %} AI 侧边栏 {% endcomment %}
+    {% render 'index/ai_sidebar' %}
+  {% endif %}
 
   {% comment %} 搜索弹窗 {% endcomment %}
   {% assign hot_keywords = index_page.settings.search_hot_keywords | reg_split: "/\n/" %}

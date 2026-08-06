@@ -182,6 +182,18 @@
     "page": {
       "description": "Modèle de page de contenu",
       "settings": {
+        "custom_section_header": {
+          "content": "Personnalisation de la page"
+        },
+        "custom_section_paragraph": {
+          "content": "Les champs suivants sont propres à la page et peuvent être personnalisés en low-code"
+        },
+        "kb_sync_section_header": {
+          "content": "Synchronisation de la base de connaissances"
+        },
+        "kb_sync_section_paragraph": {
+          "content": "Le contenu suivant est synchronisé depuis la base de connaissances et n’a pas besoin d’être modifié"
+        },
         "show_list": {
           "label": "Afficher la liste des sous-pages",
           "info": "Si coché, la liste des sous-pages s’affiche sur la page"
@@ -219,15 +231,6 @@
         "label": "Image du logo",
         "info": "Si un logo est défini, il s’affiche dans l’en-tête ; sinon : icône du site + nom du site"
       },
-      "company_name": {
-        "label": "Nom de l’entreprise",
-        "default": "Baklib.cn",
-        "info": "Affiché dans le pied de page en bas de la page"
-      },
-      "copyright_info": {
-        "label": "ICP / Informations de copyright",
-        "default": "ICP xxxxxx"
-      },
       "screen_width": {
         "label": "Largeur d’écran",
         "choices": {
@@ -242,6 +245,10 @@
       },
       "right_sidebar_width": {
         "label": "Largeur de la barre latérale droite (pages détaillées)"
+      },
+      "enable_ai_chat_search": {
+        "label": "Activer la recherche AI Chat",
+        "info": "Affiche les points d’entrée et le panneau de l’assistant IA. Décochez pour les masquer. La capacité de recherche IA du site doit aussi être activée."
       },
       "ai_search_completed_text": {
         "label": "Texte de fin IA",

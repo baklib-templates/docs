@@ -182,6 +182,18 @@
     "page": {
       "description": "Inhaltsseiten-Vorlage",
       "settings": {
+        "custom_section_header": {
+          "content": "Seitenanpassung"
+        },
+        "custom_section_paragraph": {
+          "content": "Die folgenden Felder sind seitenspezifisch und können per Low-Code angepasst werden"
+        },
+        "kb_sync_section_header": {
+          "content": "Wissensdatenbank-Synchronisation"
+        },
+        "kb_sync_section_paragraph": {
+          "content": "Der folgende Inhalt wird aus der Wissensdatenbank synchronisiert und muss nicht geändert werden"
+        },
         "show_list": {
           "label": "Unterseiten-Liste anzeigen",
           "info": "Wenn aktiviert, wird die Liste der Unterseiten auf der Seite angezeigt"
@@ -219,15 +231,6 @@
         "label": "Logo-Bild",
         "info": "Wenn ein Logo gesetzt ist, wird es im Header angezeigt; sonst: Website-Symbol + Site-Name"
       },
-      "company_name": {
-        "label": "Firmenname",
-        "default": "Baklib.cn",
-        "info": "Wird im Footer am Seitenende angezeigt"
-      },
-      "copyright_info": {
-        "label": "ICP/Copyright-Information",
-        "default": "ICP xxxxxx"
-      },
       "screen_width": {
         "label": "Seitenbreite",
         "choices": {
@@ -242,6 +245,10 @@
       },
       "right_sidebar_width": {
         "label": "Rechte Seitenleisten-Breite (Detailseiten)"
+      },
+      "enable_ai_chat_search": {
+        "label": "AI-Chat-Suche aktivieren",
+        "info": "Zeigt KI-Assistenten-Einstiege und das Chat-Panel. Deaktivieren, um sie auszublenden. Die KI-Suche der Site muss ebenfalls aktiviert sein."
       },
       "ai_search_completed_text": {
         "label": "KI-Abschlusstext",

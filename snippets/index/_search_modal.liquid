@@ -2,11 +2,17 @@
   Shared site search modal for Card / Classic / Tree layouts.
   locals: hot_keywords
 {% endcomment %}
-{% assign search_ask_ai_section = "snippets.search.ask_ai_section" | t: "向 AI 助手提问" %}
-{% assign search_ask_ai_lead = "snippets.search.ask_ai_lead" | t: "帮我介绍一下" %}
-{% assign search_ask_ai_ellipsis = "snippets.search.ask_ai_ellipsis" | t: "…" %}
-{% assign search_ask_ai_trailing = "snippets.search.ask_ai_trailing" | t: "" %}
-{% assign search_ask_ai_query_display = "snippets.search.ask_ai_query_display" | t: "「%{query}」" %}
+{% assign show_ai_chat = false %}
+{% if site.ai_search_enabled? and site.settings.enable_ai_chat_search %}
+  {% assign show_ai_chat = true %}
+{% endif %}
+{% if show_ai_chat %}
+  {% assign search_ask_ai_section = "snippets.search.ask_ai_section" | t: "向 AI 助手提问" %}
+  {% assign search_ask_ai_lead = "snippets.search.ask_ai_lead" | t: "帮我介绍一下" %}
+  {% assign search_ask_ai_ellipsis = "snippets.search.ask_ai_ellipsis" | t: "…" %}
+  {% assign search_ask_ai_trailing = "snippets.search.ask_ai_trailing" | t: "" %}
+  {% assign search_ask_ai_query_display = "snippets.search.ask_ai_query_display" | t: "「%{query}」" %}
+{% endif %}
 <dialog
   id="site-search-modal"
   class="modal"
@@ -74,29 +80,31 @@
       </turbo-frame>
     </div>
 
-    <div
-      class="shrink-0 border-t border-base-200 bg-base-100 px-3 py-3 sm:px-4 hidden"
-      data-header-search-target="aiSection"
-    >
-      <p class="mb-1.5 px-0.5 text-[0.7rem] font-semibold uppercase tracking-wide text-base-content/45">{{ search_ask_ai_section }}</p>
-      <button
-        type="button"
-        class="flex w-full gap-2.5 rounded-xl px-2 py-2 text-left text-sm text-primary hover:bg-primary/10 items-center bg-base-200/40 cursor-pointer"
-        data-header-search-target="aiLink"
-        data-header-search-ask-ai-ellipsis-value="{{ search_ask_ai_ellipsis | escape }}"
-        data-header-search-ask-ai-query-display-value="{{ search_ask_ai_query_display | escape }}"
-        data-action="click->header-search#askAiFromSearch"
+    {% if show_ai_chat %}
+      <div
+        class="shrink-0 border-t border-base-200 bg-base-100 px-3 py-3 sm:px-4 hidden"
+        data-header-search-target="aiSection"
       >
-        <i class="ri-sparkling-2-line size-4 shrink-0 text-primary leading-none" aria-hidden="true"></i>
-        <span class="min-w-0 leading-snug">
-          <span class="search-modal-ai-lead text-base-content/70">{{ search_ask_ai_lead }}</span>
-          <strong class="search-modal-ai-q font-semibold text-primary"></strong>
-          {% if search_ask_ai_trailing != blank %}
-            <span class="search-modal-ai-trailing text-base-content/70">{{ search_ask_ai_trailing }}</span>
-          {% endif %}
-        </span>
-      </button>
-    </div>
+        <p class="mb-1.5 px-0.5 text-[0.7rem] font-semibold uppercase tracking-wide text-base-content/45">{{ search_ask_ai_section }}</p>
+        <button
+          type="button"
+          class="flex w-full gap-2.5 rounded-xl px-2 py-2 text-left text-sm text-primary hover:bg-primary/10 items-center bg-base-200/40 cursor-pointer"
+          data-header-search-target="aiLink"
+          data-header-search-ask-ai-ellipsis-value="{{ search_ask_ai_ellipsis | escape }}"
+          data-header-search-ask-ai-query-display-value="{{ search_ask_ai_query_display | escape }}"
+          data-action="click->header-search#askAiFromSearch"
+        >
+          <i class="ri-sparkling-2-line size-4 shrink-0 text-primary leading-none" aria-hidden="true"></i>
+          <span class="min-w-0 leading-snug">
+            <span class="search-modal-ai-lead text-base-content/70">{{ search_ask_ai_lead }}</span>
+            <strong class="search-modal-ai-q font-semibold text-primary"></strong>
+            {% if search_ask_ai_trailing != blank %}
+              <span class="search-modal-ai-trailing text-base-content/70">{{ search_ask_ai_trailing }}</span>
+            {% endif %}
+          </span>
+        </button>
+      </div>
+    {% endif %}
   </div>
   {% comment %} DaisyUI：method="dialog" 的 backdrop 表单，点击遮罩关闭（与官方示例一致）{% endcomment %}
   <form method="dialog" class="modal-backdrop">

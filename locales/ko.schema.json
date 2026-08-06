@@ -168,6 +168,18 @@
     "page": {
       "description": "콘텐츠 페이지 템플릿",
       "settings": {
+        "custom_section_header": {
+          "content": "페이지 사용자 정의"
+        },
+        "custom_section_paragraph": {
+          "content": "아래 필드는 페이지 사용자 정의 필드로, 로우코드로 맞춤 설정할 수 있습니다"
+        },
+        "kb_sync_section_header": {
+          "content": "지식베이스 동기화"
+        },
+        "kb_sync_section_paragraph": {
+          "content": "아래 내용은 지식베이스에서 동기화되며 변경할 필요가 없습니다"
+        },
         "show_list": {
           "label": "목록 페이지 여부",
           "info": "목록 페이지는 하위 페이지의 콘텐츠를 표시하는 데 사용됩니다; 하위 페이지가 목록 템플릿을 사용하는지 확인하세요"
@@ -205,15 +217,6 @@
         "label": "로고 이미지",
         "info": "로고가 설정된 경우 헤더에 로고가 표시됩니다. 그렇지 않은 경우: 웹사이트 아이콘+사이트 이름"
       },
-      "company_name": {
-        "label": "회사명",
-        "default": "Baklib.cn",
-        "info": "페이지 하단의 푸터 위치에 표시"
-      },
-      "copyright_info": {
-        "label": "ICP/저작권 정보",
-        "default": "ICP xxxxxx"
-      },
       "screen_width": {
         "label": "페이지 너비",
         "choices": {
@@ -228,6 +231,10 @@
       },
       "right_sidebar_width": {
         "label": "우측 사이드바 너비(상세 페이지)"
+      },
+      "enable_ai_chat_search": {
+        "label": "AI Chat 검색 사용",
+        "info": "켜면 AI 어시스턴트 진입점과 채팅 패널이 표시됩니다. 끄면 숨깁니다. 사이트 AI 검색 기능도 켜져 있어야 합니다."
       },
       "ai_search_completed_text": {
         "label": "AI 답변 종료 문구",

@@ -183,6 +183,18 @@
       "name": "内容页面",
       "description": "内容页面模板",
       "settings": {
+        "custom_section_header": {
+          "content": "页面自定义部分"
+        },
+        "custom_section_paragraph": {
+          "content": "以下字段为页面自定义字段，可通过低代码定制"
+        },
+        "kb_sync_section_header": {
+          "content": "知识库同步部分"
+        },
+        "kb_sync_section_paragraph": {
+          "content": "以下内容同步自知识库，无须更改"
+        },
         "show_list": {
           "label": "是否为栏目页面",
           "info": "作为栏目页面，页面显示子页面列表"
@@ -219,15 +231,6 @@
         "label": "Logo 图片",
         "info": "若设置了logo，则页头显示 logo，否则显示：网站图标+站点名称"
       },
-      "company_name": {
-        "label": "公司名称",
-        "default": "Baklib.cn",
-        "info": "显示在页面底部页脚位置"
-      },
-      "copyright_info": {
-        "label": "备案/版权信息",
-        "default": "蜀ICP备xxxx号"
-      },
       "screen_width": {
         "label": "页面宽度",
         "choices": {
@@ -242,6 +245,10 @@
       },
       "right_sidebar_width": {
         "label": "右侧边栏宽度(详细页面中)"
+      },
+      "enable_ai_chat_search": {
+        "label": "启用 AI Chat 搜索",
+        "info": "开启后，前台显示 AI 助手入口与对话框；取消勾选则隐藏相关按钮与引导。仍需站点已开通 AI 搜索能力。"
       },
       "ai_search_completed_text": {
         "label": "AI回答结束语",
@@ -274,7 +281,7 @@
         "label": "显示作者"
       },
       "show_page_tools_dropdown": {
-        "label": "显示页面工具下拉菜单"
+        "label": "显示AI复制按钮下拉菜单"
       },
       "feedback_enabled": {
         "label": "是否启用页面反馈"
@@ -296,8 +303,8 @@
       },
       "footer_menu_html": {
         "label": "页脚区域 HTML 代码",
-        "info": "支持HTML标签和有限的TailwindCSS样式代码, 见<a href='https://www.uibak.com/sections/footers'>代码示例</a>",
-        "placeholder": "通常在这里插入公司其他网站的外部导航链接、友情链接、SEO 优化链接等"
+        "info": "页脚全部内容由此填充（版权、备案等）。支持 HTML 标签和有限的 TailwindCSS 样式",
+        "placeholder": "通常在这里插入页脚导航、友情链接、版权与备案信息等"
       }
     }
   },

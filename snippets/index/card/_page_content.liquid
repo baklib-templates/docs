@@ -83,5 +83,7 @@
   {% endif %}
   {% render 'index/card/page_pager', page: page %}
 
-  {% render 'index/page_ai_input' %}
+  {% if site.ai_search_enabled? and site.settings.enable_ai_chat_search %}
+    {% render 'index/page_ai_input' %}
+  {% endif %}
 </article>

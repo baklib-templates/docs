@@ -17,6 +17,14 @@
 	"force_sub_page_template": true,
 	"settings": [
 		{
+			"type": "header",
+			"content": "t:schema.templates.page.settings.custom_section_header.content"
+		},
+		{
+			"type": "paragraph",
+			"content": "t:schema.templates.page.settings.custom_section_paragraph.content"
+		},
+		{
 			"id": "show_list",
 			"type": "checkbox",
 			"default": false,
@@ -40,14 +48,6 @@
 			"info": "t:schema.templates.page.settings.icon.info"
 		},
 		{
-			"id": "title",
-			"type": "text",
-			"readonly": true,
-			"label": "t:schema.templates.page.settings.title.label",
-			"info": "t:schema.templates.page.settings.title.info",
-			"to_markdown": true
-		},
-		{
 			"id": "description",
 			"type": "textarea",
 			"label": "t:schema.templates.page.settings.description.label",
@@ -59,6 +59,22 @@
 			"multiple": true,
 			"label": "t:schema.templates.page.settings.tags.label",
 			"queryable": true,
+			"to_markdown": true
+		},
+		{
+			"type": "header",
+			"content": "t:schema.templates.page.settings.kb_sync_section_header.content"
+		},
+		{
+			"type": "paragraph",
+			"content": "t:schema.templates.page.settings.kb_sync_section_paragraph.content"
+		},
+		{
+			"id": "title",
+			"type": "text",
+			"readonly": true,
+			"label": "t:schema.templates.page.settings.title.label",
+			"info": "t:schema.templates.page.settings.title.info",
 			"to_markdown": true
 		},
 		{
