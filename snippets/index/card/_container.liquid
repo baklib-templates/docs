@@ -220,5 +220,5 @@
 
   {% render 'index/ai_sidebar' %}
   {% assign hot_keywords = index_page.settings.search_hot_keywords | reg_split: "/\n/" %}
-  {% render 'index/card/search_modal', hot_keywords: hot_keywords %}
+  {% render 'index/search_modal', hot_keywords: hot_keywords %}
 </div>

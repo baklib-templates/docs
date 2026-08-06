@@ -28,13 +28,6 @@
       "next_page": "下一頁"
     },
     "default": {
-      "search": {
-        "ask_ai_section": "向 AI 助手提問",
-        "ask_ai_lead": "幫我介紹一下",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "「%{query}」"
-      },
       "breadcrumb": {
         "label": "麵包屑"
       },
@@ -90,23 +83,9 @@
       "nav": {
         "open_sidebar": "開啟導覽選單",
         "close_sidebar": "關閉導覽選單"
-      },
-      "search": {
-        "ask_ai_section": "向 AI 助手提問",
-        "ask_ai_lead": "幫我介紹一下",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_trailing": "",
-        "ask_ai_query_display": "「%{query}」"
       }
     },
     "card": {
-      "search": {
-        "ask_ai_section": "向 AI 助手提問",
-        "ask_ai_lead": "幫我介紹一下",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "「%{query}」"
-      },
       "breadcrumb": {
         "label": "麵包屑"
       },
@@ -163,12 +142,23 @@
       "previous": "上一頁",
       "next": "下一頁",
       "aria_label": "分頁"
+    },
+    "search": {
+      "ask_ai_section": "向 AI 助手提問",
+      "ask_ai_lead": "幫我介紹一下",
+      "ask_ai_trailing": "",
+      "ask_ai_ellipsis": "…",
+      "ask_ai_query_display": "「%{query}」"
     }
   },
   "templates": {
     "search": {
       "no_results": "沒有找到相關結果",
-      "featured_label": "精選"
+      "featured_label": "精選",
+      "title": "搜尋文件",
+      "placeholder": "搜尋文件、指南與 API…",
+      "results_for": "搜尋結果",
+      "back_home": "返回文件首頁"
     },
     "page": {
       "copy_success": "連結已複製",

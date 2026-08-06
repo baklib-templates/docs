@@ -33,13 +33,6 @@
       "aria_label": "分页"
     },
     "default": {
-      "search": {
-        "ask_ai_section": "向 AI 助手提问",
-        "ask_ai_lead": "帮我介绍一下",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "「%{query}」"
-      },
       "breadcrumb": {
         "label": "面包屑"
       },
@@ -95,13 +88,6 @@
       "nav": {
         "open_sidebar": "打开导航菜单",
         "close_sidebar": "关闭导航菜单"
-      },
-      "search": {
-        "ask_ai_section": "向 AI 助手提问",
-        "ask_ai_lead": "帮我介绍一下",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_trailing": "",
-        "ask_ai_query_display": "「%{query}」"
       }
     },
     "ai": {
@@ -130,13 +116,6 @@
       "feedback_btn": "在线反馈"
     },
     "card": {
-      "search": {
-        "ask_ai_section": "向 AI 助手提问",
-        "ask_ai_lead": "帮我介绍一下",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "「%{query}」"
-      },
       "breadcrumb": {
         "label": "面包屑"
       },
@@ -163,6 +142,13 @@
       "other": "其他",
       "other_prefix": "其他：",
       "other_details_sr": "其他反馈详情"
+    },
+    "search": {
+      "ask_ai_section": "向 AI 助手提问",
+      "ask_ai_lead": "帮我介绍一下",
+      "ask_ai_trailing": "",
+      "ask_ai_ellipsis": "…",
+      "ask_ai_query_display": "「%{query}」"
     }
   },
   "templates": {
@@ -174,7 +160,11 @@
     },
     "search": {
       "no_results": "没有找到相关结果",
-      "featured_label": "精选"
+      "featured_label": "精选",
+      "title": "搜索文档",
+      "placeholder": "搜索文档、指南与 API…",
+      "results_for": "搜索结果",
+      "back_home": "返回文档首页"
     },
     "page": {
       "copy_success": "链接已复制",

@@ -1,0 +1,182 @@
+{% comment %}
+  Docs 全站搜索页：与 Card/Tree/Classic 统一的顶栏、输入框与结果列表风格。
+{% endcomment %}
+{% assign index_page = site.pages[site.index_path] %}
+{% assign hot_keywords = index_page.settings.search_hot_keywords | reg_split: "/\n/" %}
+{% assign search_title = 'templates.search.title' | t: '搜索文档' %}
+{% assign search_placeholder = 'templates.search.placeholder' | t: '搜索文档、指南与 API…' %}
+{% assign empty_message = 'templates.search.no_results' | t: '没有找到相关结果' %}
+{% assign featured_label = 'templates.search.featured_label' | t: '精选' %}
+{% assign results_for = 'templates.search.results_for' | t: '搜索结果' %}
+{% assign back_home = 'templates.search.back_home' | t: '返回文档首页' %}
+{% assign has_query = false %}
+{% if search.keywords != blank or search.tag %}
+  {% assign has_query = true %}
+{% endif %}
+
+<div class="min-h-screen bg-base-100 text-base-content">
+  <header class="sticky top-0 z-40 h-[var(--header-height)] border-b border-base-200 bg-base-100/95 backdrop-blur-md">
+    <div class="mx-auto flex h-full max-w-[var(--max-content-width)] items-center justify-between gap-4 px-4 lg:px-6">
+      {% assign default_site_icon = 'images/default-site-icon.svg' | asset_url %}
+      <a href="{{ site.index_path }}" class="flex min-w-0 shrink-0 items-center gap-2 font-semibold tracking-tight text-base-content">
+        {% assign logo_url = site.settings.logo_url | presence %}
+        {% if logo_url %}
+          <img src="{{ logo_url }}" class="h-6 w-auto max-w-[8rem] object-contain" width="128" height="24" alt="{{ site.name | escape_once }}">
+        {% else %}
+          {% assign favicon_url = site.favicon_url | presence | default: default_site_icon %}
+          {% if favicon_url %}
+            <img src="{{ favicon_url }}" class="size-6 rounded object-contain" width="24" height="24" alt="">
+          {% endif %}
+          <span class="truncate text-lg font-bold">{{ site.name }}</span>
+        {% endif %}
+      </a>
+
+      <a
+        href="{{ site.index_path }}"
+        class="btn btn-ghost btn-sm gap-1.5 rounded-lg text-base-content/70 hover:text-base-content"
+      >
+        <i class="ri-arrow-left-line text-base" aria-hidden="true"></i>
+        <span class="hidden sm:inline">{{ back_home }}</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:py-12">
+    <header class="mb-8">
+      <p class="mb-2 text-[0.7rem] font-semibold uppercase tracking-widest text-primary">Search</p>
+      <h1 class="mb-6 text-2xl font-bold tracking-tight text-base-content sm:text-3xl">{{ search_title }}</h1>
+
+      {% form_tag 'search', class: 'w-full' %}
+        <label class="flex h-12 w-full cursor-text items-center gap-2.5 rounded-xl border border-base-300 bg-base-100 px-3.5 text-base-content shadow-sm transition focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10">
+          <i class="ri-search-line shrink-0 text-lg leading-none text-base-content/45" aria-hidden="true"></i>
+          <input
+            type="search"
+            name="{{ form.keywords_field_name }}"
+            value="{{ search.keywords | escape_once }}"
+            class="min-w-0 grow border-0 bg-transparent p-0 text-sm text-base-content outline-none placeholder:text-base-content/40 focus:outline-none sm:text-[0.95rem]"
+            placeholder="{{ search_placeholder }}"
+            autocomplete="off"
+            autofocus
+            x-init="$nextTick(() => { $el.focus(); const len = $el.value.length; $el.setSelectionRange(len, len); })"
+          >
+          {% if search.keywords != blank %}
+            <a
+              href="{{ site.search_path }}"
+              class="btn btn-ghost btn-xs btn-circle text-base-content/45 hover:text-base-content"
+              aria-label="{{ 'generic.buttons.close' | t: '关闭' }}"
+            >
+              <i class="ri-close-line text-base" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+        </label>
+      {% endform_tag %}
+
+      {% if hot_keywords.size > 0 %}
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-base-content/50">{{ 'layout.theme.search_keywords_label' | t: '热门搜索' }}</span>
+          {% for kw in hot_keywords %}
+            {% assign kw_trim = kw | strip %}
+            {% if kw_trim != blank %}
+              <a
+                href="{{ site.search_path }}?q={{ kw_trim | url_encode }}"
+                class="badge badge-outline badge-sm h-7 cursor-pointer border-base-300/80 bg-base-100 px-2.5 font-normal text-base-content/70 transition hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+              >
+                {{ kw_trim }}
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </header>
+
+    {% if has_query %}
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-base-200 pb-3">
+        <h2 class="text-sm font-semibold text-base-content/70">
+          {{ results_for }}
+          {% if search.tag %}
+            <span class="text-primary">{{ search.tag.name }}</span>
+          {% endif %}
+          {% if search.keywords != blank %}
+            {% if search.tag %}<span class="text-base-content/30"> · </span>{% endif %}
+            <span class="text-base-content">「{{ search.keywords }}」</span>
+          {% endif %}
+        </h2>
+      </div>
+
+      <div class="min-h-[40vh] space-y-2">
+        {% if search.page_number == 1 %}
+          {% for link in search.extends %}
+            <a
+              href="{{ link.url }}"
+              class="group flex w-full min-w-0 items-start gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-base-200 hover:bg-base-200/60"
+            >
+              <span class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-xs font-bold text-primary" aria-hidden="true">↗</span>
+              <span class="min-w-0 flex-1">
+                <span class="mb-0.5 block text-[0.7rem] font-semibold uppercase tracking-wide text-base-content/45">{{ featured_label }}</span>
+                <span class="search-highlight-block line-clamp-2 block text-sm font-semibold leading-snug text-base-content group-hover:text-primary sm:text-[0.95rem]">
+                  {{ link.link_text }}
+                </span>
+                <span class="mt-1 block truncate font-mono text-xs text-base-content/40">{{ link.url }}</span>
+              </span>
+              <i class="ri-arrow-right-s-line mt-1 shrink-0 text-lg text-base-content/30 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></i>
+            </a>
+          {% endfor %}
+        {% endif %}
+
+        {% paginate_tag search.pages, as: 'items', per: 20 %}
+          {% assign items_size = items | size %}
+          {% if items_size > 0 or search.extends.size > 0 %}
+            {% for result in items %}
+              {% capture bc_joined %}
+                {% for crumb in result.breadcrumb %}
+                  {% unless forloop.first %} › {% endunless %}
+                  {{ crumb.link_text }}
+                {% endfor %}
+              {% endcapture %}
+              {% assign bc_plain = bc_joined | strip %}
+              <a
+                href="{{ result.path }}"
+                class="group flex w-full min-w-0 items-start gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-base-200 hover:bg-base-200/60"
+              >
+                <span class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-base-200 text-base-content/50 group-hover:bg-primary/10 group-hover:text-primary" aria-hidden="true">
+                  <i class="ri-file-text-line text-sm" aria-hidden="true"></i>
+                </span>
+                <span class="min-w-0 flex-1">
+                  {% if bc_plain != blank %}
+                    <span class="mb-0.5 line-clamp-1 block text-[0.7rem] text-base-content/45">{{ bc_plain }}</span>
+                  {% endif %}
+                  <span class="search-highlight-block line-clamp-2 block text-sm font-semibold leading-snug text-base-content group-hover:text-primary sm:text-[0.95rem]">
+                    {{ result.highlighted_search_title }}
+                  </span>
+                  {% unless result.highlighted_search_content == empty %}
+                    <span class="search-highlight-block mt-1.5 line-clamp-2 block text-xs leading-relaxed text-base-content/55 sm:line-clamp-3 sm:text-[0.8125rem]">
+                      {{ result.highlighted_search_content }}
+                    </span>
+                  {% endunless %}
+                  <span class="mt-1.5 block truncate font-mono text-[0.7rem] text-base-content/35">{{ result.path }}</span>
+                </span>
+                <i class="ri-arrow-right-s-line mt-1 shrink-0 text-lg text-base-content/30 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></i>
+              </a>
+            {% endfor %}
+          {% else %}
+            <div class="rounded-2xl border border-dashed border-base-300 bg-base-200/30 px-6 py-16 text-center">
+              <i class="ri-search-eye-line mb-3 text-3xl text-base-content/30" aria-hidden="true"></i>
+              <p class="text-sm text-base-content/60">{{ empty_message }}</p>
+            </div>
+          {% endif %}
+
+          {% if paginate.total_pages > 1 %}
+            <div class="mt-8 flex justify-center border-t border-base-200 pt-6">
+              {% render 'paginate', paginate: paginate %}
+            </div>
+          {% endif %}
+        {% endpaginate_tag %}
+      </div>
+    {% else %}
+      <div class="rounded-2xl border border-dashed border-base-300 bg-base-200/20 px-6 py-16 text-center">
+        <i class="ri-search-2-line mb-3 text-3xl text-base-content/30" aria-hidden="true"></i>
+        <p class="text-sm text-base-content/55">{{ search_placeholder }}</p>
+      </div>
+    {% endif %}
+  </main>
+</div>

@@ -1,9 +1,12 @@
-{% comment %} locals: hot_keywords {% endcomment %}
-{% assign search_ask_ai_section = "snippets.tree.search.ask_ai_section" | t: "向 AI 助手提问" %}
-{% assign search_ask_ai_lead = "snippets.tree.search.ask_ai_lead" | t: "帮我介绍一下" %}
-{% assign search_ask_ai_ellipsis = "snippets.tree.search.ask_ai_ellipsis" | t: "…" %}
-{% assign search_ask_ai_trailing = "snippets.tree.search.ask_ai_trailing" | t: "" %}
-{% assign search_ask_ai_query_display = "snippets.tree.search.ask_ai_query_display" | t: "「%{query}」" %}
+{% comment %}
+  Shared site search modal for Card / Classic / Tree layouts.
+  locals: hot_keywords
+{% endcomment %}
+{% assign search_ask_ai_section = "snippets.search.ask_ai_section" | t: "向 AI 助手提问" %}
+{% assign search_ask_ai_lead = "snippets.search.ask_ai_lead" | t: "帮我介绍一下" %}
+{% assign search_ask_ai_ellipsis = "snippets.search.ask_ai_ellipsis" | t: "…" %}
+{% assign search_ask_ai_trailing = "snippets.search.ask_ai_trailing" | t: "" %}
+{% assign search_ask_ai_query_display = "snippets.search.ask_ai_query_display" | t: "「%{query}」" %}
 <dialog
   id="site-search-modal"
   class="modal"

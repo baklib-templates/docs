@@ -28,13 +28,6 @@
       "next_page": "次へ"
     },
     "default": {
-      "search": {
-        "ask_ai_section": "AI アシスタントに質問",
-        "ask_ai_lead": "次について教えてください：",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "「%{query}」"
-      },
       "breadcrumb": {
         "label": "パンくずリスト"
       },
@@ -90,13 +83,6 @@
       "nav": {
         "open_sidebar": "ナビゲーションを開く",
         "close_sidebar": "ナビゲーションメニューを閉じる"
-      },
-      "search": {
-        "ask_ai_section": "AI アシスタントに質問",
-        "ask_ai_lead": "次について教えてください：",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_trailing": "",
-        "ask_ai_query_display": "「%{query}」"
       }
     },
     "ai": {
@@ -125,13 +111,6 @@
       "feedback_btn": "オンラインフィードバック"
     },
     "card": {
-      "search": {
-        "ask_ai_section": "AI アシスタントに質問",
-        "ask_ai_lead": "次について教えて：",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "「%{query}」"
-      },
       "breadcrumb": {
         "label": "パンくず"
       },
@@ -163,12 +142,23 @@
       "previous": "前へ",
       "next": "次へ",
       "aria_label": "ページネーション"
+    },
+    "search": {
+      "ask_ai_section": "AI アシスタントに質問",
+      "ask_ai_lead": "次について教えてください：",
+      "ask_ai_trailing": "",
+      "ask_ai_ellipsis": "…",
+      "ask_ai_query_display": "「%{query}」"
     }
   },
   "templates": {
     "search": {
-      "no_results": "検索結果が見つかりません",
-      "featured_label": "おすすめ"
+      "no_results": "関連する結果が見つかりません",
+      "featured_label": "おすすめ",
+      "title": "ドキュメントを検索",
+      "placeholder": "ドキュメント、ガイド、API を検索…",
+      "results_for": "検索結果",
+      "back_home": "ドキュメントホームへ戻る"
     },
     "page": {
       "copy_success": "リンクをコピーしました",

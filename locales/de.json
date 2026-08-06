@@ -28,13 +28,6 @@
       "next_page": "Weiter"
     },
     "default": {
-      "search": {
-        "ask_ai_section": "KI-Assistent fragen",
-        "ask_ai_lead": "Kannst du mir etwas über ",
-        "ask_ai_trailing": " erzählen?",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "%{query}"
-      },
       "breadcrumb": {
         "label": "Brotkrumen"
       },
@@ -90,13 +83,6 @@
       "nav": {
         "open_sidebar": "Navigation öffnen",
         "close_sidebar": "Navigationsmenü schließen"
-      },
-      "search": {
-        "ask_ai_section": "KI-Assistent fragen",
-        "ask_ai_lead": "Kannst du mir etwas über ",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_trailing": " erzählen?",
-        "ask_ai_query_display": "„%{query}“"
       }
     },
     "ai": {
@@ -125,13 +111,6 @@
       "feedback_btn": "Online-Feedback"
     },
     "card": {
-      "search": {
-        "ask_ai_section": "KI-Assistenten fragen",
-        "ask_ai_lead": "Erzähle mir von ",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "\"%{query}\""
-      },
       "breadcrumb": {
         "label": "Brotkrumen"
       },
@@ -163,12 +142,23 @@
       "previous": "Zurück",
       "next": "Weiter",
       "aria_label": "Seitennummerierung"
+    },
+    "search": {
+      "ask_ai_section": "KI-Assistent fragen",
+      "ask_ai_lead": "Kannst du mir etwas über ",
+      "ask_ai_trailing": " erzählen?",
+      "ask_ai_ellipsis": "…",
+      "ask_ai_query_display": "%{query}"
     }
   },
   "templates": {
     "search": {
       "no_results": "Keine Ergebnisse gefunden",
-      "featured_label": "Empfohlen"
+      "featured_label": "Empfohlen",
+      "title": "Dokumentation durchsuchen",
+      "placeholder": "Dokumente, Guides und APIs suchen…",
+      "results_for": "Ergebnisse für",
+      "back_home": "Zur Dokumentations-Startseite"
     },
     "page": {
       "copy_success": "Link kopiert",

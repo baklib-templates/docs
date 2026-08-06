@@ -5,7 +5,8 @@
 <turbo-frame id="search_preview_frame">
   {% if q == blank %}
   {% else %}
-    {% search site.pages, keywords: q, by_user: true %}
+    {% comment %} 弹层预览不记入搜索记录，避免逐字输入产生过程日志 {% endcomment %}
+    {% search site.pages, keywords: q, by_user: false %}
       {% for link in search.extends %}
         <a
           href="{{ link.url }}"

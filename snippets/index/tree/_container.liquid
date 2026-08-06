@@ -226,5 +226,5 @@
 
   {% comment %} 搜索弹窗 {% endcomment %}
   {% assign hot_keywords = index_page.settings.search_hot_keywords | reg_split: "/\n/" %}
-  {% render 'index/tree/search_modal', hot_keywords: hot_keywords %}
+  {% render 'index/search_modal', hot_keywords: hot_keywords %}
 </div>

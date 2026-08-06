@@ -28,13 +28,6 @@
       "next_page": "Suivant"
     },
     "default": {
-      "search": {
-        "ask_ai_section": "Demander à l'assistant IA",
-        "ask_ai_lead": "Peux-tu me parler de ",
-        "ask_ai_trailing": " ?",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "%{query}"
-      },
       "breadcrumb": {
         "label": "Fil d'Ariane"
       },
@@ -90,13 +83,6 @@
       "nav": {
         "open_sidebar": "Ouvrir le menu de navigation",
         "close_sidebar": "Fermer le menu de navigation"
-      },
-      "search": {
-        "ask_ai_section": "Demander à l'assistant IA",
-        "ask_ai_lead": "Peux-tu me parler de ",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_trailing": " ?",
-        "ask_ai_query_display": "« %{query} »"
       }
     },
     "ai": {
@@ -125,13 +111,6 @@
       "feedback_btn": "Commentaires"
     },
     "card": {
-      "search": {
-        "ask_ai_section": "Demander à l’assistant IA",
-        "ask_ai_lead": "Parle-moi de ",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "« %{query} »"
-      },
       "breadcrumb": {
         "label": "Fil d’Ariane"
       },
@@ -163,12 +142,23 @@
       "previous": "Précédent",
       "next": "Suivant",
       "aria_label": "Pagination"
+    },
+    "search": {
+      "ask_ai_section": "Demander à l'assistant IA",
+      "ask_ai_lead": "Peux-tu me parler de ",
+      "ask_ai_trailing": " ?",
+      "ask_ai_ellipsis": "…",
+      "ask_ai_query_display": "%{query}"
     }
   },
   "templates": {
     "search": {
       "no_results": "Aucun résultat trouvé",
-      "featured_label": "À la une"
+      "featured_label": "À la une",
+      "title": "Rechercher dans la doc",
+      "placeholder": "Rechercher docs, guides et API…",
+      "results_for": "Résultats pour",
+      "back_home": "Retour à l’accueil de la doc"
     },
     "page": {
       "copy_success": "Lien copié",

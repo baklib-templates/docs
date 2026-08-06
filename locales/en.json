@@ -28,13 +28,6 @@
       "next_page": "Next"
     },
     "default": {
-      "search": {
-        "ask_ai_section": "Ask AI assistant",
-        "ask_ai_lead": "Can you tell me about ",
-        "ask_ai_trailing": "?",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "%{query}"
-      },
       "breadcrumb": {
         "label": "Breadcrumb"
       },
@@ -90,23 +83,9 @@
       "nav": {
         "open_sidebar": "Open navigation menu",
         "close_sidebar": "Close navigation menu"
-      },
-      "search": {
-        "ask_ai_section": "Ask the AI assistant",
-        "ask_ai_lead": "Tell me about ",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_trailing": "",
-        "ask_ai_query_display": "%{query}"
       }
     },
     "card": {
-      "search": {
-        "ask_ai_section": "Ask the AI assistant",
-        "ask_ai_lead": "Tell me about ",
-        "ask_ai_trailing": "",
-        "ask_ai_ellipsis": "…",
-        "ask_ai_query_display": "\"%{query}\""
-      },
       "breadcrumb": {
         "label": "Breadcrumb"
       },
@@ -163,6 +142,13 @@
       "previous": "Previous",
       "next": "Next",
       "aria_label": "Pagination"
+    },
+    "search": {
+      "ask_ai_section": "Ask AI assistant",
+      "ask_ai_lead": "Can you tell me about ",
+      "ask_ai_trailing": "?",
+      "ask_ai_ellipsis": "…",
+      "ask_ai_query_display": "%{query}"
     }
   },
   "templates": {
@@ -174,7 +160,11 @@
     },
     "search": {
       "no_results": "No results found",
-      "featured_label": "Featured"
+      "featured_label": "Featured",
+      "title": "Search docs",
+      "placeholder": "Search docs, guides, and APIs…",
+      "results_for": "Results for",
+      "back_home": "Back to docs home"
     },
     "page": {
       "copy_success": "Link copied",
