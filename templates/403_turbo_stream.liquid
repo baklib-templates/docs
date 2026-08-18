@@ -1,0 +1,29 @@
+{% layout none %}
+
+{% assign login_button_text = 'shared.templates.403.login_button_text' | t: "" | presence %}
+{% unless login_button_text %}{% assign login_button_text = 'buttons.login' | t: '登录' %}{% endunless %}
+
+{% assign input_password_placeholder = 'shared.templates.403.input_password_placeholder' | t: "" | presence %}
+{% unless input_password_placeholder %}{% assign input_password_placeholder = 'placeholders.input_password' | t: '请输入密码' %}{% endunless %}
+
+<turbo-stream action="replace" target="js--sign-in-form">
+  <template>
+    {% form_tag 'sign_in_with_password', id: 'js--sign-in-form' %}
+      <div class="flex items-stretch gap-2">
+        <input
+          type="password"
+          name="{{ form.password_field_name }}"
+          placeholder="{{ input_password_placeholder }}"
+          class="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white"
+        >
+        <button
+          type="submit"
+          class="shrink-0 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-black"
+        >{{ login_button_text }}</button>
+      </div>
+      {% if form.error_message != blank %}
+        <p class="mt-2 text-sm text-red-600">{{ form.error_message }}</p>
+      {% endif %}
+    {% endform_tag %}
+  </template>
+</turbo-stream>

@@ -240,6 +240,14 @@
         "label": "AI回答結束語",
         "info": "AI回答結束後添加一句話"
       },
+      "user_no_permission_text": {
+        "label": "已登入無權限提示",
+        "info": "使用者已登入但仍無存取權限時顯示。留空則使用預設文案：「您沒有權限存取該頁面」"
+      },
+      "page_restricted_text": {
+        "label": "頁面限制存取提示",
+        "info": "頁面設定了存取限制且使用者未登入時顯示。留空則使用預設文案：「該頁面已限制存取」"
+      },
       "feedback_helper_text": {
         "label": "頁面回饋輔助提示語",
         "info": "JSON：yes / no 各含 label（按鈕文案）、title、items",

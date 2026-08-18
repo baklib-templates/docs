@@ -8,6 +8,14 @@
     "header": {
       "ask_ai": "问 AI"
     },
+    "header_user_account": {
+      "user_center": "个人中心",
+      "profile": "个人信息",
+      "signout_loading": "退出中...",
+      "signin_loading": "登录中...",
+      "signin": "登录",
+      "create_account": "创建账户"
+    },
     "footer": {
       "copyright": "版权所有"
     },

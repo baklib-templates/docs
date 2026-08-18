@@ -254,6 +254,14 @@
         "label": "AI Completion Text",
         "info": "Add a sentence after AI completes the answer"
       },
+      "user_no_permission_text": {
+        "label": "No-permission message (signed in)",
+        "info": "Shown when a signed-in user cannot access the page. Leave empty to use the default: “You do not have permission to access this page.”"
+      },
+      "page_restricted_text": {
+        "label": "Restricted page message",
+        "info": "Shown when the page is restricted and the visitor is not signed in. Leave empty to use the default: “This page is restricted.”"
+      },
       "feedback_helper_text": {
         "label": "Page feedback helper prompts",
         "info": "JSON: yes / no each with label (button text), title, items",

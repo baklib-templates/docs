@@ -254,6 +254,14 @@
         "label": "AI回答结束语",
         "info": "AI回答结束后添加一句话"
       },
+      "user_no_permission_text": {
+        "label": "已登录无权限提示",
+        "info": "用户已登录但仍无访问权限时显示。留空则使用默认文案：「您没有权限访问该页面」"
+      },
+      "page_restricted_text": {
+        "label": "页面限制访问提示",
+        "info": "页面设置了访问限制且用户未登录时显示。留空则使用默认文案：「该页面已限制访问」"
+      },
       "feedback_helper_text": {
         "label": "页面反馈辅助提示语",
         "info": "JSON：yes / no 各含 label（按钮文案）、title、items",

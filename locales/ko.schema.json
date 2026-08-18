@@ -240,6 +240,14 @@
         "label": "AI 답변 종료 문구",
         "info": "AI 답변이 끝난 후 문장을 추가합니다."
       },
+      "user_no_permission_text": {
+        "label": "권한 없음 안내(로그인 상태)",
+        "info": "로그인한 사용자에게 접근 권한이 없을 때 표시합니다. 비워 두면 기본 문구를 사용합니다."
+      },
+      "page_restricted_text": {
+        "label": "페이지 제한 안내",
+        "info": "페이지가 제한되어 있고 방문자가 로그인하지 않았을 때 표시합니다. 비워 두면 기본 문구를 사용합니다."
+      },
       "feedback_helper_text": {
         "label": "페이지 피드백 보조 문구",
         "info": "JSON: yes / no 각각 label, title, items",

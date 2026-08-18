@@ -254,6 +254,14 @@
         "label": "AI回答終了文",
         "info": "AIの回答が終了した後に一文を追加"
       },
+      "user_no_permission_text": {
+        "label": "権限なしメッセージ（ログイン済み）",
+        "info": "ログイン済みでもページにアクセスできないときに表示します。空欄なら既定文を使います。"
+      },
+      "page_restricted_text": {
+        "label": "アクセス制限メッセージ",
+        "info": "ページが制限されており、未ログインのときに表示します。空欄なら既定文を使います。"
+      },
       "feedback_helper_text": {
         "label": "ページフィードバックの補助文言",
         "info": "JSON：yes / no に label、title、items",

@@ -1,0 +1,147 @@
+{% layout none %}
+
+{% assign logout_button_text = 'shared.templates.403.logout_button_text' | t: "" | presence %}
+{% unless logout_button_text %}{% assign logout_button_text = 'buttons.logout' | t: '退出登录' %}{% endunless %}
+
+{% assign user_no_permission_text = site.settings.user_no_permission_text | presence %}
+{% unless user_no_permission_text %}{% assign user_no_permission_text = 'shared.templates.403.user_no_permission_text' | t: "" | presence %}{% endunless %}
+{% unless user_no_permission_text %}{% assign user_no_permission_text = 'prompts.user_has_no_permission' | t: '您没有权限访问该页面' %}{% endunless %}
+
+{% assign page_restricted_text = site.settings.page_restricted_text | presence %}
+{% unless page_restricted_text %}{% assign page_restricted_text = 'shared.templates.403.page_restricted_text' | t: "" | presence %}{% endunless %}
+{% unless page_restricted_text %}{% assign page_restricted_text = 'prompts.page_restricted' | t: '该页面已限制访问' %}{% endunless %}
+
+{% assign input_password_placeholder = 'shared.templates.403.input_password_placeholder' | t: "" | presence %}
+{% unless input_password_placeholder %}{% assign input_password_placeholder = 'placeholders.input_password' | t: '请输入密码' %}{% endunless %}
+
+{% assign or_text = 'shared.templates.403.or_text' | t: "" | presence %}
+{% unless or_text %}{% assign or_text = 'generic.or' | t: 'or' %}{% endunless %}
+
+{% assign baklib_login_text = 'shared.templates.403.baklib_login_text' | t: "" | presence %}
+{% unless baklib_login_text %}{% assign baklib_login_text = 'buttons.baklib_login' | t: '使用 Baklib 账号登录' %}{% endunless %}
+
+{% assign sso_login_text = 'shared.templates.403.sso_login_text' | t: "" | presence %}
+{% unless sso_login_text %}{% assign sso_login_text = 'buttons.sso_login' | t: '使用 SSO 账号登录' %}{% endunless %}
+
+{% assign login_button_text = 'buttons.login' | t: '登录' %}
+{% assign favicon_url = site.favicon_url | presence %}
+
+<!DOCTYPE html>
+<html lang="{{ site.language }}" class="scroll-smooth" data-theme="light">
+  <head>
+    {% meta_tags %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-from" content="docs/403">
+    {{ 'stylesheets/application.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
+    {{ 'baklib/shared/main.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
+    {{ 'baklib/shared/main.js' | asset_url | script_tag: defer: true, data-turbo-track: 'reload' }}
+    {% render 'site_fonts' %}
+  </head>
+
+  <body class="min-h-screen bg-zinc-50 text-zinc-900 antialiased">
+    <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-16">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(24,24,27,0.04),_transparent_55%)]"></div>
+      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent,rgba(244,244,245,0.9))]"></div>
+
+      <div class="relative z-10 w-full max-w-[26rem]">
+        <div class="mb-8 flex flex-col items-center text-center">
+          <h1 class="flex items-center justify-center gap-2.5 text-lg font-semibold tracking-tight text-black md:text-xl">
+            {% if favicon_url %}
+              <img src="{{ favicon_url }}" class="size-7 rounded-md object-contain" width="28" height="28" alt="">
+            {% endif %}
+            <span>{{ site.name }}</span>
+          </h1>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-200/80 bg-white px-6 py-8 shadow-[0_24px_60px_-28px_rgba(24,24,27,0.28)] sm:px-8">
+          <div class="mb-5 flex justify-center">
+            <span class="inline-flex size-11 items-center justify-center rounded-full bg-zinc-100 text-zinc-500" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-5">
+                <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+              </svg>
+            </span>
+          </div>
+
+          {% if current_user %}
+            <div class="mb-5 flex flex-col items-center">
+              <div
+                class="mb-2 size-11 rounded-full bg-zinc-200 bg-cover bg-center"
+                {% if current_user.image %}
+                  style="background-image: url('{{ current_user.image }}')"
+                {% endif %}
+              ></div>
+              <div class="flex items-center gap-2 text-sm text-zinc-600">
+                <span class="font-medium text-zinc-800">{{ current_user.name }}</span>
+                {% form_tag 'sign_out' %}
+                  <button type="submit" class="text-zinc-400 underline-offset-2 hover:text-zinc-700 hover:underline">{{ logout_button_text }}</button>
+                {% endform_tag %}
+              </div>
+            </div>
+          {% endif %}
+
+          <p class="mb-6 text-center text-sm leading-6 text-zinc-500">
+            {% if current_user %}
+              {{ user_no_permission_text }}
+            {% else %}
+              {{ page_restricted_text }}
+            {% endif %}
+          </p>
+
+          {% if page.password_login_enabled %}
+            {% form_tag 'sign_in_with_password', id: 'js--sign-in-form' %}
+              <div class="flex items-stretch gap-2">
+                <input
+                  type="password"
+                  name="{{ form.password_field_name }}"
+                  placeholder="{{ input_password_placeholder }}"
+                  class="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white"
+                >
+                <button
+                  type="submit"
+                  class="shrink-0 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-black"
+                >{{ login_button_text }}</button>
+              </div>
+              {% if form.error_message != blank %}
+                <p class="mt-2 text-sm text-red-600">{{ form.error_message }}</p>
+              {% endif %}
+            {% endform_tag %}
+          {% endif %}
+
+          {% unless current_user %}
+            {% if page.password_login_enabled and (site.baklib_login_enabled or site.sso_login_enabled) %}
+              <div class="my-6 flex items-center gap-3 text-xs uppercase tracking-wider text-zinc-400">
+                <div class="h-px flex-1 bg-zinc-200"></div>
+                <p>{{ or_text }}</p>
+                <div class="h-px flex-1 bg-zinc-200"></div>
+              </div>
+            {% endif %}
+
+            <div class="space-y-2.5">
+              {% if site.baklib_login_enabled %}
+                {% form_tag 'sign_in_with_baklib' %}
+                  <input
+                    type="submit"
+                    value="{{ baklib_login_text }}"
+                    class="w-full cursor-pointer rounded-lg bg-zinc-900 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-black"
+                    data-disable-with=" ... "
+                  >
+                {% endform_tag %}
+              {% endif %}
+              {% if site.sso_login_enabled %}
+                {% form_tag 'sign_in_with_sso' %}
+                  <input
+                    type="submit"
+                    value="{{ sso_login_text }}"
+                    class="w-full cursor-pointer rounded-lg border border-zinc-200 bg-white px-5 py-2.5 text-center text-sm font-medium text-zinc-800 transition hover:bg-zinc-50"
+                    data-disable-with=" ... "
+                  >
+                {% endform_tag %}
+              {% endif %}
+            </div>
+          {% endunless %}
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

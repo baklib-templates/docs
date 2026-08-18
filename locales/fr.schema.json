@@ -254,6 +254,14 @@
         "label": "Texte de fin IA",
         "info": "Ajoute une phrase après la réponse de l’IA"
       },
+      "user_no_permission_text": {
+        "label": "Message sans permission (connecté)",
+        "info": "Affiché lorsqu’un utilisateur connecté n’a pas accès à la page. Laissez vide pour le texte par défaut."
+      },
+      "page_restricted_text": {
+        "label": "Message de page restreinte",
+        "info": "Affiché lorsque la page est restreinte et que le visiteur n’est pas connecté. Laissez vide pour le texte par défaut."
+      },
       "feedback_helper_text": {
         "label": "Textes d’aide pour le retour sur la page",
         "info": "JSON : yes / no avec label, title, items",

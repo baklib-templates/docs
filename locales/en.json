@@ -8,6 +8,14 @@
     "header": {
       "ask_ai": "Ask AI"
     },
+    "header_user_account": {
+      "user_center": "Account",
+      "profile": "Profile",
+      "signout_loading": "Signing out...",
+      "signin_loading": "Signing in...",
+      "signin": "Sign in",
+      "create_account": "Create account"
+    },
     "footer": {
       "copyright": "All Rights Reserved"
     },

@@ -254,6 +254,14 @@
         "label": "KI-Abschlusstext",
         "info": "Fügt nach der KI-Antwort einen Satz hinzu"
       },
+      "user_no_permission_text": {
+        "label": "Hinweis ohne Berechtigung (angemeldet)",
+        "info": "Wird angezeigt, wenn ein angemeldeter Nutzer keine Zugriffsrechte hat. Leer lassen für den Standardtext."
+      },
+      "page_restricted_text": {
+        "label": "Hinweis bei eingeschränkter Seite",
+        "info": "Wird angezeigt, wenn die Seite eingeschränkt ist und der Besucher nicht angemeldet ist. Leer lassen für den Standardtext."
+      },
       "feedback_helper_text": {
         "label": "Hilfetexte für Seitenfeedback",
         "info": "JSON: yes / no jeweils mit label, title, items",
