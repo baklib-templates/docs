@@ -67,7 +67,7 @@
           "name": "t:schema.recommendations.fashion.name",
           "colors": {
             "--theme-color-base-100": "#ffffff",
-            "--theme-color-base-200": "#C9EBF0",
+            "--theme-color-base-200": "#F3F9FA",
             "--theme-color-base-300": "#e0e0e0",
             "--theme-color-base-content": "#212121",
             "--theme-color-primary": "#03A9F4",

@@ -1,7 +1,7 @@
 {% comment %}
   Shared search + AI controls（只负责打开 search modal；搜索范围由 modal 自身按当前 page 推导）。
   locals:
-    - variant: 'hero' | 'inline' (default hero)
+    - variant: 'hero' | 'inline' | 'sidebar' (default hero)
     - search_placeholder: optional placeholder text
 {% endcomment %}
 {% assign variant = variant | default: 'hero' %}
@@ -15,16 +15,23 @@
   {% endif %}
 {% endif %}
 
-{% if variant == 'inline' %}
+{% if variant == 'inline' or variant == 'sidebar' %}
   {% if search_placeholder != blank %}
     {% assign placeholder = search_placeholder %}
   {% else %}
     {% assign placeholder = 'search.placeholder' | t: '搜索...' %}
   {% endif %}
-  <div class="flex shrink-0 items-center gap-1.5">
+  {% if variant == 'sidebar' %}
+    {% assign search_btn_class = 'btn btn-ghost btn-sm h-9 min-w-0 flex-1 gap-1.5 rounded-full border border-base-300/80 bg-base-100 px-3 text-base-content/70 hover:border-primary/40 hover:text-base-content' %}
+    {% assign search_wrap_class = 'flex w-full min-w-0 items-center gap-1.5' %}
+  {% else %}
+    {% assign search_btn_class = 'btn btn-ghost btn-sm h-9 min-w-[14rem] max-w-[24rem] gap-1.5 rounded-full border border-base-300/80 bg-base-100 px-3 text-base-content/70 hover:border-primary/40 hover:text-base-content sm:min-w-[16rem]' %}
+    {% assign search_wrap_class = 'flex shrink-0 items-center gap-1.5' %}
+  {% endif %}
+  <div class="{{ search_wrap_class }}">
     <button
       type="button"
-      class="btn btn-ghost btn-sm h-9 min-w-[14rem] max-w-[24rem] gap-1.5 rounded-full border border-base-300/80 bg-base-100 px-3 text-base-content/70 hover:border-primary/40 hover:text-base-content sm:min-w-[16rem]"
+      class="{{ search_btn_class }}"
       data-action="click->header-search#openModal"
       aria-haspopup="dialog"
       aria-label="{{ placeholder }}"
@@ -35,7 +42,7 @@
     {% if show_ai_chat %}
       <button
         type="button"
-        class="btn btn-ghost btn-sm btn-square h-9 w-9 rounded-full border border-base-300/80 bg-base-100 text-base-content/70 hover:border-primary/40 hover:text-primary"
+        class="btn btn-ghost btn-sm btn-square h-9 w-9 shrink-0 rounded-full border border-base-300/80 bg-base-100 text-base-content/70 hover:border-primary/40 hover:text-primary"
         @click="toggleAiAssistant()"
         aria-label="{{ 'snippets.header.ask_ai' | t: '问 AI' }}"
       >

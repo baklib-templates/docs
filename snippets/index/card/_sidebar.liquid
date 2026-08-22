@@ -1,5 +1,5 @@
 {% comment %} Card 文档布局左侧栏顶区：搜索 + Ask AI {% endcomment %}
 {% assign sidebar_search_placeholder = 'snippets.card.home.search_placeholder' | t: 'Search...' %}
 <div class="hidden shrink-0 space-y-3 px-2 pb-3 pt-3 lg:block lg:px-3 lg:pt-4">
-  {% render 'index/search_ai_controls', variant: 'inline', search_placeholder: sidebar_search_placeholder %}
+  {% render 'index/search_ai_controls', variant: 'sidebar', search_placeholder: sidebar_search_placeholder %}
 </div>

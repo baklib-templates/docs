@@ -152,7 +152,7 @@
       <div class="drawer-side z-50 lg:sticky lg:top-[var(--header-height)] lg:max-h-[calc(100vh-var(--header-height))]">
         <label for="my-drawer-3" aria-label="{{ 'snippets.card.nav.close_sidebar' | t: '关闭导航菜单' }}" class="drawer-overlay"></label>
         <aside
-          class="flex h-full w-[var(--left-sidebar-width)] flex-col border-r border-base-300 bg-base-200 lg:h-[calc(100vh-var(--header-height))] lg:max-h-[calc(100vh-var(--header-height))]"
+          class="flex h-full w-[var(--left-sidebar-width)] flex-col border-r border-base-300 bg-base-100 lg:h-[calc(100vh-var(--header-height))] lg:max-h-[calc(100vh-var(--header-height))]"
           @click="
             const a = $event.target.closest('a[href]');
             const href = a?.getAttribute('href');
