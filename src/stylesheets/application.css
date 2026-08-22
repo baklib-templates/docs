@@ -90,8 +90,8 @@
   width: 100%;
   flex-direction: column;
   flex-wrap: wrap;
-  --menu-active-fg: var(--color-neutral-content);
-  --menu-active-bg: var(--color-neutral);
+  --menu-active-fg: var(--color-primary);
+  --menu-active-bg: color-mix(in oklab, var(--color-primary) 12%, transparent);
   font-size: 0.875rem;
 
   :where(li) {
@@ -111,21 +111,52 @@
   }
 }
 
-summary.menu-active,
-summary:has(.menu-active) {
-  @apply text-neutral-content bg-neutral;
+/* 搜索弹层：键盘上下键选中的结果行 */
+.search-modal__row[data-search-item-selected] {
+  @apply border-base-300 bg-base-200/60;
 }
 
-#page-content.ProseMirror a {
-  word-break: break-all;
+/* 导航当前项：三套布局统一为 primary 淡底 + primary 文字，neutral 仅留给 tooltip */
+.menu,
+.custom-menu {
+  --menu-active-fg: var(--color-primary);
+  --menu-active-bg: color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+.menu .menu-active,
+.custom-menu .menu-active,
+summary.menu-active,
+summary:has(.menu-active) {
+  @apply bg-primary/12 font-semibold text-primary;
+}
+
+/* 正文容器有 .ProseMirror（三套布局）与 #page-content.ProseMirror（页面列表）两种写法，
+   统一用重复类名提高优先级，覆盖平台 editor-render.css。平台部分规则直接引用
+   --theme-color-*（只有亮色值），这里改回 --color-*，正文才会跟随暗色模式。 */
+.ProseMirror.ProseMirror {
+  color: var(--color-base-content);
+}
+
+.ProseMirror.ProseMirror a {
+  /* 只在单词本身放不下时才断行，避免把普通英文单词从中间截断 */
+  overflow-wrap: break-word;
   @apply text-primary;
 }
 
-#page-content.ProseMirror .table-container {
+.ProseMirror.ProseMirror .table-container {
   @apply max-w-full overflow-x-auto;
 }
 
-#page-content.ProseMirror code {
+/* 覆盖平台 editor-render.css 里表格单元格的 word-break: break-all，
+   否则普通英文单词会被从中间截断。正文容器有 .ProseMirror 与
+   #page-content.ProseMirror 两种写法，重复类名以提高优先级同时覆盖两者。 */
+.ProseMirror.ProseMirror table td,
+.ProseMirror.ProseMirror table th {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.ProseMirror.ProseMirror code {
   @apply text-sm;
 }
 
@@ -138,6 +169,74 @@ summary:has(.menu-active) {
 
 [x-cloak] {
   display: none;
+}
+
+/* 首页 Section 悬浮导航：默认只露出刻度，hover/聚焦时展开显示标题 */
+.home-section-nav {
+  --home-section-nav-color: var(--color-primary);
+  @apply fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block;
+}
+
+.home-section-nav:not(.is-ready) {
+  display: none;
+}
+
+.home-section-nav__panel {
+  @apply flex flex-col rounded-xl border border-transparent p-1.5 transition-all duration-200;
+}
+
+.home-section-nav:hover .home-section-nav__panel,
+.home-section-nav:focus-within .home-section-nav__panel {
+  @apply border-base-300 bg-base-100/95 shadow-lg backdrop-blur-sm;
+}
+
+.home-section-nav__title {
+  @apply hidden px-2 pb-1.5 text-right text-[0.7rem] font-semibold tracking-wide text-base-content/50;
+}
+
+.home-section-nav__list {
+  @apply m-0 flex list-none flex-col gap-0.5 p-0;
+}
+
+.home-section-nav__link {
+  @apply flex cursor-pointer items-center justify-end gap-2 rounded-lg py-1 pl-2 pr-1 no-underline;
+}
+
+.home-section-nav__label {
+  @apply hidden max-w-48 truncate text-[0.8rem] leading-5 text-base-content/70 transition-colors;
+}
+
+.home-section-nav:hover .home-section-nav__title,
+.home-section-nav:focus-within .home-section-nav__title,
+.home-section-nav:hover .home-section-nav__label,
+.home-section-nav:focus-within .home-section-nav__label {
+  display: block;
+}
+
+.home-section-nav__tick {
+  @apply block h-0.5 w-5 shrink-0 rounded-full bg-base-content/20 transition-all duration-200;
+}
+
+.home-section-nav__link[data-passed="true"] .home-section-nav__tick {
+  @apply bg-base-content/40;
+}
+
+.home-section-nav__link:hover .home-section-nav__tick {
+  @apply bg-base-content/60;
+}
+
+.home-section-nav__link:hover .home-section-nav__label {
+  @apply text-base-content;
+}
+
+.home-section-nav__link[aria-current="true"] .home-section-nav__tick {
+  width: 1.75rem;
+  background-color: var(--home-section-nav-color);
+}
+
+.home-section-nav__link[aria-current="true"] .home-section-nav__label {
+  color: var(--home-section-nav-color);
+  @apply font-semibold;
 }
 
 /* TOC：当前小节高亮（toc_controller 为当前项添加 .is-toc-active） */

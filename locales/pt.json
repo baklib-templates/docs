@@ -1,0 +1,232 @@
+{
+  "layout": {
+    "theme": {
+      "search_keywords_label": "Pesquisas populares"
+    }
+  },
+  "snippets": {
+    "header": {
+      "ask_ai": "Perguntar à IA"
+    },
+    "footer": {
+      "copyright": "Todos os direitos reservados"
+    },
+    "feedback_form": {
+      "title": "Enviar feedback",
+      "message_label": "Mensagem",
+      "message_placeholder": "Digite seu feedback",
+      "message_required": "A mensagem de feedback não pode ficar vazia",
+      "submit": "Enviar",
+      "cancel": "Cancelar"
+    },
+    "feedback_button": {
+      "title_posted": "Obrigado pelo seu feedback",
+      "title_unposted": "Enviar feedback"
+    },
+    "page": {
+      "prev_page": "Anterior",
+      "next_page": "Próxima"
+    },
+    "default": {
+      "breadcrumb": {
+        "label": "Trilha de navegação"
+      },
+      "nav_tree": {
+        "toggle_submenu": "Expandir ou recolher o submenu"
+      },
+      "home": {
+        "search_placeholder": "Pesquisando…",
+        "channel_card_fallback_desc": "Consulte docs e guias deste canal.",
+        "guide_card_fallback_desc": "Abra este tópico para ver a documentação relacionada.",
+        "view_all": "Ver tudo",
+        "tag_recent": "Atualizado recentemente",
+        "rec_default_1": "Início rápido: ambiente e primeiro deploy",
+        "rec_default_2": "Autenticação de API e exemplos",
+        "rec_default_3": "Perguntas frequentes e solução de problemas",
+        "section_nav": {
+          "title": "Nesta página",
+          "hero": "Visão geral",
+          "latest_recommended": "Recentes e recomendados",
+          "feedback": "Precisa de ajuda",
+          "guide": "Início rápido",
+          "latest": "Recentes",
+          "recommended": "Recomendados"
+        }
+      },
+      "nav": {
+        "open_sidebar": "Abrir menu de navegação",
+        "close_sidebar": "Fechar menu de navegação",
+        "channels": "Canais"
+      }
+    },
+    "page_tools": {
+      "copy_page_label": "Copiar",
+      "copy_page_description": "Copiar esta página como Markdown para LLMs",
+      "open_in_chatgpt": "Abrir no ChatGPT",
+      "open_in_claude": "Abrir no Claude",
+      "ask_about_page": "Fazer uma pergunta sobre esta página",
+      "copy_mcp_label": "Copiar comando de instalação do MCP",
+      "copy_mcp_description": "Copiar o comando npx para instalar o servidor MCP",
+      "connect_to_cursor": "Conectar ao Cursor",
+      "connect_to_cursor_description": "Instalar o servidor MCP no Cursor",
+      "connect_to_vscode": "Conectar ao VS Code",
+      "connect_to_vscode_description": "Instalar o servidor MCP no VS Code"
+    },
+    "tree": {
+      "home": {
+        "search_placeholder": "Pesquisando…",
+        "channel_card_fallback_desc": "Consulte docs e guias deste tópico.",
+        "view_all": "Ver tudo",
+        "tag_tech": "Destaques técnicos",
+        "tag_official": "Oficial",
+        "rec_default_1": "[Núcleo] Padrões do setor e notas de revisão",
+        "rec_default_2": "[Manual] Pesquisa, exportação e processamento em lote",
+        "rec_default_3": "[Boas práticas] Checklist de colaboração em equipe",
+        "rec_default_4": "[Primeiros passos] Configuração antes do primeiro uso",
+        "rec_default_5": "Configuração do sistema e arquitetura",
+        "rec_default_6": "Erros comuns e solução de problemas"
+      },
+      "breadcrumb": {
+        "label": "Trilha de navegação"
+      },
+      "nav": {
+        "open_sidebar": "Abrir menu de navegação",
+        "close_sidebar": "Fechar menu de navegação"
+      }
+    },
+    "card": {
+      "breadcrumb": {
+        "label": "Trilha de navegação"
+      },
+      "nav": {
+        "open_sidebar": "Abrir navegação",
+        "close_sidebar": "Fechar menu de navegação"
+      },
+      "nav_tree": {
+        "toggle_submenu": "Expandir ou recolher o submenu"
+      },
+      "home": {
+        "search_placeholder": "Pesquisar docs ou fazer uma pergunta…",
+        "guide_card_fallback_desc": "Consulte docs e guias deste tópico.",
+        "view_all": "Ver tudo",
+        "rec_default_1": "Guia de sintaxe e formatação Markdown",
+        "rec_default_2": "Referência de renderização de blocos de código",
+        "rec_default_3": "Incorporação de mídia e lista de ativos permitidos"
+      }
+    },
+    "ai": {
+      "assistant_title": "Assistente de IA",
+      "send": "Enviar",
+      "pop_out_unsupported": "Picture-in-picture não é suportado neste navegador",
+      "pop_out_window": "Abrir em janela",
+      "dock_to_sidebar": "Fixar na barra lateral",
+      "pip_active": "O assistente de IA está aberto em outra janela",
+      "clear_chat": "Limpar conversa",
+      "input_placeholder": "Converse com a IA…",
+      "copy_response": "Copiar resposta",
+      "retry_response": "Gerar novamente",
+      "add_attachment": "Adicionar anexo",
+      "collapse": "Recolher",
+      "expand": "Expandir"
+    },
+    "home_feedback": {
+      "title": "Feedback",
+      "subtitle": "Descreva problemas, docs em falta ou sugestões — analisaremos em breve.",
+      "message_label": "Detalhes",
+      "message_placeholder": "Inclua a página, o cenário ou o conteúdo que esperava…",
+      "type_label": "Tipo de feedback"
+    },
+    "home": {
+      "feedback_btn": "Feedback"
+    },
+    "page_feedback": {
+      "cancel": "Cancelar",
+      "submit": "Enviar feedback",
+      "thanks": "Obrigado pelo feedback. Continuaremos a melhorar a experiência de conteúdo.",
+      "other": "Outro",
+      "other_prefix": "Outro: ",
+      "other_details_sr": "Detalhes de outro feedback"
+    },
+    "paginate": {
+      "previous": "Anterior",
+      "next": "Próxima",
+      "aria_label": "Paginação"
+    },
+    "search": {
+      "ask_ai_section": "Perguntar ao assistente de IA",
+      "ask_ai_lead": "Pode me falar sobre ",
+      "ask_ai_trailing": "?",
+      "ask_ai_ellipsis": "…",
+      "ask_ai_query_display": "%{query}",
+      "scope_label": "Âmbito da pesquisa",
+      "clear_scope": "Limpar o filtro de seção e pesquisar em todo o site",
+      "search_all": "Pesquisar em todo o site",
+      "search_all_hint": "Nenhum resultado nesta seção. Tente pesquisar em todo o site."
+    }
+  },
+  "templates": {
+    "feedback": {
+      "success_title": "Feedback enviado",
+      "success_message": "Obrigado pelo feedback. Continuaremos a melhorar a experiência.",
+      "error_title": "Falha no envio",
+      "error_message": "Algo deu errado. Verifique e tente novamente."
+    },
+    "search": {
+      "no_results": "Nenhum resultado encontrado",
+      "featured_label": "Destaque",
+      "title": "Pesquisar documentação",
+      "placeholder": "Pesquisar docs, guias e APIs…",
+      "results_for": "Resultados para",
+      "back_home": "Voltar ao início da documentação",
+      "view_more": "Ver mais resultados"
+    },
+    "page": {
+      "copy_success": "Link copiado",
+      "page_toc": "Índice",
+      "llm_prompt_template": "Leia %{url} para que eu possa fazer perguntas sobre o conteúdo.",
+      "llm_copying": "Copiando…",
+      "llm_copied": "Copiado"
+    }
+  },
+  "ai": {
+    "completed": "Resposta da IA concluída.",
+    "reading": "Lendo a documentação…",
+    "thinking": "A IA está pensando…",
+    "thinking_status": "Pensando…",
+    "network_error": "Erro de rede. Tente novamente.",
+    "timeout_error": "A solicitação expirou. Tente novamente.",
+    "copy_success": "Copiado",
+    "copy_error": "Falha ao copiar",
+    "ask_ai_message": "Fale-me sobre \"%{query}\"",
+    "input_placeholder": "Converse com a IA…",
+    "disclaimer": "O conteúdo é gerado por IA e pode conter erros. Verifique as informações."
+  },
+  "generic": {
+    "published_at": "Publicado em",
+    "feedback_created_at": "Último feedback em",
+    "buttons": {
+      "signout": "Sair",
+      "close": "Fechar"
+    },
+    "breadcrumb": {
+      "current": "Página atual"
+    }
+  },
+  "search": {
+    "esc_key": "ESC",
+    "placeholder": "Pesquisando…"
+  },
+  "placeholders": {
+    "search": ""
+  },
+  "default": {
+    "search": {
+      "ask_ai_message": "Fale-me sobre \"%{query}\""
+    }
+  },
+  "card": {
+    "search": {
+      "ask_ai_message": "Fale-me sobre \"%{query}\""
+    }
+  }
+}

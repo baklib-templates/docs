@@ -1,0 +1,367 @@
+{
+  "theme_label": "Docs",
+  "theme_description": "Pubblica documentazione che gli utenti leggeranno davvero: architettura dell'informazione chiara, ricerca istantanea e Q&A con IA già pronte. Trasforma la knowledge base in docs di prodotto curati senza realizzare un sito separato.",
+  "recommendations": {
+    "fashion": {
+      "name": "Fashion"
+    },
+    "cohere": {
+      "name": "Cohere"
+    },
+    "mintlify": {
+      "name": "Mintlify"
+    },
+    "notion": {
+      "name": "Notion"
+    }
+  },
+  "templates": {
+    "index": {
+      "shared": {
+        "groups": {
+          "home_config": "Impostazioni home",
+          "home_config_info_default": "Configura l'Hero della home Classic, le sezioni canale (area di testo), i contenuti recenti e le letture consigliate.",
+          "home_config_info_card": "Scegli un'opzione: ① Imposta “Pagina del sito in home” per mostrarla su /; ② Lascia vuoto per usare i campi predefiniti del layout Card (hero, parole chiave, guida rapida, ecc.). Le pagine possono entrare nella guida rapida dalle impostazioni pagina.",
+          "home_config_info_tree": "Scegli un'opzione: ① Imposta “Pagina del sito in home” su /; ② Lascia vuoto per usare la home predefinita del layout Tree (hero, card guida rapida, elenco consigliato, banner di aiuto).",
+          "home_hero": "Hero",
+          "home_hero_info": "Parte superiore della home: titolo, introduzione e ricerche popolari.",
+          "home_latest_recommended": "Recenti e consigliati",
+          "home_channels": "Sezioni canale",
+          "home_channels_info": "Elenchi di canali al centro della home. Le card style 5 / 3 usano il colore sotto.",
+          "home_help": "Banner di aiuto",
+          "home_section_nav": "Navigazione nella pagina",
+          "home_section_nav_info": "Sommario flottante a destra su desktop; evidenzia la sezione visibile durante lo scorrimento.",
+          "chrome": "Layout e navigazione",
+          "home_guide": "Guida rapida"
+        },
+        "settings": {
+          "home_page_path": {
+            "label": "Pagina del sito in home",
+            "info": "Percorso di una pagina del sito, es. /docs/getting-started, /guide/overview. Mostra titolo e corpo di quella pagina su / mantenendo l'URL su /. Se vuoto, usa i campi home predefiniti sotto (layout Card / Classic)."
+          },
+          "search_hot_keywords": {
+            "label": "Ricerche popolari",
+            "info": "Per l'area di ricerca della home Card e la modale di ricerca del sito. Usa interruzioni di riga per più parole chiave sotto la casella di ricerca."
+          },
+          "links_html": {
+            "label": "HTML elenco link personalizzato (barra laterale sinistra)",
+            "info": "Supporta tag HTML e stili Tailwind CSS limitati"
+          },
+          "home_help_title": {
+            "label": "Titolo del banner di aiuto",
+            "default": "Hai ancora domande?"
+          },
+          "home_help_description": {
+            "label": "Descrizione del banner di aiuto",
+            "default": "Non trovi ciò che ti serve? Invia feedback per aiutarci a migliorare la documentazione."
+          }
+        }
+      },
+      "default": {
+        "name": "Layout Classic",
+        "description": "Layout familiare con hero a gradiente soft e griglia di avvio a 3 colonne: l'opzione più sicura per docs di prodotto.",
+        "settings": {
+          "left_sidebar_width": {
+            "info": "La barra sinistra Classic include la navigazione canali; consigliato 400px"
+          },
+          "right_sidebar_width": {
+            "info": "Barra laterale dell'indice di pagina; consigliato 240px"
+          },
+          "search_hot_keywords": {
+            "default": "Primi passi\nDocumentazione API\nFAQ"
+          },
+          "home_hero_title": {
+            "label": "Titolo home",
+            "default": "Benvenuto nella documentazione del prodotto"
+          },
+          "home_hero_description": {
+            "label": "Sottotitolo / lead home",
+            "default": "Cerca, sfoglia i canali o chiedi all'IA per trovare rapidamente guide e docs API."
+          },
+          "classic_hero_padding_x": {
+            "label": "Padding orizzontale dell'Hero",
+            "info": "Controlla lo spazio tra il contenuto dell'Hero e i bordi sinistro e destro."
+          },
+          "classic_hero_padding_y": {
+            "label": "Padding verticale dell'Hero",
+            "info": "Controlla l'altezza dell'Hero; un valore maggiore lo rende più alto."
+          },
+          "classic_hero_background": {
+            "label": "Sfondo a gradiente dell'Hero",
+            "info": "Imposta colore iniziale, colore finale e direzione del gradiente."
+          },
+          "home_channel_sections": {
+            "label": "Sezioni canale della home",
+            "info": "Una sezione per riga: path[style[limit[name[description. style è style5, style4, style3 o style2. limit è quante pagine figlie di path mostrare. path deve iniziare con /, es. /faqs. Non usare [ in name o description. Lascia vuoto per nascondere tutte le sezioni canale.",
+            "default": "/product-knowledge[style5[5[Knowledge Base Menu[Filter and search content by categories\n/faqs[style4[4[故障FAQ[Browse our range of high-quality products.\n/notices[style3[3[通知公告[Find help by exploring different topics.\n/policies[style2[2[流程政策[Latest product launches, partnerships, and channel updates."
+          },
+          "home_guide_card_background": {
+            "label": "Sfondo della card categoria",
+            "info": "Colore di sfondo per le card style 5 e style 3."
+          },
+          "home_latest_title": {
+            "label": "Titolo sezione contenuti recenti",
+            "default": "Recenti"
+          },
+          "home_show_latest": {
+            "label": "Mostra sezione contenuti recenti"
+          },
+          "home_recommended_title": {
+            "label": "Titolo letture consigliate",
+            "default": "Letture consigliate"
+          },
+          "home_recommended_path": {
+            "label": "Percorso categoria consigliata",
+            "info": "Inserisci un percorso categoria interno, ad es. /notices. Le pagine figlie dirette appariranno in home."
+          },
+          "home_show_recommended": {
+            "label": "Mostra elenco letture consigliate"
+          },
+          "home_show_section_nav": {
+            "label": "Mostra la navigazione delle sezioni home",
+            "info": "Mostra a destra su desktop un sommario flottante delle sezioni home ed evidenzia la sezione visibile durante lo scorrimento."
+          },
+          "home_section_nav_color": {
+            "label": "Colore di evidenza della navigazione sezioni",
+            "info": "Lascia vuoto per usare il colore principale del tema."
+          }
+        }
+      },
+      "tree": {
+        "name": "Layout Tree",
+        "description": "Layout Tree: home con titolo hero, card guida rapida, elenco consigliato e banner feedback in basso; barra laterale IA e modale di ricerca come negli altri layout.",
+        "settings": {
+          "left_sidebar_width": {
+            "info": "Barra laterale Tree consigliata 264px (16.5rem)"
+          },
+          "search_hot_keywords": {
+            "default": "Primi passi\nFAQ\nConfigurazione\nGuida per principianti"
+          },
+          "home_hero_title": {
+            "label": "Titolo home",
+            "default": "Standard di prodotto e documentazione tecnica"
+          },
+          "home_hero_description": {
+            "label": "Sottotitolo / lead home",
+            "default": "Trova configurazione di sistema, standard, norme di settore e riferimenti tecnici essenziali in un unico posto."
+          },
+          "home_guide_section_title": {
+            "label": "Titolo sezione guida rapida",
+            "default": "Guida rapida"
+          },
+          "home_show_guide_section": {
+            "label": "Mostra sezione guida rapida"
+          },
+          "home_latest_title": {
+            "label": "Titolo sezione contenuti recenti",
+            "default": "Recenti"
+          },
+          "home_show_latest": {
+            "label": "Mostra sezione contenuti recenti"
+          },
+          "home_recommended_title": {
+            "label": "Titolo sezione consigliati",
+            "default": "Consigliati"
+          },
+          "home_show_recommended": {
+            "label": "Mostra sezione consigliati"
+          }
+        }
+      },
+      "card": {
+        "name": "Layout Card",
+        "description": "Layout Card: barra sinistra con logo, ricerca e navigazione raggruppata; corpo documento con eyebrow, Copia e indice; barra IA e modale di ricerca come negli altri layout.",
+        "settings": {
+          "left_sidebar_width": {
+            "info": "La barra Card è più stretta; consigliato 280px"
+          },
+          "right_sidebar_width": {
+            "info": "Barra laterale dell'indice di pagina; consigliato 240px"
+          },
+          "search_hot_keywords": {
+            "default": "Primi passi\nRiferimento API\nFAQ"
+          },
+          "home_hero_title": {
+            "label": "Titolo home",
+            "default": "Benvenuto nella documentazione"
+          },
+          "home_hero_description": {
+            "label": "Descrizione home",
+            "default": "L'hub di conoscenza del team: consulta standard, guide API e best practice per rilasciare più in fretta."
+          },
+          "home_guide_section_title": {
+            "label": "Titolo sezione guida rapida",
+            "default": "Guida rapida",
+            "placeholder": "Guida rapida"
+          },
+          "home_show_guide_section": {
+            "label": "Mostra sezione guida rapida"
+          },
+          "home_latest_title": {
+            "label": "Titolo sezione contenuti recenti",
+            "default": "Recenti"
+          },
+          "home_show_latest": {
+            "label": "Mostra sezione contenuti recenti"
+          },
+          "home_recommended_title": {
+            "label": "Titolo sezione consigliati",
+            "default": "Consigliati"
+          },
+          "home_show_recommended": {
+            "label": "Mostra sezione consigliati"
+          }
+        }
+      }
+    },
+    "page": {
+      "description": "Modello pagina di contenuto",
+      "settings": {
+        "custom_section_header": {
+          "content": "Personalizzazione pagina"
+        },
+        "custom_section_paragraph": {
+          "content": "I campi seguenti sono specifici della pagina e possono essere personalizzati via low-code"
+        },
+        "kb_sync_section_header": {
+          "content": "Sincronizzazione knowledge base"
+        },
+        "kb_sync_section_paragraph": {
+          "content": "Il contenuto seguente è sincronizzato dalla knowledge base e non va modificato"
+        },
+        "show_list": {
+          "label": "Mostra elenco sottopagine",
+          "info": "Se selezionato, l'elenco delle sottopagine viene mostrato nella pagina"
+        },
+        "show_on_home_guide": {
+          "label": "Mostra nella guida rapida home",
+          "info": "Se selezionato, compare nelle card guida rapida della home Card (fino a 3, quando il percorso home è vuoto). Se nessuna è selezionata, le pagine sono scelte per numero di visite."
+        },
+        "title": {
+          "label": "Titolo pagina",
+          "info": "Sincronizzato dalla knowledge base, non modificabile"
+        },
+        "tags": {
+          "label": "Tag pagina"
+        },
+        "description": {
+          "label": "Descrizione pagina"
+        },
+        "icon": {
+          "label": "Icona pagina",
+          "info": "Usata per mostrare l'icona della pagina; rapporto consigliato 1:1"
+        },
+        "content": {
+          "label": "Contenuto pagina",
+          "info": "Sincronizzato dalla fonte dati, non modificabile"
+        }
+      },
+      "name": "Pagina di contenuto"
+    }
+  },
+  "generic": {
+    "name": "Impostazioni generali",
+    "settings": {
+      "logo_url": {
+        "label": "Immagine logo",
+        "info": "Se è impostato un logo, viene mostrato nell'header; altrimenti: icona sito + nome sito"
+      },
+      "screen_width": {
+        "label": "Larghezza schermo",
+        "choices": {
+          "narrow": "Stretto (1024px)",
+          "medium": "Medio (1280px)",
+          "wide": "Largo (1536px)",
+          "full": "Schermo intero"
+        }
+      },
+      "left_sidebar_width": {
+        "label": "Larghezza barra sinistra (nelle pagine di dettaglio)"
+      },
+      "right_sidebar_width": {
+        "label": "Larghezza barra destra (nelle pagine di dettaglio)"
+      },
+      "enable_ai_chat_search": {
+        "label": "Abilita ricerca chat IA",
+        "info": "Se abilitato, il sito mostra i punti di ingresso dell'assistente IA e il pannello chat. Deseleziona per nasconderli. Il sito deve comunque avere la capacità di ricerca IA attiva."
+      },
+      "ai_search_completed_text": {
+        "label": "Testo al completamento IA",
+        "info": "Aggiungi una frase dopo che l'IA completa la risposta"
+      },
+      "feedback_helper_text": {
+        "label": "Testi di aiuto del feedback pagina",
+        "info": "JSON: yes / no, ciascuno con label (testo pulsante), title, items",
+        "default": "{\"yes\":{\"label\":\"Sì\",\"title\":\"Ottimo! Cosa ha funzionato meglio?\",\"items\":[\"La guida ha funzionato come previsto.\",\"Ho trovato facilmente le informazioni di cui avevo bisogno.\",\"Il prodotto e le sue funzioni erano facili da capire.\",\"La documentazione è aggiornata.\"]},\"no\":{\"label\":\"No\",\"title\":\"Come possiamo migliorare?\",\"items\":[\"Aiutami a iniziare più in fretta.\",\"Rendi più facile trovare ciò di cui ho bisogno.\",\"Aiuta gli utenti a capire il prodotto e le sue funzioni.\",\"Aggiorna questa documentazione.\"]}}"
+      },
+      "site_font_preset": {
+        "label": "Font del sito",
+        "info": "Scegli un preset tipografico per corpo e contenuti. I blocchi di codice mantengono font monospazio.",
+        "choices": {
+          "sans": "Sans-serif (predefinito)",
+          "zh_song": "Songti cinese",
+          "latin_serif": "Serif latino + fallback Songti",
+          "latin_sans": "Sans latino + sans cinese"
+        }
+      }
+    }
+  },
+  "page_config": {
+    "name": "Impostazioni pagina",
+    "settings": {
+      "show_published_at": {
+        "label": "Mostra data di pubblicazione"
+      },
+      "show_author": {
+        "label": "Mostra autore"
+      },
+      "show_page_tools_dropdown": {
+        "label": "Mostra menu strumenti pagina"
+      },
+      "feedback_enabled": {
+        "label": "Abilita feedback pagina"
+      }
+    }
+  },
+  "custom_html": {
+    "name": "Codice HTML personalizzato",
+    "settings": {
+      "head_html": {
+        "label": "HTML personalizzato nei tag <head></head>",
+        "info": "Supporta tag HTML e stili TailwindCSS limitati",
+        "placeholder": "Di solito usato per analytics, bot di assistenza, ecc."
+      },
+      "header_menu_html": {
+        "label": "Inserisci HTML nell'area di navigazione superiore",
+        "info": "Supporta tag HTML e stili TailwindCSS limitati",
+        "placeholder": "Di solito usato per link ad altri siti dell'azienda"
+      },
+      "footer_menu_html": {
+        "label": "Inserisci HTML nell'area inferiore (dentro il footer, footer_menu_html)",
+        "info": "L'intero contenuto del footer (nav, copyright, ICP, ecc.). Supporta HTML e TailwindCSS limitato.",
+        "placeholder": "Di solito usato per nav footer, link amici, copyright e avviso ICP"
+      }
+    }
+  },
+  "settings": {
+    "weixin_share": {
+      "title": "Configurazione WeChat",
+      "weixin_app_id": {
+        "label": "ID sviluppatore (AppID)",
+        "info": "<a href='https://mp.weixin.qq.com/cgi-bin/frame'>WeChat official account/setting and development/development interface management</a>"
+      },
+      "weixin_app_secret": {
+        "label": "Password sviluppatore (AppSecret)",
+        "info": "Obtain from <a href='https://mp.weixin.qq.com/cgi-bin/frame'>WeChat Official Account / Settings & Development / Development Interface Management</a>"
+      },
+      "weixin_enabled": {
+        "label": "Vuoi abilitare la condivisione WeChat?",
+        "info": "Provide the ability to share site pages on WeChat</br>Please configure the IP whitelist (ip: ${service_ip}) in the WeChat official account. After configuration, there will be a period of delay in effectiveness. </br>Check whether WeChat sharing permission is enabled, WeChat official account/setting and development/development interface management:<a href='https://mp.weixin.qq.com/cgi-bin/frame> Web service/sharing interface</a>.</br>Whether the sharing link is a card: enter the sharing card form from the card form, and enter the sharing link form from the link form; The initial link sharing on the webpage can be done through the company's service account or by bookmarking and sharing cards (this rule is a WeChat sharing restriction)."
+      },
+      "weixin_debug": {
+        "label": "Vuoi abilitare il messaggio di debug?",
+        "info": "Please only enable this option during the configuration phase; If WeChat sharing is not configured correctly when accessing the front-end site after activation, an error message will be automatically prompted"
+      }
+    }
+  }
+}

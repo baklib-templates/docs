@@ -42,7 +42,16 @@
         "tag_recent": "Mis à jour récemment",
         "rec_default_1": "Démarrage rapide : environnement et premier déploiement",
         "rec_default_2": "Authentification API et exemples",
-        "rec_default_3": "FAQ et dépannage"
+        "rec_default_3": "FAQ et dépannage",
+        "section_nav": {
+          "title": "Sur cette page",
+          "hero": "Aperçu",
+          "guide": "Démarrage rapide",
+          "latest": "Récent",
+          "recommended": "Recommandé",
+          "latest_recommended": "Récent et recommandé",
+          "feedback": "Besoin d’aide"
+        }
       },
       "nav": {
         "open_sidebar": "Ouvrir le menu de navigation",
@@ -148,7 +157,11 @@
       "ask_ai_lead": "Peux-tu me parler de ",
       "ask_ai_trailing": " ?",
       "ask_ai_ellipsis": "…",
-      "ask_ai_query_display": "%{query}"
+      "ask_ai_query_display": "%{query}",
+      "scope_label": "Zone de recherche",
+      "clear_scope": "Effacer le filtre de section et rechercher sur tout le site",
+      "search_all": "Rechercher sur tout le site",
+      "search_all_hint": "Aucun résultat dans cette section. Essayez une recherche sur tout le site."
     }
   },
   "templates": {
@@ -194,6 +207,9 @@
     "buttons": {
       "signout": "Se déconnecter",
       "close": "Fermer"
+    },
+    "breadcrumb": {
+      "current": "Page actuelle"
     }
   },
   "search": {

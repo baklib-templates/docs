@@ -1,35 +1,33 @@
 {% comment %} Card文档布局顶栏（仅移动端，PC 仍用侧栏 Logo/搜索）； {% endcomment %}
 <header
-  class="js--header sticky top-0 z-40 h-[calc(var(--header-height)+1.5rem)] bg-base-100/90 backdrop-blur-md supports-[backdrop-filter]:bg-base-100/80 lg:hidden"
+  class="js--header sticky top-0 z-40 h-[calc(var(--header-height)+1.5rem)] border-b border-base-300 bg-base-200 backdrop-blur-md lg:hidden"
 >
   <div
-    class="mx-auto grid h-full max-w-[var(--max-content-width)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-base-200 px-4"
+    class="mx-auto grid h-full max-w-[var(--max-content-width)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4"
   >
     {% assign default_site_icon = 'images/default-site-icon.svg' | asset_url %}
     <a
       href="{{ site.index_path }}"
-      class="flex min-w-0 items-center gap-2 justify-self-start font-semibold tracking-tight text-base-content"
+      class="flex min-w-0 items-center gap-1.5 justify-self-start tracking-tight text-base-content"
     >
       {% assign logo_url = site.settings.logo_url | presence %}
       {% if logo_url %}
-        <span class="inline-flex h-8 max-h-8 shrink-0 items-center justify-center">
-          <img src="{{ logo_url }}" class="h-full w-auto max-w-[10rem] rounded-md object-contain" width="160" height="32" alt="{{ site.name | escape_once }}">
+        <span class="inline-flex h-5 max-h-5 shrink-0 items-center justify-center">
+          <img src="{{ logo_url }}" class="h-full w-auto max-w-[10rem] object-contain" width="160" height="20" alt="{{ site.name | escape_once }}">
         </span>
       {% else %}
         {% assign favicon_url = site.favicon_url | presence | default: default_site_icon %}
         {% if favicon_url %}
-          <span class="inline-flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-md" aria-hidden="true">
-            <img src="{{ favicon_url }}" class="size-6 object-contain" width="24" height="24" alt="">
-          </span>
+          <img src="{{ favicon_url }}" class="size-5 shrink-0 object-contain" width="20" height="20" alt="">
         {% endif %}
-        <span class="truncate text-2xl md:text-3xl font-bold tracking-tight">{{ site.name }}</span>
+        <span class="truncate text-xl font-bold tracking-tight">{{ site.name }}</span>
       {% endif %}
     </a>
 
     <div class="flex items-center gap-3">
       <button
         type="button"
-        class="btn btn-ghost btn-sm btn-square text-base-content/60"
+        class="btn btn-ghost btn-sm btn-square text-base-content/70"
         data-action="click->header-search#openModal"
         aria-label="{{ 'search.placeholder' | t: '搜索...' }}"
         aria-haspopup="dialog"
@@ -37,10 +35,17 @@
         <span class="sr-only">{{ 'search.placeholder' | t: '搜索...' }}</span>
         <i class="ri-search-line text-base leading-none" aria-hidden="true"></i>
       </button>
-      {% if site.ai_search_enabled? and site.settings.enable_ai_chat_search %}
+      {% assign show_ai_chat = false %}
+      {% if site.ai_search_enabled? %}
+        {% assign _enable_ai_chat = site.settings.enable_ai_chat_search | default: true %}
+        {% if _enable_ai_chat != false and _enable_ai_chat != 'false' and _enable_ai_chat != 0 and _enable_ai_chat != '0' %}
+          {% assign show_ai_chat = true %}
+        {% endif %}
+      {% endif %}
+      {% if show_ai_chat %}
         <button
           type="button"
-          class="btn btn-ghost btn-sm btn-square text-base-content/60"
+          class="btn btn-ghost btn-sm btn-square text-base-content/70"
           @click="toggleAiAssistant()"
           aria-label="{{ 'snippets.header.ask_ai' | t: '问 AI' }}"
         >

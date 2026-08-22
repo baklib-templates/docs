@@ -1,87 +1,161 @@
+{% comment %}
+  Modal 预览（与 templates/search.liquid 独立）：
+  - 有 parent：在 parent.pages_in_list 里做标题关键词过滤，不调用全站 search，也不出「查看更多」
+  - parent 有值但页面不存在：报错，不静默全站
+  - 无 parent：全站 search + 「查看更多」（只带 q）
+{% endcomment %}
 {% layout none %}
-{% comment %} Shared search modal preview for Card / Classic / Tree layouts. {% endcomment %}
 {% assign q = params.q | strip %}
+{% assign parent_path = params.parent | strip %}
+{% assign scope_root = nil %}
+{% if parent_path != blank %}
+  {% assign scope_root = site.pages[parent_path] %}
+{% endif %}
 {% assign empty_message = "templates.search.no_results" | t: "没有找到相关结果" %}
 {% assign featured_label = "templates.search.featured_label" | t: "精选" %}
 {% assign view_more_label = "templates.search.view_more" | t: "查看更多结果" %}
+{% assign current_label = "generic.breadcrumb.current" | t: "正文" %}
 {% assign idx = 0 %}
+{% capture view_more_href %}{{ site.search_path }}?q={{ q | url_encode }}{% endcapture %}
+
 <turbo-frame id="search_preview_frame">
   {% if q == blank %}
   {% else %}
-    {% comment %} 弹层预览不记入搜索记录，避免逐字输入产生过程日志 {% endcomment %}
-    {% search site.pages, keywords: q, by_user: false %}
-      {% for link in search.extends %}
-        <a
-          href="{{ link.url }}"
-          data-turbo-frame="_top"
-          data-search-item
-          data-index="{{ idx }}"
-          class="search-modal__row group flex w-full min-w-0 items-start gap-2.5 rounded-xl border border-transparent px-2.5 py-2.5 text-left transition-colors hover:bg-base-200/80"
-        >
-          <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/15 text-xs font-bold text-primary" aria-hidden="true">↗</span>
-          <span class="min-w-0 flex-1">
-            <span class="mb-0.5 line-clamp-1 block text-[0.7rem] font-semibold uppercase tracking-wide text-base-content/45">{{ featured_label }}</span>
-            <span class="search-highlight-block line-clamp-2 block text-sm font-semibold leading-snug text-base-content">{{ link.link_text }}</span>
-          </span>
-          <svg class="search-modal__chev mt-1 size-4 shrink-0 text-base-content/30 opacity-0 transition-opacity group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" />
-          </svg>
-        </a>
-        {% assign idx = idx | plus: 1 %}
-      {% endfor %}
-
-      {% paginate_tag search.pages, as: 'items', per: 6, page: 1 %}
-        {% for page in items %}
+    {% if parent_path != blank and scope_root == nil %}
+      <div class="rounded-2xl border border-dashed border-warning/40 bg-warning/5 px-6 py-10 text-center">
+        <p class="text-sm text-base-content/70">无法定位栏目范围：{{ parent_path }}</p>
+      </div>
+    {% elsif scope_root %}
+      {% comment %} 范围搜索：在 parent.pages_in_list 里按标题做关键词过滤，不走全站 search {% endcomment %}
+      {% assign qd = q | downcase %}
+      {% assign hit_count = 0 %}
+      {% for item in scope_root.pages_in_list %}
+        {% assign item_title = item.link_text | default: item.title %}
+        {% assign item_title_d = item_title | downcase %}
+        {% if item_title_d contains qd %}
+          {% if hit_count >= 8 %}{% break %}{% endif %}
           {% capture bc_joined %}
-            {% for crumb in page.breadcrumb %}
-              {% unless forloop.first %}
-                ›
-              {% endunless %}
-              {{ crumb.link_text }}
+            {% for crumb in item.breadcrumb %}
+              {% unless forloop.first %} › {% endunless %}
+              {%- if forloop.last and forloop.length > 1 -%}{{ current_label }}{%- else -%}{{ crumb.link_text }}{%- endif -%}
             {% endfor %}
           {% endcapture %}
           <a
-            href="{{ page.path }}"
+            href="{{ item.path }}"
             data-turbo-frame="_top"
             data-search-item
             data-index="{{ idx }}"
-            class="search-modal__row group flex w-full min-w-0 items-start gap-2.5 rounded-xl border border-transparent px-2.5 py-2.5 text-left transition-colors hover:bg-base-200/80"
+            class="search-modal__row group flex w-full min-w-0 items-start gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-base-300 hover:bg-base-200/60"
           >
-            <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-base-200/80 text-xs font-bold text-base-content/50 group-hover:bg-base-300/80" aria-hidden="true">#</span>
+            <span class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-base-200 text-base-content/50 group-hover:bg-primary/10 group-hover:text-primary" aria-hidden="true">
+              <i class="ri-file-text-line text-sm" aria-hidden="true"></i>
+            </span>
             <span class="min-w-0 flex-1">
               {% assign bc_plain = bc_joined | strip %}
               {% if bc_plain != blank %}
-                <span class="search-highlight-block mb-0.5 line-clamp-1 block text-[0.7rem] text-base-content/45">{{ bc_plain }}</span>
+                <span class="mb-0.5 line-clamp-1 block text-[0.7rem] text-base-content/50">{{ bc_plain }}</span>
               {% endif %}
-              <span class="search-highlight-block line-clamp-2 block text-sm font-semibold leading-snug text-base-content">{{ page.highlighted_search_title }}</span>
-              {% unless page.highlighted_search_content == empty %}
-                <span class="search-highlight-block mt-1 line-clamp-2 block text-xs leading-relaxed text-base-content/55">{{ page.highlighted_search_content }}</span>
-              {% endunless %}
+              <span class="line-clamp-2 block text-sm font-semibold leading-snug text-base-content group-hover:text-primary sm:text-[0.95rem]">{{ item_title }}</span>
+              <span class="mt-1.5 block truncate font-mono text-[0.7rem] text-base-content/35">{{ item.path }}</span>
             </span>
-            <svg class="search-modal__chev mt-1 size-4 shrink-0 text-base-content/30 opacity-0 transition-opacity group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" />
-            </svg>
+            <i class="ri-arrow-right-s-line mt-1 shrink-0 text-lg text-base-content/35 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></i>
           </a>
           {% assign idx = idx | plus: 1 %}
-        {% else %}
-          {% if search.extends.size == 0 %}
-            <div class="rounded-xl border border-dashed border-base-300 bg-base-200/30 px-4 py-8 text-center text-sm text-base-content/60">
-              {{ empty_message }}
-            </div>
-          {% endif %}
-        {% endfor %}
-      {% endpaginate_tag %}
-    {% endsearch %}
+          {% assign hit_count = hit_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
 
-    <a
-      href="{{ site.search_path }}?q={{ q | url_encode }}"
-      data-turbo-frame="_top"
-      data-search-item
-      data-index="{{ idx }}"
-      class="search-modal__row group mt-1 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-base-300/80 px-2.5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-primary/10"
-    >
-      <span>{{ view_more_label }}</span>
-      <i class="ri-arrow-right-line text-base leading-none transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
-    </a>
+      {% if hit_count == 0 %}
+        <div class="rounded-2xl border border-dashed border-base-300 bg-base-200/30 px-6 py-12 text-center">
+          <i class="ri-search-eye-line mb-3 text-3xl text-base-content/35" aria-hidden="true"></i>
+          <p class="text-sm text-base-content/70">{{ empty_message }}</p>
+          <p class="mt-1.5 text-xs text-base-content/50">{{ 'snippets.search.search_all_hint' | t: '当前范围内没有结果，试试全站搜索' }}</p>
+          <a
+            href="{{ view_more_href | strip }}"
+            data-turbo-frame="_top"
+            data-action="click->header-search#searchAll"
+            class="btn btn-ghost btn-sm mt-4 gap-1.5 rounded-lg border border-base-300 text-sm font-medium text-primary hover:border-primary/40 hover:bg-primary/10"
+          >
+            <i class="ri-global-line text-base leading-none" aria-hidden="true"></i>
+            {{ 'snippets.search.search_all' | t: '搜索全站' }}
+          </a>
+        </div>
+      {% endif %}
+    {% else %}
+      {% search site.pages, keywords: q, by_user: false %}
+        {% for link in search.extends %}
+          <a
+            href="{{ link.url }}"
+            data-turbo-frame="_top"
+            data-search-item
+            data-index="{{ idx }}"
+            class="search-modal__row group flex w-full min-w-0 items-start gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-base-300 hover:bg-base-200/60"
+          >
+            <span class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-xs font-bold text-primary" aria-hidden="true">↗</span>
+            <span class="min-w-0 flex-1">
+              <span class="mb-0.5 block text-[0.7rem] font-semibold uppercase tracking-wide text-base-content/50">{{ featured_label }}</span>
+              <span class="search-highlight-block line-clamp-2 block text-sm font-semibold leading-snug text-base-content group-hover:text-primary sm:text-[0.95rem]">{{ link.link_text }}</span>
+              <span class="mt-1 block truncate font-mono text-xs text-base-content/35">{{ link.url }}</span>
+            </span>
+            <i class="ri-arrow-right-s-line mt-1 shrink-0 text-lg text-base-content/35 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></i>
+          </a>
+          {% assign idx = idx | plus: 1 %}
+        {% endfor %}
+
+        {% paginate_tag search.pages, as: 'items', per: 8, page: 1 %}
+          {% for page in items %}
+            {% capture bc_joined %}
+              {% for crumb in page.breadcrumb %}
+                {% unless forloop.first %} › {% endunless %}
+                {%- if forloop.last and forloop.length > 1 -%}{{ current_label }}{%- else -%}{{ crumb.link_text }}{%- endif -%}
+              {% endfor %}
+            {% endcapture %}
+            <a
+              href="{{ page.path }}"
+              data-turbo-frame="_top"
+              data-search-item
+              data-index="{{ idx }}"
+              class="search-modal__row group flex w-full min-w-0 items-start gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-base-300 hover:bg-base-200/60"
+            >
+              <span class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-base-200 text-base-content/50 group-hover:bg-primary/10 group-hover:text-primary" aria-hidden="true">
+                <i class="ri-file-text-line text-sm" aria-hidden="true"></i>
+              </span>
+              <span class="min-w-0 flex-1">
+                {% assign bc_plain = bc_joined | strip %}
+                {% if bc_plain != blank %}
+                  <span class="mb-0.5 line-clamp-1 block text-[0.7rem] text-base-content/50">{{ bc_plain }}</span>
+                {% endif %}
+                <span class="search-highlight-block line-clamp-2 block text-sm font-semibold leading-snug text-base-content group-hover:text-primary sm:text-[0.95rem]">{{ page.highlighted_search_title }}</span>
+                {% unless page.highlighted_search_content == empty %}
+                  <span class="search-highlight-block mt-1.5 line-clamp-2 block text-xs leading-relaxed text-base-content/50 sm:line-clamp-3 sm:text-[0.8125rem]">{{ page.highlighted_search_content }}</span>
+                {% endunless %}
+                <span class="mt-1.5 block truncate font-mono text-[0.7rem] text-base-content/35">{{ page.path }}</span>
+              </span>
+              <i class="ri-arrow-right-s-line mt-1 shrink-0 text-lg text-base-content/35 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></i>
+            </a>
+            {% assign idx = idx | plus: 1 %}
+          {% else %}
+            {% if search.extends.size == 0 %}
+              <div class="rounded-2xl border border-dashed border-base-300 bg-base-200/30 px-6 py-12 text-center">
+                <i class="ri-search-eye-line mb-3 text-3xl text-base-content/35" aria-hidden="true"></i>
+                <p class="text-sm text-base-content/70">{{ empty_message }}</p>
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endpaginate_tag %}
+      {% endsearch %}
+
+      {% comment %} 「查看更多」只在全站模式出现：search.liquid 不支持范围 {% endcomment %}
+      <a
+        href="{{ view_more_href | strip }}"
+        data-turbo-frame="_top"
+        data-search-item
+        data-index="{{ idx }}"
+        class="search-modal__row group mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-base-300/80 px-3 py-3 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-primary/10"
+      >
+        <span>{{ view_more_label }}</span>
+        <i class="ri-arrow-right-line text-base leading-none transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+      </a>
+    {% endif %}
   {% endif %}
 </turbo-frame>

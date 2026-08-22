@@ -16,6 +16,7 @@ import HeaderSearchController from "./header_search_controller"
 import ResizeBarController from "./resize_bar_controller"
 import AiPipController from "./ai_pip_controller"
 import CopyButtonController from "./copy_button_controller"
+import HomeSectionNavController from "./home_section_nav_controller"
 
 if (!window.Stimulus) {
   window.Stimulus = Application.start()
@@ -35,7 +36,10 @@ application.register('ai-search', AiSearchCompletionController)
 application.register('markdown', MarkdownController)
 application.register("copy-page", CopyPageController)
 application.register("page-tools", PageToolsController)
+// 覆盖平台 shared/main.js 中可能已注册的同名控制器，确保用的是主题这一版
+try { application.unload("header-search") } catch (_) {}
 application.register("header-search", HeaderSearchController)
 application.register("resize-bar", ResizeBarController)
 application.register("ai-pip", AiPipController)
 application.register("copy-button", CopyButtonController)
+application.register("home-section-nav", HomeSectionNavController)

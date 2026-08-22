@@ -54,13 +54,13 @@
                       {% if icon_url %}
                         <img src="{{ icon_url }}" class="size-6 shrink-0 rounded object-cover" alt="" loading="lazy" decoding="async" />
                       {% else %}
-                        <i class="ri-file-text-line text-lg text-base-content/40" aria-hidden="true"></i>
+                        <i class="ri-file-text-line text-lg text-base-content/35" aria-hidden="true"></i>
                       {% endif %}
                       <span class="font-medium text-base-content hover:underline">{{ child.link_text }}</span>
                     </div>
                     {% assign child_desc = child.settings.description | presence %}
                     {% if child_desc %}
-                      <p class="line-clamp-2 text-sm text-base-content/60">{{ child_desc }}</p>
+                      <p class="line-clamp-2 text-sm text-base-content/70">{{ child_desc }}</p>
                     {% endif %}
                   </a>
                 </li>

@@ -60,7 +60,16 @@
         "tag_recent": "最近更新",
         "rec_default_1": "快速开始：环境准备与首次部署",
         "rec_default_2": "API 认证与调用示例",
-        "rec_default_3": "常见问题与排错指引"
+        "rec_default_3": "常见问题与排错指引",
+        "section_nav": {
+          "title": "本页导航",
+          "hero": "概览",
+          "guide": "快速指引",
+          "latest": "最新内容",
+          "recommended": "推荐阅读",
+          "latest_recommended": "最新与推荐",
+          "feedback": "需要帮助"
+        }
       }
     },
     "page_tools": {
@@ -156,7 +165,11 @@
       "ask_ai_lead": "帮我介绍一下",
       "ask_ai_trailing": "",
       "ask_ai_ellipsis": "…",
-      "ask_ai_query_display": "「%{query}」"
+      "ask_ai_query_display": "「%{query}」",
+      "scope_label": "搜索范围",
+      "clear_scope": "清除栏目范围，改为全站搜索",
+      "search_all": "搜索全站",
+      "search_all_hint": "当前范围内没有结果，试试全站搜索"
     }
   },
   "templates": {
@@ -202,6 +215,9 @@
     "buttons": {
       "signout": "退出登录",
       "close": "关闭"
+    },
+    "breadcrumb": {
+      "current": "正文"
     }
   },
   "search": {

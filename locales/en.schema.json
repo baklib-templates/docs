@@ -23,7 +23,14 @@
           "home_config_info_default": "Choose one: ① Set “Site page shown on home” at /; ② Leave empty to use the Classic layout default home below (gradient hero, channel cards, etc.).",
           "home_config_info_card": "Choose one: ① Set “Site page shown on home” to display that page at /; ② Leave empty to use the Card docs layout default home fields below (hero, hot keywords, quick guide, etc.). Pages can join Quick guide via page settings.",
           "chrome": "Layout & navigation",
-          "home_config_info_tree": "Choose one: ① Set “Site page shown on home” at /; ② Leave empty to use the Tree docs layout default home below (hero, quick guide cards, recommended list, help banner)."
+          "home_config_info_tree": "Choose one: ① Set “Site page shown on home” at /; ② Leave empty to use the Tree docs layout default home below (hero, quick guide cards, recommended list, help banner).",
+          "home_hero": "Hero",
+          "home_hero_info": "Top of the homepage: title, intro, and popular searches.",
+          "home_guide": "Quick start",
+          "home_latest_recommended": "Latest & recommended",
+          "home_help": "Help banner",
+          "home_section_nav": "On-page navigation",
+          "home_section_nav_info": "Desktop floating TOC on the right; highlights the section in view as you scroll."
         },
         "settings": {
           "home_page_path": {
@@ -89,6 +96,14 @@
           },
           "home_show_recommended": {
             "label": "Show recommended reading list"
+          },
+          "home_show_section_nav": {
+            "label": "Show homepage section navigation",
+            "info": "Show a floating TOC of homepage sections on desktop; highlights the current section as you scroll."
+          },
+          "home_section_nav_color": {
+            "label": "Section navigation accent color",
+            "info": "Leave empty to use the theme primary color."
           }
         }
       },

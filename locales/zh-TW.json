@@ -42,7 +42,16 @@
         "tag_recent": "最近更新",
         "rec_default_1": "快速開始：環境準備與首次部署",
         "rec_default_2": "API 認證與呼叫範例",
-        "rec_default_3": "常見問題與排錯指引"
+        "rec_default_3": "常見問題與排錯指引",
+        "section_nav": {
+          "title": "本頁導覽",
+          "hero": "概覽",
+          "guide": "快速指引",
+          "latest": "最新內容",
+          "recommended": "推薦閱讀",
+          "latest_recommended": "最新與推薦",
+          "feedback": "需要協助"
+        }
       },
       "nav": {
         "open_sidebar": "開啟導覽選單",
@@ -148,7 +157,11 @@
       "ask_ai_lead": "幫我介紹一下",
       "ask_ai_trailing": "",
       "ask_ai_ellipsis": "…",
-      "ask_ai_query_display": "「%{query}」"
+      "ask_ai_query_display": "「%{query}」",
+      "scope_label": "搜尋範圍",
+      "clear_scope": "清除欄目範圍，改為全站搜尋",
+      "search_all": "搜尋全站",
+      "search_all_hint": "目前範圍內沒有結果，試試全站搜尋"
     }
   },
   "templates": {
@@ -194,6 +207,9 @@
     "buttons": {
       "signout": "登出",
       "close": "關閉"
+    },
+    "breadcrumb": {
+      "current": "正文"
     }
   },
   "search": {

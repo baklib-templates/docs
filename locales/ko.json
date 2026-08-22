@@ -42,7 +42,16 @@
         "tag_recent": "최근 업데이트",
         "rec_default_1": "빠른 시작: 환경 설정 및 첫 배포",
         "rec_default_2": "API 인증 및 호출 예제",
-        "rec_default_3": "FAQ 및 문제 해결"
+        "rec_default_3": "FAQ 및 문제 해결",
+        "section_nav": {
+          "title": "이 페이지",
+          "hero": "개요",
+          "guide": "빠른 안내",
+          "latest": "최신",
+          "recommended": "추천",
+          "latest_recommended": "최신과 추천",
+          "feedback": "도움이 필요하신가요"
+        }
       },
       "nav": {
         "open_sidebar": "내비게이션 메뉴 열기",
@@ -148,7 +157,11 @@
       "ask_ai_lead": "다음에 대해 알려 주세요: ",
       "ask_ai_trailing": "",
       "ask_ai_ellipsis": "…",
-      "ask_ai_query_display": "「%{query}」"
+      "ask_ai_query_display": "「%{query}」",
+      "scope_label": "검색 범위",
+      "clear_scope": "범위 해제 후 전체 검색",
+      "search_all": "전체 검색",
+      "search_all_hint": "이 범위에 결과가 없습니다. 사이트 전체에서 검색해 보세요."
     }
   },
   "templates": {
@@ -194,6 +207,9 @@
     "buttons": {
       "signout": "로그아웃",
       "close": "닫기"
+    },
+    "breadcrumb": {
+      "current": "본문"
     }
   },
   "search": {

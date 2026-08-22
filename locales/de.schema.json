@@ -23,7 +23,14 @@
           "home_config_info_default": "Wählen Sie: ① „Startseiten-Seite“ unter / setzen; ② leer lassen — Klassisches-Layout-Standardstartseite unten (Verlaufs-Hero, Kanal-Karten usw.).",
           "chrome": "Layout & Navigation",
           "home_config_info_card": "Entweder: ① „Site-Seite auf der Startseite“ setzen — Inhalt dieser Seite bei /; ② leer lassen — Karten-Dokulayout-Standardstartseite aus den Feldern unten (Hero, Schnellstart usw.). Seiten können in den Seiteneinstellungen für den Schnellstart aktiviert werden.",
-          "home_config_info_tree": "Wählen Sie: ① „Startseiten-Seite“ unter / setzen; ② leer lassen — Baum-Dokulayout-Standardstartseite unten (Titel, Schnellführer, Empfehlungen, Hilfe-Banner)."
+          "home_config_info_tree": "Wählen Sie: ① „Startseiten-Seite“ unter / setzen; ② leer lassen — Baum-Dokulayout-Standardstartseite unten (Titel, Schnellführer, Empfehlungen, Hilfe-Banner).",
+          "home_hero": "Hero",
+          "home_hero_info": "Oberer Bereich der Startseite: Titel, Einleitung und beliebte Suchbegriffe.",
+          "home_guide": "Schnellstart",
+          "home_latest_recommended": "Aktuell & empfohlen",
+          "home_help": "Hilfe-Banner",
+          "home_section_nav": "Seitennavigation",
+          "home_section_nav_info": "Schwebendes Inhaltsverzeichnis rechts auf dem Desktop; hebt den sichtbaren Abschnitt beim Scrollen hervor."
         },
         "settings": {
           "home_page_path": {
@@ -89,6 +96,14 @@
           },
           "home_show_recommended": {
             "label": "Empfohlene Liste anzeigen"
+          },
+          "home_show_section_nav": {
+            "label": "Startseiten-Abschnittsnavigation anzeigen",
+            "info": "Zeigt rechts auf dem Desktop eine schwebende Navigation der Startseiten-Abschnitte und hebt den aktuellen Abschnitt beim Scrollen hervor."
+          },
+          "home_section_nav_color": {
+            "label": "Akzentfarbe der Abschnittsnavigation",
+            "info": "Leer lassen, um die Primärfarbe des Themes zu verwenden."
           }
         }
       },

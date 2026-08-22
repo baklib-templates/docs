@@ -1,5 +1,6 @@
 {% comment %}
   Docs 全站搜索页：与 Card/Tree/Classic 统一的顶栏、输入框与结果列表风格。
+  仅全站搜索；栏目范围筛选只在 search modal 中处理。
 {% endcomment %}
 {% assign index_page = site.pages[site.index_path] %}
 {% assign hot_keywords = index_page.settings.search_hot_keywords | reg_split: "/\n/" %}
@@ -9,13 +10,19 @@
 {% assign featured_label = 'templates.search.featured_label' | t: '精选' %}
 {% assign results_for = 'templates.search.results_for' | t: '搜索结果' %}
 {% assign back_home = 'templates.search.back_home' | t: '返回文档首页' %}
+{% assign current_label = 'generic.breadcrumb.current' | t: '正文' %}
+
+{% assign search_keywords = search.keywords | strip %}
+{% if search_keywords == blank %}
+  {% assign search_keywords = params.q | strip %}
+{% endif %}
 {% assign has_query = false %}
-{% if search.keywords != blank or search.tag %}
+{% if search_keywords != blank or search.tag %}
   {% assign has_query = true %}
 {% endif %}
 
 <div class="min-h-screen bg-base-100 text-base-content">
-  <header class="sticky top-0 z-40 h-[var(--header-height)] border-b border-base-200 bg-base-100/95 backdrop-blur-md">
+  <header class="sticky top-0 z-40 h-[var(--header-height)] border-b border-base-300 bg-base-200 backdrop-blur-md">
     <div class="mx-auto flex h-full max-w-[var(--max-content-width)] items-center justify-between gap-4 px-4 lg:px-6">
       {% assign default_site_icon = 'images/default-site-icon.svg' | asset_url %}
       <a href="{{ site.index_path }}" class="flex min-w-0 shrink-0 items-center gap-2 font-semibold tracking-tight text-base-content">
@@ -48,21 +55,21 @@
 
       {% form_tag 'search', class: 'w-full' %}
         <label class="flex h-12 w-full cursor-text items-center gap-2.5 rounded-xl border border-base-300 bg-base-100 px-3.5 text-base-content shadow-sm transition focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10">
-          <i class="ri-search-line shrink-0 text-lg leading-none text-base-content/45" aria-hidden="true"></i>
+          <i class="ri-search-line shrink-0 text-lg leading-none text-base-content/50" aria-hidden="true"></i>
           <input
             type="search"
             name="{{ form.keywords_field_name }}"
-            value="{{ search.keywords | escape_once }}"
-            class="min-w-0 grow border-0 bg-transparent p-0 text-sm text-base-content outline-none placeholder:text-base-content/40 focus:outline-none sm:text-[0.95rem]"
+            value="{{ search_keywords | escape_once }}"
+            class="min-w-0 grow border-0 bg-transparent p-0 text-sm text-base-content outline-none placeholder:text-base-content/35 focus:outline-none sm:text-[0.95rem]"
             placeholder="{{ search_placeholder }}"
             autocomplete="off"
             autofocus
             x-init="$nextTick(() => { $el.focus(); const len = $el.value.length; $el.setSelectionRange(len, len); })"
           >
-          {% if search.keywords != blank %}
+          {% if search_keywords != blank %}
             <a
               href="{{ site.search_path }}"
-              class="btn btn-ghost btn-xs btn-circle text-base-content/45 hover:text-base-content"
+              class="btn btn-ghost btn-xs btn-circle text-base-content/50 hover:text-base-content"
               aria-label="{{ 'generic.buttons.close' | t: '关闭' }}"
             >
               <i class="ri-close-line text-base" aria-hidden="true"></i>
@@ -96,9 +103,9 @@
           {% if search.tag %}
             <span class="text-primary">{{ search.tag.name }}</span>
           {% endif %}
-          {% if search.keywords != blank %}
-            {% if search.tag %}<span class="text-base-content/30"> · </span>{% endif %}
-            <span class="text-base-content">「{{ search.keywords }}」</span>
+          {% if search_keywords != blank %}
+            {% if search.tag %}<span class="text-base-content/35"> · </span>{% endif %}
+            <span class="text-base-content">「{{ search_keywords }}」</span>
           {% endif %}
         </h2>
       </div>
@@ -130,7 +137,7 @@
               {% capture bc_joined %}
                 {% for crumb in result.breadcrumb %}
                   {% unless forloop.first %} › {% endunless %}
-                  {{ crumb.link_text }}
+                  {%- if forloop.last and forloop.length > 1 -%}{{ current_label }}{%- else -%}{{ crumb.link_text }}{%- endif -%}
                 {% endfor %}
               {% endcapture %}
               {% assign bc_plain = bc_joined | strip %}

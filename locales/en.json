@@ -50,7 +50,16 @@
         "tag_recent": "Recently updated",
         "rec_default_1": "Quick start: environment setup and first deploy",
         "rec_default_2": "API authentication and examples",
-        "rec_default_3": "FAQ and troubleshooting"
+        "rec_default_3": "FAQ and troubleshooting",
+        "section_nav": {
+          "title": "On this page",
+          "hero": "Overview",
+          "guide": "Quick start",
+          "latest": "Latest",
+          "recommended": "Recommended",
+          "latest_recommended": "Latest & recommended",
+          "feedback": "Need help"
+        }
       },
       "nav": {
         "open_sidebar": "Open navigation menu",
@@ -156,7 +165,11 @@
       "ask_ai_lead": "Can you tell me about ",
       "ask_ai_trailing": "?",
       "ask_ai_ellipsis": "…",
-      "ask_ai_query_display": "%{query}"
+      "ask_ai_query_display": "%{query}",
+      "scope_label": "Searching in",
+      "clear_scope": "Clear section filter and search the whole site",
+      "search_all": "Search all docs",
+      "search_all_hint": "Nothing in this section. Try searching the whole site."
     }
   },
   "templates": {
@@ -202,6 +215,9 @@
     "buttons": {
       "signout": "Sign Out",
       "close": "Close"
+    },
+    "breadcrumb": {
+      "current": "Current page"
     }
   },
   "search": {

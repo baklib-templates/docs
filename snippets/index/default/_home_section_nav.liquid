@@ -1,0 +1,22 @@
+{% comment %}
+  首页 Section 悬浮导航（右侧固定，滚动高亮）。
+  列表由 home_section_nav_controller 依据同一控制器作用域内的
+  [data-home-section-nav-target="section"] 元素及其 data-nav-title 生成，
+  因此新增/删除 Section 无需改动本片段。
+  @param nav_color {String} optional 高亮色，留空使用主题 primary
+  @param nav_label {String} optional 导航标题（无障碍标签）
+{% endcomment %}
+{% assign nav_label = nav_label | presence | default: '本页导航' %}
+
+<div
+  data-home-section-nav-target="panel"
+  class="home-section-nav print:hidden"
+  {% if nav_color != blank %}style="--home-section-nav-color: {{ nav_color }};"{% endif %}
+  x-show="!isAiOpen"
+  x-cloak
+>
+  <nav class="home-section-nav__panel" aria-label="{{ nav_label | escape_once }}">
+    <p class="home-section-nav__title">{{ nav_label }}</p>
+    <ul data-home-section-nav-target="list" class="home-section-nav__list"></ul>
+  </nav>
+</div>

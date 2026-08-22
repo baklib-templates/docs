@@ -57,9 +57,46 @@
   {% endfor %}
 {% endif %}
 
-<div class="w-full px-4 pb-12 pt-6 md:px-0 md:pt-8 lg:pb-16">
+{% comment %} Section 悬浮导航：开关（未配置时默认开启）+ 高亮色 {% endcomment %}
+{% assign section_nav_setting = page.settings.home_show_section_nav %}
+{% assign show_section_nav = true %}
+{% if section_nav_setting == false or section_nav_setting == 'false' or section_nav_setting == 0 or section_nav_setting == '0' %}
+  {% assign show_section_nav = false %}
+{% endif %}
+{% assign section_nav_color = page.settings.home_section_nav_color | presence %}
+{% assign section_nav_label = 'snippets.default.home.section_nav.title' | t: '本页导航' %}
+{% assign section_anchor_class = 'scroll-mt-[calc(var(--header-height)+4rem)]' %}
+
+{% assign nav_title_hero = 'snippets.default.home.section_nav.hero' | t: '概览' %}
+{% if hero_title != blank %}
+  {% assign nav_title_hero = hero_title %}
+{% endif %}
+{% assign nav_title_guide = 'snippets.default.home.section_nav.guide' | t: '快速指引' %}
+{% if guide_section_title != blank %}
+  {% assign nav_title_guide = guide_section_title %}
+{% endif %}
+{% assign nav_title_latest = 'snippets.default.home.section_nav.latest' | t: '最新内容' %}
+{% if latest_section_title != blank %}
+  {% assign nav_title_latest = latest_section_title %}
+{% endif %}
+{% assign nav_title_recommended = 'snippets.default.home.section_nav.recommended' | t: '推荐阅读' %}
+{% if recommended_title != blank %}
+  {% assign nav_title_recommended = recommended_title %}
+{% endif %}
+{% assign nav_title_feedback = 'snippets.default.home.section_nav.feedback' | t: '需要帮助' %}
+{% assign nav_title_feedback = page.settings.home_help_title | presence | default: nav_title_feedback %}
+
+<div
+  class="w-full px-4 pb-12 pt-6 md:px-0 md:pt-8 lg:pb-16"
+  {% if show_section_nav %}data-controller="home-section-nav"{% endif %}
+>
 {% comment %} Class经典布局 Hero：柔色渐变 + 居中搜索 / 问 AI {% endcomment %}
-  <section class="relative mb-10 overflow-hidden rounded-2xl border border-base-200/80 md:mb-14">
+  <section
+    id="section-hero"
+    data-home-section-nav-target="section"
+    data-nav-title="{{ nav_title_hero | escape_once }}"
+    class="relative mb-10 overflow-hidden rounded-2xl border border-base-300/80 md:mb-14 {{ section_anchor_class }}"
+  >
     <div
       class="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/15 via-base-100 to-secondary/10"
       aria-hidden="true"
@@ -85,19 +122,7 @@
         </p>
       {% endif %}
 
-      <div class="mx-auto flex w-full max-w-xl flex-col gap-2 sm:flex-row sm:items-stretch">
-        <button
-          type="button"
-          class="flex h-11 flex-1 cursor-pointer items-center rounded-xl border border-base-300/80 bg-base-100/90 px-3 text-left text-[0.85rem] text-base-content/60  backdrop-blur-sm transition hover:border-primary/40 hover:bg-base-100"
-          data-action="click->header-search#openModal"
-          aria-haspopup="dialog"
-        >
-          <i class="ri-search-line shrink-0 text-base text-primary" aria-hidden="true"></i>
-          <span class="ml-2.5 min-w-0 flex-1 truncate text-left">
-            {{ 'snippets.default.home.search_placeholder' | t: '搜索文档、指南与 API…' }}
-          </span>
-        </button>
-      </div>
+      {% render 'index/search_ai_controls', variant: 'hero' %}
 
       {% if hot_keywords.size > 0 %}
         <div class="mx-auto mt-4 flex max-w-xl flex-wrap items-center justify-center gap-2">
@@ -121,7 +146,12 @@
   </section>
 
   {% if show_guide_section %}
-    <div class="mb-10 md:mb-12">
+    <div
+      id="section-guide"
+      data-home-section-nav-target="section"
+      data-nav-title="{{ nav_title_guide | escape_once }}"
+      class="mb-10 md:mb-12 {{ section_anchor_class }}"
+    >
       {% if guide_section_title != blank %}
         <h2 class="mb-5 text-[0.75rem] font-bold tracking-widest text-base-content/50">
           {{ guide_section_title }}
@@ -155,7 +185,7 @@
               href="{{ channel.path }}"
               data-turbo-frame="main-content-frame"
               data-turbo-action="advance"
-              class="group flex flex-col rounded-2xl border border-base-200 bg-base-100 p-5  ring-1 ring-transparent transition hover:border-primary/30 hover:shadow-md {{ accent_ring }}"
+              class="group flex flex-col rounded-2xl border border-base-300 bg-base-100 p-5  ring-1 ring-transparent transition hover:border-primary/30 hover:shadow-md {{ accent_ring }}"
             >
               <div class="mb-4 flex items-start justify-between gap-2">
                 <div class="flex size-11 items-center justify-center rounded-xl {{ accent_icon }} transition group-hover:scale-105">
@@ -169,9 +199,9 @@
               </div>
               <h3 class="mb-1.5 text-base font-bold text-base-content">{{ channel.link_text }}</h3>
               {% if card_desc %}
-                <p class="line-clamp-3 text-sm leading-relaxed text-base-content/60">{{ card_desc }}</p>
+                <p class="line-clamp-3 text-sm leading-relaxed text-base-content/70">{{ card_desc }}</p>
               {% else %}
-                <p class="line-clamp-3 text-sm leading-relaxed text-base-content/60">
+                <p class="line-clamp-3 text-sm leading-relaxed text-base-content/70">
                   {{ 'snippets.default.home.channel_card_fallback_desc' | t: '浏览该频道下的文档与说明。' }}
                 </p>
               {% endif %}
@@ -211,9 +241,9 @@
               </div>
               <h3 class="mb-1.5 text-base font-bold text-base-content">{{ card_page.link_text }}</h3>
               {% if card_desc %}
-                <p class="line-clamp-3 text-sm text-base-content/60">{{ card_desc }}</p>
+                <p class="line-clamp-3 text-sm text-base-content/70">{{ card_desc }}</p>
               {% else %}
-                <p class="line-clamp-3 text-sm text-base-content/60">
+                <p class="line-clamp-3 text-sm text-base-content/70">
                   {{ 'snippets.default.home.guide_card_fallback_desc' | t }}
                 </p>
               {% endif %}
@@ -226,15 +256,20 @@
   {% endif %}
 
   {% if show_latest_section %}
-    <div class="mb-10 md:mb-12">
-      <div class="overflow-hidden rounded-2xl border border-base-200 bg-base-100">
-        <div class="flex items-center justify-between gap-3 border-b border-base-200 bg-base-200/30 px-5 py-3.5">
+    <div
+      id="section-latest"
+      data-home-section-nav-target="section"
+      data-nav-title="{{ nav_title_latest | escape_once }}"
+      class="mb-10 md:mb-12 {{ section_anchor_class }}"
+    >
+      <div class="overflow-hidden rounded-2xl border border-base-300 bg-base-100">
+        <div class="flex items-center justify-between gap-3 border-b border-base-300 bg-base-200/30 px-5 py-3.5">
           <h3 class="flex items-center gap-2 text-sm font-bold text-base-content">
             <i class="ri-time-line text-base text-primary" aria-hidden="true"></i>
             {{ latest_section_title }}
           </h3>
         </div>
-        <ul role="list" class="divide-y divide-base-200">
+        <ul role="list" class="divide-y divide-base-300">
           {% if latest_has_pages %}
             {% assign latest_shown = 0 %}
             {% for doc in latest_pages %}
@@ -253,7 +288,7 @@
                     </span>
                     <span class="line-clamp-2 font-medium text-base-content">{{ doc.link_text }}</span>
                   </div>
-                  <span class="shrink-0 text-[0.7rem] text-base-content/45">
+                  <span class="shrink-0 text-[0.7rem] text-base-content/50">
                     {% if doc.edited_at %}{{ doc.edited_at | time_ago }}{% else %}{{ 'snippets.default.home.tag_recent' | t: '最近更新' }}{% endif %}
                   </span>
                 </a>
@@ -267,9 +302,14 @@
   {% endif %}
 
   {% if show_recommended %}
-    <div class="mb-10 md:mb-12">
-      <div class="overflow-hidden rounded-2xl border border-base-200 bg-base-100 ">
-        <div class="flex items-center justify-between gap-3 border-b border-base-200 bg-base-200/30 px-5 py-3.5">
+    <div
+      id="section-recommended"
+      data-home-section-nav-target="section"
+      data-nav-title="{{ nav_title_recommended | escape_once }}"
+      class="mb-10 md:mb-12 {{ section_anchor_class }}"
+    >
+      <div class="overflow-hidden rounded-2xl border border-base-300 bg-base-100">
+        <div class="flex items-center justify-between gap-3 border-b border-base-300 bg-base-200/30 px-5 py-3.5">
           <h3 class="text-sm font-bold text-base-content">{{ recommended_title }}</h3>
           {% if first_channel %}
             <a
@@ -282,7 +322,7 @@
             </a>
           {% endif %}
         </div>
-        <ul role="list" class="divide-y divide-base-200">
+        <ul role="list" class="divide-y divide-base-300">
           {% for doc in recommended_pages %}
             <li>
               <a
@@ -297,7 +337,7 @@
                   </span>
                   <span class="line-clamp-2 font-medium text-base-content">{{ doc.link_text }}</span>
                 </div>
-                <span class="shrink-0 text-[0.7rem] text-base-content/45">
+                <span class="shrink-0 text-[0.7rem] text-base-content/50">
                   {% if doc.edited_at %}{{ doc.edited_at | time_ago }}{% else %}{{ 'snippets.default.home.tag_recent' | t: '最近更新' }}{% endif %}
                 </span>
               </a>
@@ -310,5 +350,18 @@
     </div>
   {% endif %}
 
-  {% render 'index/home_feedback_banner', page: page %}
+  {% if site.settings.feedback_enabled %}
+    <div
+      id="section-help"
+      data-home-section-nav-target="section"
+      data-nav-title="{{ nav_title_feedback | escape_once }}"
+      class="{{ section_anchor_class }}"
+    >
+      {% render 'index/home_feedback_banner', page: page %}
+    </div>
+  {% endif %}
+
+  {% if show_section_nav %}
+    {% render 'index/default/home_section_nav', nav_color: section_nav_color, nav_label: section_nav_label %}
+  {% endif %}
 </div>

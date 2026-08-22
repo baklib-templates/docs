@@ -1,19 +1,21 @@
 {% assign min_depth = min_depth | default: 1 %}
 {% assign depth = breadcrumb | size %}
+{% comment %} 末级与页面 H1 重复且往往很长；存在父级时用固定文案替代 {% endcomment %}
+{% assign current_label = 'generic.breadcrumb.current' | t: '正文' %}
 {% if depth > min_depth %}
   <nav class="flex items-center gap-x-2 text-sm leading-normal" aria-label="{{ 'snippets.card.breadcrumb.label' | t: '面包屑' }}">
     {% for crumb in breadcrumb %}
       {% if forloop.index0 != 0 %}
         {% if forloop.index0 > 1 %}
-          <span class="shrink-0 text-base-content/40 select-none" aria-hidden="true">></span>
+          <span class="shrink-0 text-base-content/35 select-none" aria-hidden="true">></span>
         {% endif %}
         {% if forloop.last %}
-          <span class="line-clamp-1 font-normal text-base-content">{{ crumb.link_text }}</span>
+          <span class="line-clamp-1 font-normal text-base-content truncate">{% if depth > 2 %}{{ current_label }}{% else %}{{ crumb.link_text }}{% endif %}</span>
         {% else %}
           <a
             href="{{ crumb.path }}"
             data-turbo-frame="_top"
-            class="line-clamp-1 text-base-content/60 transition-colors hover:text-base-content"
+            class="line-clamp-1 text-base-content/70 transition-colors hover:text-base-content"
           >
             {{- crumb.link_text -}}
           </a>

@@ -23,7 +23,14 @@
           "home_config_info_default": "Choisissez : ① définir la « page d’accueil du site » sur / ; ② laisser vide — accueil par défaut disposition classique ci-dessous (hero en dégradé, cartes de canaux, etc.).",
           "chrome": "Mise en page & navigation",
           "home_config_info_card": "Au choix : ① renseigner « Page du site affichée à l’accueil » — contenu de cette page sur / ; ② laisser vide — accueil par défaut disposition doc en cartes via les champs ci-dessous (hero, guide rapide, etc.). Les pages peuvent rejoindre le guide rapide dans leurs paramètres.",
-          "home_config_info_tree": "Choisissez : ① définir la « page d’accueil du site » sur / ; ② laisser vide — accueil par défaut disposition doc en arborescence ci-dessous (titre, guides rapides, recommandations, bannière d’aide)."
+          "home_config_info_tree": "Choisissez : ① définir la « page d’accueil du site » sur / ; ② laisser vide — accueil par défaut disposition doc en arborescence ci-dessous (titre, guides rapides, recommandations, bannière d’aide).",
+          "home_hero": "Hero",
+          "home_hero_info": "Haut de l’accueil : titre, introduction et recherches populaires.",
+          "home_guide": "Démarrage rapide",
+          "home_latest_recommended": "Récent et recommandé",
+          "home_help": "Bannière d’aide",
+          "home_section_nav": "Navigation dans la page",
+          "home_section_nav_info": "Sommaire flottant à droite sur ordinateur ; met en surbrillance la section visible au défilement."
         },
         "settings": {
           "home_page_path": {
@@ -89,6 +96,14 @@
           },
           "home_show_recommended": {
             "label": "Afficher la liste recommandée"
+          },
+          "home_show_section_nav": {
+            "label": "Afficher la navigation des sections d’accueil",
+            "info": "Affiche à droite sur ordinateur une navigation flottante des sections d’accueil et met en surbrillance la section visible au défilement."
+          },
+          "home_section_nav_color": {
+            "label": "Couleur d’accent de la navigation de sections",
+            "info": "Laisser vide pour utiliser la couleur principale du thème."
           }
         }
       },

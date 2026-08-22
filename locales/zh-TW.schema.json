@@ -9,7 +9,14 @@
           "home_config_info_default": "二選一：① 填寫「首頁展示的站內頁面」— 訪問 / 時展示該頁內容；② 路徑留空 — 使用本組下方配置生成 Class經典版面 預設首頁（漸層 Hero、頻道入門卡片等）。",
           "home_config_info_card": "二選一：① 填寫「首頁展示的站內頁面」— 訪問 / 時展示該頁內容；② 路徑留空 — 使用本組下方主標題、熱門搜尋、快速指引等項作為 Card文件版面 預設首頁。子頁面可在頁面設置中勾選「顯示在首頁快速指引」。",
           "chrome": "佈局與導覽",
-          "home_config_info_tree": "二選一：① 填寫「首頁展示的站內頁面」— 訪問 / 時展示該頁內容；② 路徑留空 — 使用本組下方配置生成 Tree文件版面 預設首頁（主標題、快速指引卡片、推薦內容列表、反饋橫幅）。"
+          "home_config_info_tree": "二選一：① 填寫「首頁展示的站內頁面」— 訪問 / 時展示該頁內容；② 路徑留空 — 使用本組下方配置生成 Tree文件版面 預設首頁（主標題、快速指引卡片、推薦內容列表、反饋橫幅）。",
+          "home_hero": "Hero 首屏",
+          "home_hero_info": "首頁頂部：標題、導語與熱門搜尋。",
+          "home_guide": "快速指引",
+          "home_latest_recommended": "最新與推薦",
+          "home_help": "底部求助",
+          "home_section_nav": "頁面內導覽",
+          "home_section_nav_info": "桌面端右側懸浮目錄，捲動時高亮目前板塊。"
         },
         "settings": {
           "home_page_path": {
@@ -75,6 +82,14 @@
           },
           "home_show_recommended": {
             "label": "顯示推薦閱讀列表"
+          },
+          "home_show_section_nav": {
+            "label": "顯示首頁 Section 懸浮導覽",
+            "info": "在桌面端右側顯示首頁各板塊的懸浮導覽，捲動時自動高亮目前板塊。"
+          },
+          "home_section_nav_color": {
+            "label": "Section 懸浮導覽高亮色",
+            "info": "留空則使用主題主色。"
           }
         }
       },

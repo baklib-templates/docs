@@ -23,7 +23,14 @@
           "home_config_info_default": "二选一：① 填写「首页展示的站内页面」— 访问 / 时展示该页内容；② 路径留空 — 使用本组下方配置生成 Class经典布局 默认首页（渐变 Hero、频道入门卡片等）。",
           "chrome": "布局与导航",
           "home_config_info_card": "二选一：① 填写「首页展示的站内页面」— 访问首页时展示该页内容；② 路径留空 — 使用本组下方主标题、热门搜索、快速指引等项作为 Card文档布局 默认首页。子页面可在页面设置中勾选「显示在首页快速指引」。",
-          "home_config_info_tree": "二选一：① 填写「首页展示的站内页面」— 访问 / 时展示该页内容；② 路径留空 — 使用本组下方配置生成 Tree文档布局 默认首页（主标题、快速指引卡片、推荐内容列表、反馈横幅）。"
+          "home_config_info_tree": "二选一：① 填写「首页展示的站内页面」— 访问 / 时展示该页内容；② 路径留空 — 使用本组下方配置生成 Tree文档布局 默认首页（主标题、快速指引卡片、推荐内容列表、反馈横幅）。",
+          "home_hero": "Hero 首屏",
+          "home_hero_info": "首页顶部：标题、导语与热门搜索。",
+          "home_guide": "快速指引",
+          "home_latest_recommended": "最新与推荐",
+          "home_help": "底部求助",
+          "home_section_nav": "页面内导航",
+          "home_section_nav_info": "桌面端右侧悬浮目录，滚动时高亮当前板块。"
         },
         "settings": {
           "home_page_path": {
@@ -89,6 +96,14 @@
           },
           "home_show_recommended": {
             "label": "显示推荐阅读列表"
+          },
+          "home_show_section_nav": {
+            "label": "显示首页 Section 悬浮导航",
+            "info": "在桌面端右侧显示首页各板块的悬浮导航，滚动时自动高亮当前板块。"
+          },
+          "home_section_nav_color": {
+            "label": "Section 悬浮导航高亮色",
+            "info": "留空则使用主题主色。"
           }
         }
       },

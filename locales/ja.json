@@ -42,7 +42,16 @@
         "tag_recent": "最近の更新",
         "rec_default_1": "クイックスタート：環境構築と初回デプロイ",
         "rec_default_2": "API 認証と呼び出し例",
-        "rec_default_3": "FAQ とトラブルシューティング"
+        "rec_default_3": "FAQ とトラブルシューティング",
+        "section_nav": {
+          "title": "このページ",
+          "hero": "概要",
+          "guide": "クイックガイド",
+          "latest": "最新",
+          "recommended": "おすすめ",
+          "latest_recommended": "最新とおすすめ",
+          "feedback": "ヘルプ"
+        }
       },
       "nav": {
         "open_sidebar": "ナビゲーションメニューを開く",
@@ -148,7 +157,11 @@
       "ask_ai_lead": "次について教えてください：",
       "ask_ai_trailing": "",
       "ask_ai_ellipsis": "…",
-      "ask_ai_query_display": "「%{query}」"
+      "ask_ai_query_display": "「%{query}」",
+      "scope_label": "検索範囲",
+      "clear_scope": "範囲を解除してサイト全体を検索",
+      "search_all": "サイト全体を検索",
+      "search_all_hint": "この範囲には結果がありません。サイト全体で検索してみてください。"
     }
   },
   "templates": {
@@ -194,6 +207,9 @@
     "buttons": {
       "signout": "ログアウト",
       "close": "閉じる"
+    },
+    "breadcrumb": {
+      "current": "本文"
     }
   },
   "search": {

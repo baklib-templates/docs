@@ -1,0 +1,74 @@
+{% comment %}
+  Shared search + AI controls（只负责打开 search modal；搜索范围由 modal 自身按当前 page 推导）。
+  locals:
+    - variant: 'hero' | 'inline' (default hero)
+    - search_placeholder: optional placeholder text
+{% endcomment %}
+{% assign variant = variant | default: 'hero' %}
+
+{% comment %} checkbox 可能序列化为字符串 "false"，不能只用 truthy 判断 {% endcomment %}
+{% assign show_ai_chat = false %}
+{% if site.ai_search_enabled? %}
+  {% assign _enable_ai_chat = site.settings.enable_ai_chat_search | default: true %}
+  {% if _enable_ai_chat != false and _enable_ai_chat != 'false' and _enable_ai_chat != 0 and _enable_ai_chat != '0' %}
+    {% assign show_ai_chat = true %}
+  {% endif %}
+{% endif %}
+
+{% if variant == 'inline' %}
+  {% if search_placeholder != blank %}
+    {% assign placeholder = search_placeholder %}
+  {% else %}
+    {% assign placeholder = 'search.placeholder' | t: '搜索...' %}
+  {% endif %}
+  <div class="flex shrink-0 items-center gap-1.5">
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm h-9 min-w-[14rem] max-w-[24rem] gap-1.5 rounded-full border border-base-300/80 bg-base-100 px-3 text-base-content/70 hover:border-primary/40 hover:text-base-content sm:min-w-[16rem]"
+      data-action="click->header-search#openModal"
+      aria-haspopup="dialog"
+      aria-label="{{ placeholder }}"
+    >
+      <i class="ri-search-line text-[0.95rem] leading-none" aria-hidden="true"></i>
+      <span class="min-w-0 flex-1 truncate text-left text-xs">{{ placeholder }}</span>
+    </button>
+    {% if show_ai_chat %}
+      <button
+        type="button"
+        class="btn btn-ghost btn-sm btn-square h-9 w-9 rounded-full border border-base-300/80 bg-base-100 text-base-content/70 hover:border-primary/40 hover:text-primary"
+        @click="toggleAiAssistant()"
+        aria-label="{{ 'snippets.header.ask_ai' | t: '问 AI' }}"
+      >
+        <i class="ri-sparkling-2-line text-[0.95rem] leading-none text-primary" aria-hidden="true"></i>
+      </button>
+    {% endif %}
+  </div>
+{% else %}
+  {% if search_placeholder != blank %}
+    {% assign placeholder = search_placeholder %}
+  {% else %}
+    {% assign placeholder = 'snippets.default.home.search_placeholder' | t: '搜索文档、指南与 API…' %}
+  {% endif %}
+  <div class="mx-auto flex w-full max-w-xl flex-col gap-2 sm:flex-row sm:items-stretch">
+    <button
+      type="button"
+      class="flex h-11 flex-1 cursor-pointer items-center rounded-xl border border-base-300/80 bg-base-100/90 px-3 text-left text-[0.85rem] text-base-content/70 backdrop-blur-sm transition hover:border-primary/40 hover:bg-base-100"
+      data-action="click->header-search#openModal"
+      aria-haspopup="dialog"
+    >
+      <i class="ri-search-line shrink-0 text-base text-primary" aria-hidden="true"></i>
+      <span class="ml-2.5 min-w-0 flex-1 truncate text-left">{{ placeholder }}</span>
+    </button>
+    {% if show_ai_chat %}
+      <button
+        type="button"
+        class="btn btn-ghost flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-base-300/80 bg-base-100/90 px-4 text-base-content/70 backdrop-blur-sm hover:border-primary/40 hover:bg-base-100 hover:text-primary"
+        @click="toggleAiAssistant()"
+        aria-label="{{ 'snippets.header.ask_ai' | t: '问 AI' }}"
+      >
+        <i class="ri-sparkling-2-line text-base leading-none text-primary" aria-hidden="true"></i>
+        <span class="text-sm font-medium">{{ 'snippets.header.ask_ai' | t: '问 AI' }}</span>
+      </button>
+    {% endif %}
+  </div>
+{% endif %}

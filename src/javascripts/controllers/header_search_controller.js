@@ -2,13 +2,13 @@ import { Controller } from "@hotwired/stimulus";
 import { buildUrl } from "../utils/index.js";
 
 /**
- * 顶栏搜索：⌘/Ctrl+K 切换弹层开关；ESC 关闭弹层（文档级监听，含焦点在热门词等控件上）。
- * 有关键词时展开结果区（Turbo 预览 + 热门词）与底部 AI 区，无关键词时仅保留搜索框。键盘 ↑/↓ 切换选中、Enter 跳转。
- * 弹层显隐由原生 dialog + DaisyUI（modal-box + modal-backdrop 表单）负责。
+ * 顶栏搜索。搜索范围的唯一信源是 modal 自身的 data-scope-path：
+ * modal 渲染在 #main-content-frame 内，Turbo 切页时随正文一起重渲染，
+ * 因此不需要任何跨页同步逻辑。首页渲染出的 data-scope-path 为空 = 全站搜索。
  */
 export default class extends Controller {
   static targets = [
-    "input", // 可选：旧版顶栏内联搜索框（有则 ⌘K 优先 focus）
+    "input",
     "metaKeyEl",
     "modal",
     "modalInput",
@@ -17,6 +17,8 @@ export default class extends Controller {
     "hotSection",
     "aiSection",
     "aiLink",
+    "searchIcon",
+    "searchAll",
   ];
   static values = {
     searchUrl: String,
@@ -28,45 +30,48 @@ export default class extends Controller {
   connect() {
     this._onDocKeydown = (event) => this.#onDocKeydown(event);
     document.addEventListener("keydown", this._onDocKeydown);
-    this.#syncMetaKeyLabel();
-
-    this._onDialogClose = () => {
-      // 延后到下一帧再改弹层内部 DOM，避免关闭瞬间仍可见时先被清空再消失造成「闪一下」
-      setTimeout(() => this.#resetModalState(), 200);
-    };
-    if (this.hasModalTarget) {
-      this.modalTarget.addEventListener("close", this._onDialogClose);
-    }
-
-    if (this.hasPreviewFrameTarget) {
-      this._onPreviewFrameLoad = (event) => {
-        if (event.target === this.previewFrameTarget) this.#afterPreviewFrameLoad();
-      };
-      this.previewFrameTarget.addEventListener("turbo:frame-load", this._onPreviewFrameLoad);
-      // Turbo 注入的链接上没有 Stimulus action，在 frame 上做 mouseover 委托高亮
-      this._onPreviewMouseOver = (event) => this.#onPreviewMouseOver(event);
-      this.previewFrameTarget.addEventListener("mouseover", this._onPreviewMouseOver);
-    }
 
     this.debounceTimer = null;
     this.selectedIndex = null;
+    this.#syncMetaKeyLabel();
   }
 
   disconnect() {
     document.removeEventListener("keydown", this._onDocKeydown);
-    if (this.hasModalTarget) {
-      this.modalTarget.removeEventListener("close", this._onDialogClose);
-    }
-    if (this.hasPreviewFrameTarget && this._onPreviewFrameLoad) {
-      this.previewFrameTarget.removeEventListener("turbo:frame-load", this._onPreviewFrameLoad);
-    }
-    if (this.hasPreviewFrameTarget && this._onPreviewMouseOver) {
-      this.previewFrameTarget.removeEventListener("mouseover", this._onPreviewMouseOver);
-    }
     this.#clearDebounce();
   }
 
-  /** 打开弹层：清空预览、滚回顶部、同步结果区/AI 显隐，下一帧聚焦输入 */
+  modalTargetConnected(el) {
+    this._onDialogClose = () => {
+      setTimeout(() => this.#resetModalState(), 200);
+    };
+    el.addEventListener("close", this._onDialogClose);
+  }
+
+  modalTargetDisconnected(el) {
+    if (this._onDialogClose) el.removeEventListener("close", this._onDialogClose);
+  }
+
+  previewFrameTargetConnected(el) {
+    this._onPreviewFrameLoad = (event) => {
+      if (event.target === el) this.#afterPreviewFrameLoad();
+    };
+    el.addEventListener("turbo:frame-load", this._onPreviewFrameLoad);
+    this._onPreviewMouseOver = (event) => this.#onPreviewMouseOver(event);
+    el.addEventListener("mouseover", this._onPreviewMouseOver);
+  }
+
+  previewFrameTargetDisconnected(el) {
+    if (this._onPreviewFrameLoad) el.removeEventListener("turbo:frame-load", this._onPreviewFrameLoad);
+    if (this._onPreviewMouseOver) el.removeEventListener("mouseover", this._onPreviewMouseOver);
+  }
+
+  /** 搜索范围：仅取自当前 modal 的 data-scope-path，空串表示全站 */
+  #scopePath() {
+    if (!this.hasModalTarget) return "";
+    return (this.modalTarget.dataset.scopePath || "").trim();
+  }
+
   openModal(event) {
     event?.preventDefault();
     if (!this.hasModalTarget) return;
@@ -77,7 +82,13 @@ export default class extends Controller {
     this.modalTarget.showModal();
     this.#syncSearchPanelsVisibility();
     this.#updateAiLink();
+    this.#syncSearchAllHref();
     requestAnimationFrame(() => this.modalInputTarget?.focus());
+  }
+
+  #previewQueryParams(q) {
+    const scope = this.#scopePath();
+    return scope ? { q, parent: scope } : { q };
   }
 
   closeModal() {
@@ -85,15 +96,13 @@ export default class extends Controller {
     if (this.modalTarget.open) this.modalTarget.close();
   }
 
-  /**
-   * 预览在 openModal、以及输入框删空关键词（#loadPreview）时再清。
-   */
   #resetModalState() {
     this.#clearDebounce();
     if (this.hasModalInputTarget) this.modalInputTarget.value = "";
     this.selectedIndex = null;
     this.#syncSearchPanelsVisibility();
     this.#updateAiLink();
+    this.#syncSearchAllHref();
   }
 
   #clearPreviewFrame() {
@@ -106,15 +115,28 @@ export default class extends Controller {
     this.#syncSearchPanelsVisibility();
     this.#debouncedLoadPreview();
     this.#updateAiLink();
+    this.#syncSearchAllHref();
   }
 
-  /** Enter 跳转；↑/↓ 在结果列表中循环切换选中（无结果时不拦截） */
+  searchAll(event) {
+    event?.preventDefault();
+    const url = this.#searchAllUrl();
+    if (!url) return;
+    this.#visitUrl(url);
+  }
+
   onModalKeydown(event) {
     if (event.key === "Enter") {
       const href = this.#selectedHref();
-      if (!href) return;
-      event.preventDefault();
-      this.#visitUrl(href);
+      if (href) {
+        event.preventDefault();
+        this.#visitUrl(href);
+        return;
+      }
+      if (this.#scopePath()) {
+        event.preventDefault();
+        this.searchAll();
+      }
       return;
     }
 
@@ -147,13 +169,11 @@ export default class extends Controller {
     this.#paintSelection();
   }
 
-  /** 鼠标离开结果列表区域：取消选中（与「仅键盘时默认第一条」配合） */
   clearListSelection() {
     this.selectedIndex = null;
     this.#paintSelection();
   }
 
-  /** 鼠标重新进入列表且无选中时，回到第一条 */
   resultsEnter() {
     const n = this.previewFrameTarget?.querySelectorAll("[data-search-item]").length ?? 0;
     if (this.selectedIndex == null && n > 0) {
@@ -162,7 +182,6 @@ export default class extends Controller {
     }
   }
 
-  /** 搜索弹窗底部「向 AI 提问」：关闭弹窗、打开侧栏并提交当前关键词 */
   askAiFromSearch(event) {
     event?.preventDefault();
     const q = (this.modalInputTarget?.value || "").trim();
@@ -175,7 +194,6 @@ export default class extends Controller {
     window.dispatchEvent(new CustomEvent("ai-send", { detail: { message } }));
   }
 
-  /** 首页 / 弹层内热门词：未打开弹层时先 openModal，再填入关键词并触发预览 */
   applyHotKeyword(event) {
     event?.preventDefault();
     const kw = (event.currentTarget?.dataset?.kw || "").trim();
@@ -196,16 +214,12 @@ export default class extends Controller {
     fillKeyword();
   }
 
-  /** ⌘/Ctrl+K：弹层已开则关，未开则开 */
   toggleModal() {
     if (!this.hasModalTarget) return;
     if (this.modalTarget.open) this.closeModal();
     else this.openModal();
   }
 
-  /**
-   * 无弹层时的 ⌘/Ctrl+K：若有可见内联 input 则聚焦；否则跳整页搜索。
-   */
   focusOrNavigate() {
     if (this.hasInputTarget) {
       const el = this.inputTarget;
@@ -220,7 +234,6 @@ export default class extends Controller {
   }
 
   #onDocKeydown(event) {
-    // 弹层打开时 ESC 一律关闭（焦点在输入框外的按钮上时，输入框上的 keydown 监听收不到）
     if (event.key === "Escape" && !event.isComposing) {
       if (this.hasModalTarget && this.modalTarget.open) {
         event.preventDefault();
@@ -249,7 +262,6 @@ export default class extends Controller {
     this.focusOrNavigate();
   }
 
-  /** 桌面快捷键提示：Mac 显示 ⌘，其它显示 Ctrl */
   #syncMetaKeyLabel() {
     if (!this.hasMetaKeyElTarget) return;
     const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
@@ -271,7 +283,6 @@ export default class extends Controller {
     }
   }
 
-  /** 通过修改 turbo-frame 的 src 触发预览请求；空关键词则清空 frame */
   #loadPreview() {
     if (!this.hasPreviewUrlValue || !this.previewUrlValue || !this.hasPreviewFrameTarget) return;
     const q = (this.modalInputTarget?.value || "").trim();
@@ -282,10 +293,9 @@ export default class extends Controller {
       this.#syncSearchPanelsVisibility();
       return;
     }
-    this.previewFrameTarget.src = buildUrl(this.previewUrlValue, { q });
+    this.previewFrameTarget.src = buildUrl(this.previewUrlValue, this.#previewQueryParams(q), true);
   }
 
-  /** 预览 HTML 替换进 frame 后：默认选中第一条 */
   #afterPreviewFrameLoad() {
     const n = this.previewFrameTarget?.querySelectorAll("[data-search-item]").length ?? 0;
     this.selectedIndex = n > 0 ? 0 : null;
@@ -312,7 +322,6 @@ export default class extends Controller {
     });
   }
 
-  /** 键盘移动选中项时，保证当前项在可滚动结果区内可见 */
   #scrollSelectedIntoView() {
     if (!this.hasPreviewFrameTarget || this.selectedIndex == null) return;
     const rows = this.previewFrameTarget.querySelectorAll("[data-search-item]");
@@ -329,10 +338,6 @@ export default class extends Controller {
     }
   }
 
-  /**
-   * 无关键词：隐藏结果滚动区（热门词 + turbo 预览）与底部 AI 区；有关键词时展开。
-   * 热门词：仅当配置了热词且尚未输入时可见；输入后隐藏（与原先一致）。
-   */
   #syncSearchPanelsVisibility() {
     const q = (this.modalInputTarget?.value || "").trim();
     const hasQuery = !!q;
@@ -350,7 +355,18 @@ export default class extends Controller {
     }
   }
 
-  /** 底部「向 AI 提问」预览文案中的关键词同步 */
+  #searchAllUrl() {
+    if (!this.hasSearchUrlValue || !this.searchUrlValue) return "";
+    const q = (this.modalInputTarget?.value || "").trim();
+    return q ? buildUrl(this.searchUrlValue, { q }, true) : this.searchUrlValue;
+  }
+
+  #syncSearchAllHref() {
+    if (!this.hasSearchAllTarget) return;
+    const url = this.#searchAllUrl();
+    if (url) this.searchAllTarget.setAttribute("href", url);
+  }
+
   #updateAiLink() {
     if (!this.hasAiLinkTarget) return;
     const q = (this.modalInputTarget?.value || "").trim();

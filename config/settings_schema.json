@@ -4,7 +4,7 @@
     "theme_name": "docs",
     "theme_label": "t:schema.theme_label",
     "theme_description": "t:schema.theme_description",
-    "theme_version": "1.2.1",
+    "theme_version": "1.2.2",
     "theme_syntax_version": "v2",
     "theme_scope": "wiki",
     "theme_author": "Baklib",
@@ -47,6 +47,18 @@
       {
         "name": "Français",
         "value": "fr"
+      },
+      {
+        "name": "Español",
+        "value": "es"
+      },
+      {
+        "name": "Português",
+        "value": "pt"
+      },
+      {
+        "name": "Italiano",
+        "value": "it"
       }
     ],
     "recommendations": {
@@ -73,7 +85,27 @@
             "--theme-color-warning": "#FFC107",
             "--theme-color-warning-content": "#212121",
             "--theme-color-error": "#F44336",
-            "--theme-color-error-content": "#ffffff"
+            "--theme-color-error-content": "#ffffff",
+            "--theme-color-base-100-dark": "#0D1B22",
+            "--theme-color-base-200-dark": "#132430",
+            "--theme-color-base-300-dark": "#1E3644",
+            "--theme-color-base-content-dark": "#E3F4F8",
+            "--theme-color-primary-dark": "#4FC3F7",
+            "--theme-color-primary-content-dark": "#05202A",
+            "--theme-color-secondary-dark": "#F06292",
+            "--theme-color-secondary-content-dark": "#2A0A16",
+            "--theme-color-accent-dark": "#CFCFCF",
+            "--theme-color-accent-content-dark": "#212121",
+            "--theme-color-neutral-dark": "#E3F4F8",
+            "--theme-color-neutral-content-dark": "#0D1B22",
+            "--theme-color-info-dark": "#64B5F6",
+            "--theme-color-info-content-dark": "#052033",
+            "--theme-color-success-dark": "#81C784",
+            "--theme-color-success-content-dark": "#052E16",
+            "--theme-color-warning-dark": "#FFD54F",
+            "--theme-color-warning-content-dark": "#2A1A05",
+            "--theme-color-error-dark": "#EF5350",
+            "--theme-color-error-content-dark": "#2E0A0A"
           }
         },
         "claude": {
@@ -98,7 +130,27 @@
             "--theme-color-warning": "#d4a017",
             "--theme-color-warning-content": "#141413",
             "--theme-color-error": "#c64545",
-            "--theme-color-error-content": "#ffffff"
+            "--theme-color-error-content": "#ffffff",
+            "--theme-color-base-100-dark": "#1C1B18",
+            "--theme-color-base-200-dark": "#26241F",
+            "--theme-color-base-300-dark": "#3A372F",
+            "--theme-color-base-content-dark": "#F0EDE6",
+            "--theme-color-primary-dark": "#E09A82",
+            "--theme-color-primary-content-dark": "#2A1610",
+            "--theme-color-secondary-dark": "#F0EDE6",
+            "--theme-color-secondary-content-dark": "#181715",
+            "--theme-color-accent-dark": "#7DD4C4",
+            "--theme-color-accent-content-dark": "#0F1A18",
+            "--theme-color-neutral-dark": "#C8C4BA",
+            "--theme-color-neutral-content-dark": "#1C1B18",
+            "--theme-color-info-dark": "#7DD4C4",
+            "--theme-color-info-content-dark": "#0F1A18",
+            "--theme-color-success-dark": "#86D49A",
+            "--theme-color-success-content-dark": "#0F1A12",
+            "--theme-color-warning-dark": "#E8C15A",
+            "--theme-color-warning-content-dark": "#2A2208",
+            "--theme-color-error-dark": "#E07A7A",
+            "--theme-color-error-content-dark": "#2A1010"
           }
         },
         "cohere": {
@@ -123,7 +175,27 @@
             "--theme-color-warning": "#E69500",
             "--theme-color-warning-content": "#17171C",
             "--theme-color-error": "#B30000",
-            "--theme-color-error-content": "#ffffff"
+            "--theme-color-error-content": "#ffffff",
+            "--theme-color-base-100-dark": "#121318",
+            "--theme-color-base-200-dark": "#1B1C22",
+            "--theme-color-base-300-dark": "#2C2E38",
+            "--theme-color-base-content-dark": "#EEECE7",
+            "--theme-color-primary-dark": "#E8E6E1",
+            "--theme-color-primary-content-dark": "#17171C",
+            "--theme-color-secondary-dark": "#34D399",
+            "--theme-color-secondary-content-dark": "#042012",
+            "--theme-color-accent-dark": "#FF8A70",
+            "--theme-color-accent-content-dark": "#2A100C",
+            "--theme-color-neutral-dark": "#EEECE7",
+            "--theme-color-neutral-content-dark": "#121318",
+            "--theme-color-info-dark": "#60A5FA",
+            "--theme-color-info-content-dark": "#0A1A33",
+            "--theme-color-success-dark": "#4ADE80",
+            "--theme-color-success-content-dark": "#052E16",
+            "--theme-color-warning-dark": "#FBBF24",
+            "--theme-color-warning-content-dark": "#2A1A05",
+            "--theme-color-error-dark": "#F87171",
+            "--theme-color-error-content-dark": "#2E0A0A"
           }
         },
         "mintlify": {
@@ -148,7 +220,27 @@
             "--theme-color-warning": "#C37D0D",
             "--theme-color-warning-content": "#009688",
             "--theme-color-error": "#D45656",
-            "--theme-color-error-content": "#ffffff"
+            "--theme-color-error-content": "#ffffff",
+            "--theme-color-base-100-dark": "#0B1A19",
+            "--theme-color-base-200-dark": "#122624",
+            "--theme-color-base-300-dark": "#1E3A37",
+            "--theme-color-base-content-dark": "#D7F5F2",
+            "--theme-color-primary-dark": "#2DD4BF",
+            "--theme-color-primary-content-dark": "#04201C",
+            "--theme-color-secondary-dark": "#FB7185",
+            "--theme-color-secondary-content-dark": "#2A0A12",
+            "--theme-color-accent-dark": "#C4C4C4",
+            "--theme-color-accent-content-dark": "#1C1C1E",
+            "--theme-color-neutral-dark": "#D7F5F2",
+            "--theme-color-neutral-content-dark": "#0B1A19",
+            "--theme-color-info-dark": "#60A5FA",
+            "--theme-color-info-content-dark": "#0A1A33",
+            "--theme-color-success-dark": "#4ADE80",
+            "--theme-color-success-content-dark": "#052E16",
+            "--theme-color-warning-dark": "#FBBF24",
+            "--theme-color-warning-content-dark": "#2A1A05",
+            "--theme-color-error-dark": "#F87171",
+            "--theme-color-error-content-dark": "#2E0A0A"
           }
         },
         "notion": {
@@ -173,7 +265,27 @@
             "--theme-color-warning": "#DD5B00",
             "--theme-color-warning-content": "#ffffff",
             "--theme-color-error": "#E03131",
-            "--theme-color-error-content": "#ffffff"
+            "--theme-color-error-content": "#ffffff",
+            "--theme-color-base-100-dark": "#070E1F",
+            "--theme-color-base-200-dark": "#121A33",
+            "--theme-color-base-300-dark": "#2A2A28",
+            "--theme-color-base-content-dark": "#FFFFFF",
+            "--theme-color-primary-dark": "#7B6CF0",
+            "--theme-color-primary-content-dark": "#120E33",
+            "--theme-color-secondary-dark": "#1A2748",
+            "--theme-color-secondary-content-dark": "#FFFFFF",
+            "--theme-color-accent-dark": "#4A4740",
+            "--theme-color-accent-content-dark": "#FFFFFF",
+            "--theme-color-neutral-dark": "#F2F2F2",
+            "--theme-color-neutral-content-dark": "#1A1A1A",
+            "--theme-color-info-dark": "#3B9BFF",
+            "--theme-color-info-content-dark": "#041628",
+            "--theme-color-success-dark": "#4ADE80",
+            "--theme-color-success-content-dark": "#052E16",
+            "--theme-color-warning-dark": "#FB923C",
+            "--theme-color-warning-content-dark": "#2A1405",
+            "--theme-color-error-dark": "#F87171",
+            "--theme-color-error-content-dark": "#2E0A0A"
           }
         }
       }
@@ -198,10 +310,22 @@
         "info": "t:schema.generic.settings.site_font_preset.info",
         "default": "sans",
         "choices": [
-          { "label": "t:schema.generic.settings.site_font_preset.choices.sans", "value": "sans" },
-          { "label": "t:schema.generic.settings.site_font_preset.choices.zh_song", "value": "zh_song" },
-          { "label": "t:schema.generic.settings.site_font_preset.choices.latin_serif", "value": "latin_serif" },
-          { "label": "t:schema.generic.settings.site_font_preset.choices.latin_sans", "value": "latin_sans" }
+          {
+            "label": "t:schema.generic.settings.site_font_preset.choices.sans",
+            "value": "sans"
+          },
+          {
+            "label": "t:schema.generic.settings.site_font_preset.choices.zh_song",
+            "value": "zh_song"
+          },
+          {
+            "label": "t:schema.generic.settings.site_font_preset.choices.latin_serif",
+            "value": "latin_serif"
+          },
+          {
+            "label": "t:schema.generic.settings.site_font_preset.choices.latin_sans",
+            "value": "latin_sans"
+          }
         ]
       },
       {

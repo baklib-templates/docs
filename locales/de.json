@@ -42,7 +42,16 @@
         "tag_recent": "Kürzlich aktualisiert",
         "rec_default_1": "Schnellstart: Umgebung einrichten und erstes Deployment",
         "rec_default_2": "API-Authentifizierung und Beispiele",
-        "rec_default_3": "FAQ und Fehlerbehebung"
+        "rec_default_3": "FAQ und Fehlerbehebung",
+        "section_nav": {
+          "title": "Auf dieser Seite",
+          "hero": "Überblick",
+          "guide": "Schnellstart",
+          "latest": "Aktuell",
+          "recommended": "Empfohlen",
+          "latest_recommended": "Aktuell & empfohlen",
+          "feedback": "Hilfe benötigt"
+        }
       },
       "nav": {
         "open_sidebar": "Navigationsmenü öffnen",
@@ -148,7 +157,11 @@
       "ask_ai_lead": "Kannst du mir etwas über ",
       "ask_ai_trailing": " erzählen?",
       "ask_ai_ellipsis": "…",
-      "ask_ai_query_display": "%{query}"
+      "ask_ai_query_display": "%{query}",
+      "scope_label": "Suchbereich",
+      "clear_scope": "Bereichsfilter aufheben und die ganze Site durchsuchen",
+      "search_all": "Gesamte Site durchsuchen",
+      "search_all_hint": "In diesem Bereich nichts gefunden. Versuchen Sie eine Suche auf der ganzen Site."
     }
   },
   "templates": {
@@ -194,6 +207,9 @@
     "buttons": {
       "signout": "Abmelden",
       "close": "Schließen"
+    },
+    "breadcrumb": {
+      "current": "Aktuelle Seite"
     }
   },
   "search": {

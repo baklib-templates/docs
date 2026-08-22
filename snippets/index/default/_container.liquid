@@ -5,8 +5,11 @@
   {% assign current_root_channel = index_page.children_in_list | first %}
 {% endunless %}
 {% assign show_ai_chat = false %}
-{% if site.ai_search_enabled? and site.settings.enable_ai_chat_search %}
-  {% assign show_ai_chat = true %}
+{% if site.ai_search_enabled? %}
+  {% assign _enable_ai_chat = site.settings.enable_ai_chat_search | default: true %}
+  {% if _enable_ai_chat != false and _enable_ai_chat != 'false' and _enable_ai_chat != 0 and _enable_ai_chat != '0' %}
+    {% assign show_ai_chat = true %}
+  {% endif %}
 {% endif %}
 {% if show_ai_chat %}
   {% assign ai_input_placeholder = "ai.input_placeholder" | t: "输入你的问题…" | presence %}
@@ -135,13 +138,13 @@
 
     {% comment %} channels（桌面顶栏；移动端面包屑在 main-content-frame 内以便随文章导航更新） {% endcomment %}
     {% assign channels = index_page.children_in_nav_menu %}
-    <div class="sticky top-[var(--header-height)] z-30 hidden w-full border-b border-base-200 bg-base-100 lg:block">
+    <div class="sticky top-[var(--header-height)] z-30 hidden w-full border-b border-base-300 bg-base-200 lg:block">
       <div class="mx-auto h-12 max-w-[var(--max-content-width)] px-2 lg:px-6">
         <div class="flex h-full gap-6 overflow-x-auto overflow-y-hidden" x-cloak>
           {% for channel in channels %}
             <a href="{{ channel.path }}"
               class="flex items-center whitespace-nowrap transition-all duration-300 border-b-[3px] space-x-1 text-base"
-              :class="channelPathActive('{{ channel.path }}', {{ forloop.index }}) ? ' border-primary text-primary ' : 'border-transparent text-base-content/60 hover:text-base-content'"
+              :class="channelPathActive('{{ channel.path }}', {{ forloop.index }}) ? ' border-primary text-primary ' : 'border-transparent text-base-content/70 hover:text-base-content'"
               data-turbo-frame="left-base-content-frame"
               data-turbo-action="advance"
               x-cloak
@@ -161,11 +164,11 @@
       <div class="drawer lg:drawer-open mx-auto max-w-[var(--max-content-width)] px-4 md:px-3">
         <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
         <div
-          class="drawer-side lg:sticky lg:top-[calc(var(--header-height)+3.2rem)] lg:max-h-[calc(100vh-var(--header-height)-4.1rem)] lg:overflow-y-auto z-99 border-r border-base-200"
+          class="drawer-side lg:sticky lg:top-[calc(var(--header-height)+3.2rem)] lg:max-h-[calc(100vh-var(--header-height)-4.1rem)] lg:overflow-y-auto z-99 border-r border-base-300 lg:bg-base-200"
         >
           <label for="my-drawer-3" aria-label="close sidebar" class="drawer-overlay"></label>
           <aside
-            class="px-4 p-4 md:pt-10 pb-12 md:p-0 w-[var(--left-sidebar-width)] h-full space-y-3 bg-base-100"
+            class="px-4 p-4 md:pt-10 pb-12 md:p-0 w-[var(--left-sidebar-width)] h-full space-y-3 bg-base-200"
             @click="
               const a = $event.target.closest('a[href]');
               const href = a?.getAttribute('href');
@@ -175,7 +178,7 @@
             {% comment %} 移动端频道折叠：位于文档树之前 {% endcomment %}
             {% assign channels_count = channels | size %}
             {% if channels_count > 0 %}
-              <div class="lg:hidden -mt-1 border-b border-base-200 pb-2" x-data="{ channelsOpen: false }">
+              <div class="lg:hidden -mt-1 border-b border-base-300 pb-2" x-data="{ channelsOpen: false }">
                 <button
                   type="button"
                   class="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-base-content hover:bg-base-200/60"
@@ -190,7 +193,7 @@
                     {% endif %}
                   </span>
                   <i
-                    class="ri-arrow-down-s-line shrink-0 text-base-content/60 transition-transform"
+                    class="ri-arrow-down-s-line shrink-0 text-base-content/70 transition-transform"
                     :class="channelsOpen && 'rotate-180'"
                     aria-hidden="true"
                   ></i>
@@ -235,9 +238,9 @@
                                 })
                               ">
             {% comment %} 移动端顶栏：放在 frame 内，上一篇/下一篇等导航时面包屑同步更新 {% endcomment %}
-            <div class="sticky top-[var(--header-height)] z-30 -mx-4 border-b border-base-200 bg-base-100 px-2 md:-mx-3 lg:hidden">
+            <div class="sticky top-[var(--header-height)] z-30 -mx-4 border-b border-base-300 bg-base-200 px-2 md:-mx-3 lg:hidden">
               <div class="flex h-12 items-center space-x-2 overflow-hidden">
-                <label for="my-drawer-3" class="btn btn-ghost btn-sm btn-square text-base-content/60" aria-label="{{ 'snippets.default.nav.open_sidebar' | t: '打开导航菜单' }}">
+                <label for="my-drawer-3" class="btn btn-ghost btn-sm btn-square text-base-content/70" aria-label="{{ 'snippets.default.nav.open_sidebar' | t: '打开导航菜单' }}">
                   <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
@@ -293,6 +296,9 @@
                 </aside>
               </div>
             </div>
+            {% comment %} 搜索弹窗：放在 frame 内，随 Turbo 切页重渲染，范围始终跟随当前 page {% endcomment %}
+            {% assign hot_keywords = index_page.settings.search_hot_keywords | reg_split: "/\n/" %}
+            {% render 'index/search_modal', page: base_page, hot_keywords: hot_keywords %}
           </turbo-frame>
         </div>
       </div>
@@ -303,8 +309,4 @@
     {% comment %} AI 侧边栏 {% endcomment %}
     {% render 'index/ai_sidebar' %}
   {% endif %}
-
-  {% comment %} 搜索弹窗 {% endcomment %}
-  {% assign hot_keywords = index_page.settings.search_hot_keywords | reg_split: "/\n/" %}
-  {% render 'index/search_modal', hot_keywords: hot_keywords %}
 </div>
