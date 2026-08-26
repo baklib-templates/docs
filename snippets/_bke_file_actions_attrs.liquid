@@ -1,0 +1,14 @@
+{% comment %}
+  bke-file-actions 控制器的 i18n / 资源 URL。
+  写在正文 ProseMirror 容器标签内，与 data-controller 并列。
+{% endcomment %}
+data-bke-file-actions-view-label-value="{{ 'snippets.bke_file.view' | t: '查看' | escape }}"
+data-bke-file-actions-download-label-value="{{ 'snippets.bke_file.download' | t: '下载' | escape }}"
+data-bke-file-actions-close-label-value="{{ 'snippets.bke_file.close' | t: '关闭' | escape }}"
+data-bke-file-actions-loading-label-value="{{ 'snippets.bke_file.loading' | t: '正在加载预览…' | escape }}"
+data-bke-file-actions-unsupported-label-value="{{ 'snippets.bke_file.unsupported' | t: '此格式无法在浏览器中预览' | escape }}"
+data-bke-file-actions-unsupported-hint-value="{{ 'snippets.bke_file.unsupported_hint' | t: '请下载后使用对应软件打开。演示文稿、旧版 Word（.doc）等格式不支持在线预览。' | escape }}"
+data-bke-file-actions-office-hint-value="{{ 'snippets.bke_file.office_hint' | t: '在线预览仅供快速浏览，复杂排版、图表与宏可能无法完整显示。' | escape }}"
+data-bke-file-actions-load-error-value="{{ 'snippets.bke_file.load_error' | t: '预览加载失败，请下载后查看。' | escape }}"
+data-bke-file-actions-truncated-label-value="{{ 'snippets.bke_file.truncated' | t: '内容过长，仅显示前部分。' | escape }}"
+data-bke-file-actions-office-script-url-value="{{ 'javascripts/office_preview.js' | asset_url | escape }}"

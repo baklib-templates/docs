@@ -162,6 +162,17 @@
       "clear_scope": "Bereichsfilter aufheben und die ganze Site durchsuchen",
       "search_all": "Gesamte Site durchsuchen",
       "search_all_hint": "In diesem Bereich nichts gefunden. Versuchen Sie eine Suche auf der ganzen Site."
+    },
+    "bke_file": {
+      "view": "Ansehen",
+      "download": "Herunterladen",
+      "close": "Schließen",
+      "loading": "Vorschau wird geladen…",
+      "unsupported": "Dieses Format kann im Browser nicht angezeigt werden",
+      "unsupported_hint": "Bitte laden Sie die Datei herunter und öffnen Sie sie mit dem passenden Programm. Präsentationen und ältere Word-Dateien (.doc) werden nicht in der Browser-Vorschau unterstützt.",
+      "office_hint": "Die Browser-Vorschau dient nur zum schnellen Blick. Komplexe Layouts, Diagramme und Makros werden möglicherweise nicht vollständig dargestellt.",
+      "load_error": "Die Vorschau konnte nicht geladen werden. Bitte laden Sie die Datei herunter.",
+      "truncated": "Der Inhalt ist zu lang; es wird nur der Anfang angezeigt."
     }
   },
   "templates": {

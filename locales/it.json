@@ -162,6 +162,17 @@
       "clear_scope": "Rimuovi il filtro di sezione e cerca in tutto il sito",
       "search_all": "Cerca in tutto il sito",
       "search_all_hint": "Nessun risultato in questa sezione. Prova a cercare in tutto il sito."
+    },
+    "bke_file": {
+      "view": "Visualizza",
+      "download": "Scarica",
+      "close": "Chiudi",
+      "loading": "Caricamento anteprima…",
+      "unsupported": "Questo formato non può essere visualizzato nel browser",
+      "unsupported_hint": "Scarica il file e aprilo con l’applicazione corrispondente. Presentazioni e file Word legacy (.doc) non sono supportati per l’anteprima nel browser.",
+      "office_hint": "L’anteprima nel browser è solo una consultazione rapida. Layout complessi, grafici e macro potrebbero non essere visualizzati completamente.",
+      "load_error": "Impossibile caricare l’anteprima. Scarica il file.",
+      "truncated": "Il contenuto è troppo lungo; viene mostrato solo l’inizio."
     }
   },
   "templates": {

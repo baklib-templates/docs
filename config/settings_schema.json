@@ -4,7 +4,7 @@
     "theme_name": "docs",
     "theme_label": "t:schema.theme_label",
     "theme_description": "t:schema.theme_description",
-    "theme_version": "1.2.2",
+    "theme_version": "1.2.3",
     "theme_syntax_version": "v2",
     "theme_scope": "wiki",
     "theme_author": "Baklib",

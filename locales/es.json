@@ -162,6 +162,17 @@
       "clear_scope": "Quitar el filtro de sección y buscar en todo el sitio",
       "search_all": "Buscar en todo el sitio",
       "search_all_hint": "No hay resultados en esta sección. Prueba a buscar en todo el sitio."
+    },
+    "bke_file": {
+      "view": "Ver",
+      "download": "Descargar",
+      "close": "Cerrar",
+      "loading": "Cargando vista previa…",
+      "unsupported": "Este formato no se puede previsualizar en el navegador",
+      "unsupported_hint": "Descargue el archivo y ábralo con la aplicación correspondiente. Las presentaciones y los archivos de Word antiguos (.doc) no admiten vista previa en el navegador.",
+      "office_hint": "La vista previa en el navegador es solo una consulta rápida. El diseño complejo, los gráficos y las macros pueden no mostrarse por completo.",
+      "load_error": "No se pudo cargar la vista previa. Descargue el archivo.",
+      "truncated": "El contenido es demasiado largo; solo se muestra el inicio."
     }
   },
   "templates": {

@@ -33,7 +33,7 @@
     {% endif %}
 
     <div class="min-h-[40vh] max-w-none">
-      <div class="ProseMirror max-w-none" data-toc-target="content" data-controller="link-target images-viewer">
+      <div class="ProseMirror max-w-none" data-toc-target="content" data-controller="link-target images-viewer bke-file-actions" {% render 'bke_file_actions_attrs' %}>
         {{ page_content }}
       </div>
 

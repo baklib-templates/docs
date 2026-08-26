@@ -2,12 +2,13 @@
 
 [English](README.md) | 简体中文
 
-Baklib **Wiki** 纯文档主题（`theme_scope`: `wiki`，版本 **1.2.1**）：侧栏导航、页内目录、搜索与 AI 问答侧栏、页面工具（含分享到 LLM）、反馈与 Turbo 导航，面向产品文档与 API 指南，而非通用帮助中心 / FAQ 门户。
+Baklib **Wiki** 纯文档主题（`theme_scope`: `wiki`，版本 **1.2.3**）：侧栏导航、页内目录、搜索与 AI 问答侧栏、页面工具（含分享到 LLM）、反馈与 Turbo 导航，面向产品文档与 API 指南，而非通用帮助中心 / FAQ 门户。
 
 ## 特性
 
 - **三套首页布局** — Class经典布局、Tree文档布局、Card文档布局（`index.classic.liquid` / `index.tree.liquid` / `index.card.liquid`，对应 `template_style` 为 `classic` / `tree` / `card`）；字段 ID 一致，后台配置可在变体间迁移
 - **正文与首页同族** — `page.liquid` 按站点首页 `template_style`（`classic` / `tree` / `card`）复用对应片段
+- **附件在线预览** — 正文 DAM 附件卡片提供「查看 / 下载」；PDF、图片、音视频、docx、xlsx 可在页内预览，演示文稿等格式引导下载
 - **AI 与搜索** — AI 侧栏、搜索弹窗、可配置热门关键词与 AI 回答结束语
 - **七种语言** — 前台文案（`*.json`）与主题编辑器文案（`*.schema.json`）
 - **前端技术栈** — Tailwind CSS 4、daisyUI、Stimulus、Alpine.js、Turbo（由 `src/` 构建至 `assets/`）
@@ -107,6 +108,10 @@ assets/images/theme/<lang>/
 ```
 
 路径在 `config/settings_schema.json` 的 `theme_thumb_url`、`theme_preview_images` 中配置；`${lang}` 随后台界面语言解析。缺图时回退到站点默认语言目录。
+
+## 更新日志
+
+见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 文档
 

@@ -36,7 +36,7 @@
     {% assign has_content = page_content | present? %}
 
     {% if has_content %}
-      <section id="page-content" class="ProseMirror flex-grow max-h-min! min-h-[20vh]" data-controller="link-target images-viewer" data-toc-target="content">
+      <section id="page-content" class="ProseMirror flex-grow max-h-min! min-h-[20vh]" data-controller="link-target images-viewer bke-file-actions" data-toc-target="content" {% render 'bke_file_actions_attrs' %}>
         {{ page_content }}
       </section>
     {% endif %}

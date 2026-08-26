@@ -2,12 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Baklib **Wiki** documentation theme (`theme_scope`: `wiki`, version **1.2.1**): product docs with sidebar navigation, in-page TOC, search, AI Q&A sidebar, page tools (including share-to-LLM), feedback, and Turbo-driven navigation—not a generic help-center or FAQ portal.
+Baklib **Wiki** documentation theme (`theme_scope`: `wiki`, version **1.2.3**): product docs with sidebar navigation, in-page TOC, search, AI Q&A sidebar, page tools (including share-to-LLM), feedback, and Turbo-driven navigation—not a generic help-center or FAQ portal.
 
 ## Features
 
 - **Three home layouts** — Classic, Tree docs, and Card docs (`index.classic.liquid` / `index.tree.liquid` / `index.card.liquid`, `template_style` `classic` / `tree` / `card`); shared setting field IDs so admin data carries across variants
 - **Unified article chrome** — `page.liquid` reuses the same layout family as the site home (blank / `tree` / `card`)
+- **In-page attachment preview** — DAM file cards get View / Download; PDF, images, audio/video, docx, and xlsx preview in a modal; presentations and similar formats fall back to download
 - **AI & search** — AI sidebar, search modal, configurable hot keywords and post-AI completion text
 - **Seven locales** — Runtime UI (`*.json`) and theme-editor copy (`*.schema.json`)
 - **Frontend stack** — Tailwind CSS 4, daisyUI, Stimulus, Alpine.js, Turbo (built from `src/` into `assets/`)
@@ -107,6 +108,10 @@ assets/images/theme/<lang>/
 ```
 
 Configured in `config/settings_schema.json` (`theme_thumb_url`, `theme_preview_images`). The `${lang}` segment is resolved from the admin UI language. Missing files fall back to the site default language directory.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Documentation
 

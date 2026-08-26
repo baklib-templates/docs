@@ -170,6 +170,17 @@
       "clear_scope": "Clear section filter and search the whole site",
       "search_all": "Search all docs",
       "search_all_hint": "Nothing in this section. Try searching the whole site."
+    },
+    "bke_file": {
+      "view": "View",
+      "download": "Download",
+      "close": "Close",
+      "loading": "Loading preview…",
+      "unsupported": "This format cannot be previewed in the browser",
+      "unsupported_hint": "Download the file and open it in the matching app. Presentations and legacy Word (.doc) files are not supported for in-browser preview.",
+      "office_hint": "In-browser preview is for a quick look. Complex layout, charts, and macros may not render fully.",
+      "load_error": "Preview failed to load. Please download the file instead.",
+      "truncated": "The file is too long; only the beginning is shown."
     }
   },
   "templates": {

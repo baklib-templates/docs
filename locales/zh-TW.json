@@ -162,6 +162,17 @@
       "clear_scope": "清除欄目範圍，改為全站搜尋",
       "search_all": "搜尋全站",
       "search_all_hint": "目前範圍內沒有結果，試試全站搜尋"
+    },
+    "bke_file": {
+      "view": "查看",
+      "download": "下載",
+      "close": "關閉",
+      "loading": "正在載入預覽…",
+      "unsupported": "此格式無法在瀏覽器中預覽",
+      "unsupported_hint": "請下載後使用對應軟體開啟。簡報、舊版 Word（.doc）等格式不支援線上預覽。",
+      "office_hint": "線上預覽僅供快速瀏覽，複雜排版、圖表與巨集可能無法完整顯示。",
+      "load_error": "預覽載入失敗，請下載後查看。",
+      "truncated": "內容過長，僅顯示前部分。"
     }
   },
   "templates": {

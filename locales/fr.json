@@ -162,6 +162,17 @@
       "clear_scope": "Effacer le filtre de section et rechercher sur tout le site",
       "search_all": "Rechercher sur tout le site",
       "search_all_hint": "Aucun résultat dans cette section. Essayez une recherche sur tout le site."
+    },
+    "bke_file": {
+      "view": "Afficher",
+      "download": "Télécharger",
+      "close": "Fermer",
+      "loading": "Chargement de l’aperçu…",
+      "unsupported": "Ce format ne peut pas être prévisualisé dans le navigateur",
+      "unsupported_hint": "Téléchargez le fichier et ouvrez-le avec l’application correspondante. Les présentations et les anciens fichiers Word (.doc) ne sont pas pris en charge pour l’aperçu dans le navigateur.",
+      "office_hint": "L’aperçu dans le navigateur est un aperçu rapide. La mise en page complexe, les graphiques et les macros peuvent ne pas s’afficher entièrement.",
+      "load_error": "Échec du chargement de l’aperçu. Veuillez télécharger le fichier.",
+      "truncated": "Le contenu est trop long ; seul le début est affiché."
     }
   },
   "templates": {

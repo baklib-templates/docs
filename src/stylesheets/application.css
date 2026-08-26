@@ -53,9 +53,11 @@
 
 @source "../../layout/*.liquid";
 @source "../../snippets/*.liquid";
+@source "../../snippets/**/*.liquid";
 @source "../../statics/*.liquid";
 @source "../../templates/*.liquid";
 @source "../../javascripts/**/*.js";
+@source "../javascripts/**/*.js";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -141,6 +143,14 @@ summary:has(.menu-active) {
   /* 只在单词本身放不下时才断行，避免把普通英文单词从中间截断 */
   overflow-wrap: break-word;
   @apply text-primary;
+}
+
+.ProseMirror.ProseMirror .bke-file-actions .btn {
+  @apply no-underline;
+}
+
+.ProseMirror.ProseMirror .bke-file-actions a.btn {
+  color: inherit;
 }
 
 .ProseMirror.ProseMirror .table-container {

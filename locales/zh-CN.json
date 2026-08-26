@@ -170,6 +170,17 @@
       "clear_scope": "清除栏目范围，改为全站搜索",
       "search_all": "搜索全站",
       "search_all_hint": "当前范围内没有结果，试试全站搜索"
+    },
+    "bke_file": {
+      "view": "查看",
+      "download": "下载",
+      "close": "关闭",
+      "loading": "正在加载预览…",
+      "unsupported": "此格式无法在浏览器中预览",
+      "unsupported_hint": "请下载后使用对应软件打开。演示文稿、旧版 Word（.doc）等格式不支持在线预览。",
+      "office_hint": "在线预览仅供快速浏览，复杂排版、图表与宏可能无法完整显示。",
+      "load_error": "预览加载失败，请下载后查看。",
+      "truncated": "内容过长，仅显示前部分。"
     }
   },
   "templates": {
