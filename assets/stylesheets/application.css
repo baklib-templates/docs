@@ -4427,6 +4427,9 @@
   .h-\[var\(--header-height\)\] {
     height: var(--header-height);
   }
+  .h-dvh {
+    height: 100dvh;
+  }
   .h-full {
     height: 100%;
   }
@@ -4450,6 +4453,9 @@
   }
   .max-h-\[min\(85vh\,760px\)\] {
     max-height: min(85vh, 760px);
+  }
+  .max-h-dvh {
+    max-height: 100dvh;
   }
   .max-h-full {
     max-height: 100%;
@@ -5910,6 +5916,9 @@
   .pb-5 {
     padding-bottom: calc(var(--spacing) * 5);
   }
+  .pb-8 {
+    padding-bottom: calc(var(--spacing) * 8);
+  }
   .pb-12 {
     padding-bottom: calc(var(--spacing) * 12);
   }
@@ -7311,6 +7320,21 @@
       opacity: 50%;
     }
   }
+  .max-lg\:h-dvh {
+    @media (width < 64rem) {
+      height: 100dvh;
+    }
+  }
+  .max-lg\:max-h-dvh {
+    @media (width < 64rem) {
+      max-height: 100dvh;
+    }
+  }
+  .max-lg\:overflow-hidden {
+    @media (width < 64rem) {
+      overflow: hidden;
+    }
+  }
   .sm\:-top-80 {
     @media (width >= 40rem) {
       top: calc(var(--spacing) * -80);
@@ -7776,11 +7800,6 @@
       border-left-width: 2px;
     }
   }
-  .md\:p-0 {
-    @media (width >= 48rem) {
-      padding: 0;
-    }
-  }
   .md\:p-4 {
     @media (width >= 48rem) {
       padding: calc(var(--spacing) * 4);
@@ -7993,6 +8012,11 @@
       height: calc(100vh - var(--header-height));
     }
   }
+  .lg\:h-auto {
+    @media (width >= 64rem) {
+      height: auto;
+    }
+  }
   .lg\:h-screen {
     @media (width >= 64rem) {
       height: 100vh;
@@ -8008,6 +8032,11 @@
       max-height: calc(100vh - var(--header-height) - 4.1rem);
     }
   }
+  .lg\:max-h-none {
+    @media (width >= 64rem) {
+      max-height: none;
+    }
+  }
   .lg\:max-h-screen {
     @media (width >= 64rem) {
       max-height: 100vh;
@@ -8016,6 +8045,11 @@
   .lg\:w-\[min\(100vw_-_3rem\,calc\(var\(--max-content-width\)_\*_2_\/_3\)\)\] {
     @media (width >= 64rem) {
       width: min(100vw - 3rem, calc(var(--max-content-width) * 2 / 3));
+    }
+  }
+  .lg\:flex-none {
+    @media (width >= 64rem) {
+      flex: none;
     }
   }
   .lg\:grid-cols-1 {
@@ -8091,6 +8125,11 @@
       }
     }
   }
+  .lg\:overflow-visible {
+    @media (width >= 64rem) {
+      overflow: visible;
+    }
+  }
   .lg\:overflow-y-auto {
     @media (width >= 64rem) {
       overflow-y: auto;
@@ -8115,6 +8154,11 @@
   .lg\:p-8 {
     @media (width >= 64rem) {
       padding: calc(var(--spacing) * 8);
+    }
+  }
+  .lg\:px-0 {
+    @media (width >= 64rem) {
+      padding-inline: 0;
     }
   }
   .lg\:px-3 {
@@ -8172,6 +8216,11 @@
       padding-top: calc(var(--spacing) * 4);
     }
   }
+  .lg\:pt-10 {
+    @media (width >= 64rem) {
+      padding-top: calc(var(--spacing) * 10);
+    }
+  }
   .lg\:pt-14 {
     @media (width >= 64rem) {
       padding-top: calc(var(--spacing) * 14);
@@ -8182,9 +8231,19 @@
       padding-top: calc(var(--spacing) * 24);
     }
   }
+  .lg\:pb-0 {
+    @media (width >= 64rem) {
+      padding-bottom: 0;
+    }
+  }
   .lg\:pb-6 {
     @media (width >= 64rem) {
       padding-bottom: calc(var(--spacing) * 6);
+    }
+  }
+  .lg\:pb-12 {
+    @media (width >= 64rem) {
+      padding-bottom: calc(var(--spacing) * 12);
     }
   }
   .lg\:pb-16 {
@@ -19754,6 +19813,17 @@ body {
     display: flex;
     height: 100%;
     flex-direction: column;
+  }
+}
+@media (width < 64rem) {
+  .drawer-toggle:checked ~ .drawer-side {
+    overflow: hidden;
+  }
+  .drawer-toggle:checked ~ .drawer-side > aside {
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
   }
 }
 .menu {

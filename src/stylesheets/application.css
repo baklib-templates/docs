@@ -67,6 +67,21 @@
   }
 }
 
+/* 移动端抽屉：把滚动放在 aside 内部，避免 DaisyUI drawer-side 的 overflow-y:hidden
+   与网格项 min-height:auto 把导航撑出视口后无法滚动。 */
+@media (width < 64rem) {
+  .drawer-toggle:checked ~ .drawer-side {
+    overflow: hidden;
+  }
+
+  .drawer-toggle:checked ~ .drawer-side > aside {
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 .menu {
   :where(li:not(.menu-title) > *:not(ul, details, .menu-title, .btn)),
   :where(li:not(.menu-title) > details > summary:not(.menu-title)) {

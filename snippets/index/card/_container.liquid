@@ -149,10 +149,10 @@
 
     <div class="drawer lg:drawer-open flex min-h-0 min-w-0 flex-1">
       <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
-      <div class="drawer-side z-50 lg:sticky lg:top-[var(--header-height)] lg:max-h-[calc(100vh-var(--header-height))]">
+      <div class="drawer-side z-50 max-lg:h-dvh max-lg:max-h-dvh max-lg:overflow-hidden lg:sticky lg:top-[var(--header-height)] lg:max-h-[calc(100vh-var(--header-height))]">
         <label for="my-drawer-3" aria-label="{{ 'snippets.card.nav.close_sidebar' | t: '关闭导航菜单' }}" class="drawer-overlay"></label>
         <aside
-          class="flex h-full w-[var(--left-sidebar-width)] flex-col border-r border-base-300 bg-base-100 lg:h-[calc(100vh-var(--header-height))] lg:max-h-[calc(100vh-var(--header-height))]"
+          class="flex h-dvh max-h-dvh min-h-0 w-[var(--left-sidebar-width)] flex-col overflow-hidden border-r border-base-300 bg-base-100 lg:h-[calc(100vh-var(--header-height))] lg:max-h-[calc(100vh-var(--header-height))]"
           @click="
             const a = $event.target.closest('a[href]');
             const href = a?.getAttribute('href');
@@ -160,7 +160,7 @@
           "
         >
           {% render 'index/card/sidebar' %}
-          <div class="min-h-0 flex-1 overflow-y-auto px-2 pb-4 lg:px-3">
+          <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-4 lg:px-3">
             {% render 'index/card/nav_tree_list', current_path: base_page.path %}
           </div>
           {% assign links_html = index_page.settings.links_html | presence %}

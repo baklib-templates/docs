@@ -164,17 +164,18 @@
       <div class="drawer lg:drawer-open mx-auto max-w-[var(--max-content-width)] px-4 md:px-3">
         <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
         <div
-          class="drawer-side lg:sticky lg:top-[calc(var(--header-height)+3.2rem)] lg:max-h-[calc(100vh-var(--header-height)-4.1rem)] lg:overflow-y-auto z-99 border-r border-base-300 lg:bg-base-100"
+          class="drawer-side z-99 max-lg:h-dvh max-lg:max-h-dvh max-lg:overflow-hidden border-r border-base-300 lg:sticky lg:top-[calc(var(--header-height)+3.2rem)] lg:max-h-[calc(100vh-var(--header-height)-4.1rem)] lg:overflow-y-auto lg:bg-base-100"
         >
           <label for="my-drawer-3" aria-label="close sidebar" class="drawer-overlay"></label>
           <aside
-            class="px-4 p-4 md:pt-10 pb-12 md:p-0 w-[var(--left-sidebar-width)] h-full space-y-3 bg-base-100"
+            class="flex h-dvh max-h-dvh min-h-0 w-[var(--left-sidebar-width)] flex-col overflow-hidden bg-base-100 px-4 pt-4 lg:h-auto lg:max-h-none lg:overflow-visible lg:px-0 lg:pt-10 lg:pb-12"
             @click="
               const a = $event.target.closest('a[href]');
               const href = a?.getAttribute('href');
               if (a && href && href !== '#') closeMobileDrawer();
             "
           >
+            <div class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pb-8 lg:flex-none lg:overflow-visible lg:pb-0">
             {% comment %} 移动端频道折叠：位于文档树之前 {% endcomment %}
             {% assign channels_count = channels | size %}
             {% if channels_count > 0 %}
@@ -227,6 +228,7 @@
             {% endif %}
 
             {% render 'index/default/nav_tree_list', page: current_root_channel, current_path: base_page.path %}
+            </div>
           </aside>
         </div>
 
