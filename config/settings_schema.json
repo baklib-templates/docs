@@ -329,19 +329,6 @@
         ]
       },
       {
-        "id": "enable_ai_chat_search",
-        "type": "checkbox",
-        "label": "t:schema.generic.settings.enable_ai_chat_search.label",
-        "info": "t:schema.generic.settings.enable_ai_chat_search.info",
-        "default": true
-      },
-      {
-        "id": "ai_search_completed_text",
-        "type": "text",
-        "label": "t:schema.generic.settings.ai_search_completed_text.label",
-        "info": "t:schema.generic.settings.ai_search_completed_text.info"
-      },
-      {
         "id": "user_no_permission_text",
         "type": "text",
         "label": "t:schema.generic.settings.user_no_permission_text.label",
@@ -352,6 +339,31 @@
         "type": "text",
         "label": "t:schema.generic.settings.page_restricted_text.label",
         "info": "t:schema.generic.settings.page_restricted_text.info"
+      }
+    ]
+  },
+  {
+    "name": "t:schema.settings.ai_chat.title",
+    "settings": [
+      {
+        "id": "enable_ai_chat_search",
+        "type": "checkbox",
+        "label": "t:schema.settings.ai_chat.enable_ai_chat_search.label",
+        "info": "t:schema.settings.ai_chat.enable_ai_chat_search.info",
+        "default": true
+      },
+      {
+        "id": "ai_search_completed_text",
+        "type": "text",
+        "label": "t:schema.settings.ai_chat.ai_search_completed_text.label",
+        "info": "t:schema.settings.ai_chat.ai_search_completed_text.info"
+      },
+      {
+        "id": "ai_chat_bg_color",
+        "type": "color",
+        "label": "t:schema.settings.ai_chat.ai_chat_bg_color.label",
+        "info": "t:schema.settings.ai_chat.ai_chat_bg_color.info",
+        "default": "#E8F4FC"
       }
     ]
   },

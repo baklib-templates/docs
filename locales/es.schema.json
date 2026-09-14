@@ -281,14 +281,6 @@
       "right_sidebar_width": {
         "label": "Ancho de la barra derecha (en páginas de detalle)"
       },
-      "enable_ai_chat_search": {
-        "label": "Activar búsqueda con chat de IA",
-        "info": "Si está activado, el sitio muestra entradas del asistente de IA y el panel de chat. Desmarca para ocultarlos. El sitio debe tener habilitada la capacidad de búsqueda con IA."
-      },
-      "ai_search_completed_text": {
-        "label": "Texto al completar la IA",
-        "info": "Añade una frase después de que la IA complete la respuesta"
-      },
       "feedback_helper_text": {
         "label": "Textos de ayuda del feedback de página",
         "info": "JSON: yes / no, cada uno con label (texto del botón), title, items",
@@ -361,6 +353,21 @@
       "weixin_debug": {
         "label": "¿Activar mensaje de depuración?",
         "info": "Please only enable this option during the configuration phase; If WeChat sharing is not configured correctly when accessing the front-end site after activation, an error message will be automatically prompted"
+      }
+    },
+    "ai_chat": {
+      "title": "Ajustes de AI Chat",
+      "enable_ai_chat_search": {
+        "label": "Activar búsqueda AI Chat",
+        "info": "Si está activado, el sitio muestra las entradas del asistente de IA y el panel de chat. Desmárcalo para ocultarlos. El sitio debe tener habilitada la búsqueda con IA."
+      },
+      "ai_search_completed_text": {
+        "label": "Texto de cierre de la respuesta de IA",
+        "info": "Frase que se añade al finalizar la respuesta de la IA"
+      },
+      "ai_chat_bg_color": {
+        "label": "Color de fondo del panel AI Chat",
+        "info": "Color de fondo principal de la barra lateral y el panel móvil del asistente de IA. Azul claro por defecto."
       }
     }
   }

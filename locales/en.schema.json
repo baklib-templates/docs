@@ -261,14 +261,6 @@
       "right_sidebar_width": {
         "label": "Right Sidebar Width (in detail pages)"
       },
-      "enable_ai_chat_search": {
-        "label": "Enable AI Chat Search",
-        "info": "When enabled, the site shows AI assistant entry points and the chat panel. Uncheck to hide them. The site must still have AI search capability enabled."
-      },
-      "ai_search_completed_text": {
-        "label": "AI Completion Text",
-        "info": "Add a sentence after AI completes the answer"
-      },
       "user_no_permission_text": {
         "label": "No-permission message (signed in)",
         "info": "Shown when a signed-in user cannot access the page. Leave empty to use the default: “You do not have permission to access this page.”"
@@ -349,6 +341,21 @@
       "weixin_debug": {
         "label": "Do you want to enable debug prompt",
         "info": "Please only enable this option during the configuration phase; If WeChat sharing is not configured correctly when accessing the front-end site after activation, an error message will be automatically prompted"
+      }
+    },
+    "ai_chat": {
+      "title": "AI Chat",
+      "enable_ai_chat_search": {
+        "label": "Enable AI Chat Search",
+        "info": "When enabled, the site shows AI assistant entry points and the chat panel. Uncheck to hide them. The site must still have AI search capability enabled."
+      },
+      "ai_search_completed_text": {
+        "label": "AI Completion Text",
+        "info": "Add a sentence after AI completes the answer"
+      },
+      "ai_chat_bg_color": {
+        "label": "AI chat panel background",
+        "info": "Main background color for the AI assistant sidebar and mobile panel. Defaults to light blue."
       }
     }
   }

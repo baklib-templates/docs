@@ -125,7 +125,7 @@
       {% render 'index/search_ai_controls', variant: 'hero' %}
 
       {% if hot_keywords.size > 0 %}
-        <div class="mx-auto mt-4 flex max-w-xl flex-wrap items-center justify-center gap-2">
+        <div class="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-2">
           <span class="text-xs text-base-content/50">{{ 'layout.theme.search_keywords_label' | t: '热门搜索' }}：</span>
           {% for kw in hot_keywords %}
             {% assign kw_trim = kw | strip %}

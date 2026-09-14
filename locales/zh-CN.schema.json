@@ -261,14 +261,6 @@
       "right_sidebar_width": {
         "label": "右侧边栏宽度(详细页面中)"
       },
-      "enable_ai_chat_search": {
-        "label": "启用 AI Chat 搜索",
-        "info": "开启后，前台显示 AI 助手入口与对话框；取消勾选则隐藏相关按钮与引导。仍需站点已开通 AI 搜索能力。"
-      },
-      "ai_search_completed_text": {
-        "label": "AI回答结束语",
-        "info": "AI回答结束后添加一句话"
-      },
       "user_no_permission_text": {
         "label": "已登录无权限提示",
         "info": "用户已登录但仍无访问权限时显示。留空则使用默认文案：「您没有权限访问该页面」"
@@ -349,6 +341,21 @@
       "weixin_debug": {
         "label": "是否开启debug提示",
         "info": "请仅在配置阶段开启此选项；开启后在访问前端站点时若未正确配置微信分享将自动提示错误信息"
+      }
+    },
+    "ai_chat": {
+      "title": "AI Chat 设置",
+      "enable_ai_chat_search": {
+        "label": "启用 AI Chat 搜索",
+        "info": "开启后，前台显示 AI 助手入口与对话框；取消勾选则隐藏相关按钮与引导。仍需站点已开通 AI 搜索能力。"
+      },
+      "ai_search_completed_text": {
+        "label": "AI回答结束语",
+        "info": "AI回答结束后添加一句话"
+      },
+      "ai_chat_bg_color": {
+        "label": "AI 对话面板背景色",
+        "info": "AI 助手侧栏与移动端面板的主背景色，默认为浅蓝色。"
       }
     }
   }

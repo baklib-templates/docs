@@ -3783,6 +3783,9 @@
   .my-0\.5 {
     margin-block: calc(var(--spacing) * 0.5);
   }
+  .my-1 {
+    margin-block: var(--spacing);
+  }
   .my-6 {
     margin-block: calc(var(--spacing) * 6);
   }
@@ -4609,11 +4612,11 @@
   .max-w-\[8rem\] {
     max-width: 8rem;
   }
+  .max-w-\[9rem\] {
+    max-width: 9rem;
+  }
   .max-w-\[10rem\] {
     max-width: 10rem;
-  }
-  .max-w-\[16rem\] {
-    max-width: 16rem;
   }
   .max-w-\[24rem\] {
     max-width: 24rem;
@@ -4650,9 +4653,6 @@
   }
   .max-w-sm {
     max-width: var(--container-sm);
-  }
-  .max-w-xl {
-    max-width: var(--container-xl);
   }
   .max-w-xs {
     max-width: var(--container-xs);
@@ -5066,6 +5066,9 @@
     :where(& > :not(:last-child)) {
       border-color: var(--color-gray-400);
     }
+  }
+  .self-stretch {
+    align-self: stretch;
   }
   .justify-self-end {
     justify-self: flex-end;
@@ -5483,6 +5486,9 @@
   .bg-indigo-900 {
     background-color: var(--color-indigo-900);
   }
+  .bg-info {
+    background-color: var(--color-info);
+  }
   .bg-primary {
     background-color: var(--color-primary);
   }
@@ -5496,6 +5502,12 @@
     background-color: var(--color-primary);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-primary) 15%, transparent);
+    }
+  }
+  .bg-primary\/25 {
+    background-color: var(--color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-primary) 25%, transparent);
     }
   }
   .bg-purple-50 {
@@ -5886,6 +5898,9 @@
   .pt-44 {
     padding-top: calc(var(--spacing) * 44);
   }
+  .pr-1\.5 {
+    padding-right: calc(var(--spacing) * 1.5);
+  }
   .pr-3 {
     padding-right: calc(var(--spacing) * 3);
   }
@@ -5927,6 +5942,9 @@
   }
   .pl-0 {
     padding-left: 0;
+  }
+  .pl-2 {
+    padding-left: calc(var(--spacing) * 2);
   }
   .pl-3 {
     padding-left: calc(var(--spacing) * 3);
@@ -7102,6 +7120,16 @@
       }
     }
   }
+  .hover\:bg-primary\/15 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-primary);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-primary) 15%, transparent);
+        }
+      }
+    }
+  }
   .hover\:bg-primary\/90 {
     &:hover {
       @media (hover: hover) {
@@ -7424,6 +7452,11 @@
       width: calc(100vw - 2rem);
     }
   }
+  .sm\:max-w-\[14rem\] {
+    @media (width >= 40rem) {
+      max-width: 14rem;
+    }
+  }
   .sm\:min-w-\[16rem\] {
     @media (width >= 40rem) {
       min-width: 16rem;
@@ -7510,11 +7543,6 @@
       padding: calc(var(--spacing) * 6);
     }
   }
-  .sm\:px-3 {
-    @media (width >= 40rem) {
-      padding-inline: calc(var(--spacing) * 3);
-    }
-  }
   .sm\:px-4 {
     @media (width >= 40rem) {
       padding-inline: calc(var(--spacing) * 4);
@@ -7582,12 +7610,6 @@
     @media (width >= 40rem) {
       font-size: var(--text-lg);
       line-height: var(--tw-leading, var(--text-lg--line-height));
-    }
-  }
-  .sm\:text-sm {
-    @media (width >= 40rem) {
-      font-size: var(--text-sm);
-      line-height: var(--tw-leading, var(--text-sm--line-height));
     }
   }
   .sm\:text-\[0\.95rem\] {

@@ -261,14 +261,6 @@
       "right_sidebar_width": {
         "label": "Rechte Seitenleisten-Breite (Detailseiten)"
       },
-      "enable_ai_chat_search": {
-        "label": "AI-Chat-Suche aktivieren",
-        "info": "Zeigt KI-Assistenten-Einstiege und das Chat-Panel. Deaktivieren, um sie auszublenden. Die KI-Suche der Site muss ebenfalls aktiviert sein."
-      },
-      "ai_search_completed_text": {
-        "label": "KI-Abschlusstext",
-        "info": "Fügt nach der KI-Antwort einen Satz hinzu"
-      },
       "user_no_permission_text": {
         "label": "Hinweis ohne Berechtigung (angemeldet)",
         "info": "Wird angezeigt, wenn ein angemeldeter Nutzer keine Zugriffsrechte hat. Leer lassen für den Standardtext."
@@ -349,6 +341,21 @@
       "weixin_debug": {
         "label": "Debug-Hinweise aktivieren?",
         "info": "Bitte nur während der Konfigurationsphase aktivieren; bei aktivierter Debug-Anzeige werden Konfigurationsfehler beim Aufruf der Seite gemeldet."
+      }
+    },
+    "ai_chat": {
+      "title": "AI-Chat-Einstellungen",
+      "enable_ai_chat_search": {
+        "label": "AI-Chat-Suche aktivieren",
+        "info": "Wenn aktiviert, zeigt die Site AI-Assistent-Einstiege und das Chat-Panel. Deaktivieren blendet die zugehörigen Schaltflächen aus. Die Site muss weiterhin über AI-Suchfähigkeit verfügen."
+      },
+      "ai_search_completed_text": {
+        "label": "AI-Abschlusstext",
+        "info": "Satz, der nach Abschluss der AI-Antwort hinzugefügt wird"
+      },
+      "ai_chat_bg_color": {
+        "label": "Hintergrundfarbe des AI-Chat-Panels",
+        "info": "Haupt-Hintergrundfarbe für die AI-Assistent-Seitenleiste und das mobile Panel. Standard ist Hellblau."
       }
     }
   }

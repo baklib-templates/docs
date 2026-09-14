@@ -261,14 +261,6 @@
       "right_sidebar_width": {
         "label": "Largeur de la barre latérale droite (pages détaillées)"
       },
-      "enable_ai_chat_search": {
-        "label": "Activer la recherche AI Chat",
-        "info": "Affiche les points d’entrée et le panneau de l’assistant IA. Décochez pour les masquer. La capacité de recherche IA du site doit aussi être activée."
-      },
-      "ai_search_completed_text": {
-        "label": "Texte de fin IA",
-        "info": "Ajoute une phrase après la réponse de l’IA"
-      },
       "user_no_permission_text": {
         "label": "Message sans permission (connecté)",
         "info": "Affiché lorsqu’un utilisateur connecté n’a pas accès à la page. Laissez vide pour le texte par défaut."
@@ -349,6 +341,21 @@
       "weixin_debug": {
         "label": "Activer les invites de debug ?",
         "info": "À activer uniquement pendant la configuration ; en cas d’activation, des messages d’erreur seront affichés si le partage WeChat n’est pas correctement configuré."
+      }
+    },
+    "ai_chat": {
+      "title": "Paramètres AI Chat",
+      "enable_ai_chat_search": {
+        "label": "Activer la recherche AI Chat",
+        "info": "Lorsque c’est activé, le site affiche les entrées de l’assistant IA et le panneau de chat. Décochez pour les masquer. Le site doit toujours disposer de la capacité de recherche IA."
+      },
+      "ai_search_completed_text": {
+        "label": "Texte de fin de réponse IA",
+        "info": "Phrase ajoutée après la fin de la réponse de l’IA"
+      },
+      "ai_chat_bg_color": {
+        "label": "Couleur de fond du panneau AI Chat",
+        "info": "Couleur de fond principale de la barre latérale et du panneau mobile de l’assistant IA. Bleu clair par défaut."
       }
     }
   }

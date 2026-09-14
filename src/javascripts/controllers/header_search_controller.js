@@ -19,6 +19,7 @@ export default class extends Controller {
     "aiLink",
     "searchIcon",
     "searchAll",
+    "scopeBadge",
   ];
   static values = {
     searchUrl: String,
@@ -125,6 +126,27 @@ export default class extends Controller {
     this.#visitUrl(url);
   }
 
+  /** 清除栏目范围 badge → 当前会话内改为全站搜索 */
+  clearScope(event) {
+    event?.preventDefault();
+    event?.stopPropagation();
+    if (!this.hasModalTarget) return;
+
+    this.modalTarget.dataset.scopePath = "";
+    if (this.hasScopeBadgeTarget) this.scopeBadgeTarget.remove();
+
+    const q = (this.modalInputTarget?.value || "").trim();
+    if (q) {
+      this.#loadPreview();
+    } else {
+      this.#clearPreviewFrame();
+      this.selectedIndex = null;
+      this.#syncSearchPanelsVisibility();
+    }
+    this.#syncSearchAllHref();
+    requestAnimationFrame(() => this.modalInputTarget?.focus());
+  }
+
   onModalKeydown(event) {
     if (event.key === "Enter") {
       const href = this.#selectedHref();
@@ -133,7 +155,8 @@ export default class extends Controller {
         this.#visitUrl(href);
         return;
       }
-      if (this.#scopePath()) {
+      const q = (this.modalInputTarget?.value || "").trim();
+      if (q) {
         event.preventDefault();
         this.searchAll();
       }

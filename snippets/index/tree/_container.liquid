@@ -5,11 +5,9 @@
   {% assign current_root_channel = index_page.children_in_list | first %}
 {% endunless %}
 {% assign show_ai_chat = false %}
-{% if site.ai_search_enabled? %}
-  {% assign _enable_ai_chat = site.settings.enable_ai_chat_search | default: true %}
-  {% if _enable_ai_chat != false and _enable_ai_chat != 'false' and _enable_ai_chat != 0 and _enable_ai_chat != '0' %}
-    {% assign show_ai_chat = true %}
-  {% endif %}
+{% capture show_ai_chat_flag %}{% render 'index/ai_chat_enabled' %}{% endcapture %}
+{% if show_ai_chat_flag != blank %}
+  {% assign show_ai_chat = true %}
 {% endif %}
 {% if show_ai_chat %}
   {% assign ai_reading_text = "ai.reading" | t: "正在阅读文档…" | presence %}

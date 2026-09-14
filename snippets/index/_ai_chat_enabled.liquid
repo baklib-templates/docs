@@ -1,0 +1,18 @@
+{% comment %}
+  是否展示 AI 搜索相关 UI（问 AI 按钮、搜索弹层 Ask AI、侧栏、页底输入等）。
+
+  输出 "true" 或空字符串，供父级 capture：
+    {% capture show_ai_chat_flag %}{% render 'index/ai_chat_enabled' %}{% endcapture %}
+    {% if show_ai_chat_flag != blank %}…{% endif %}
+
+  条件：
+    1. 站点已开通 AI 搜索（site.ai_search_enabled?）
+    2. 主题设置 enable_ai_chat_search 未显式关闭
+
+  注意：勿对 checkbox 使用 `| default: true`——Liquid 的 default 会把 false 也当成空值并替换成 true。
+  未写入时（blank/nil）跟 schema default，视为开启；仅 false / "false" / 0 / "0" 关闭。
+{% endcomment %}
+{% if site.ai_search_enabled? %}
+  {% assign _enable_ai_chat = site.settings.enable_ai_chat_search %}
+  {% unless _enable_ai_chat == false or _enable_ai_chat == 'false' or _enable_ai_chat == 0 or _enable_ai_chat == '0' %}true{% endunless %}
+{% endif %}

@@ -3,9 +3,10 @@
   locals: page（必传，当前页）, hot_keywords
 
   搜索范围完全由当前 page 推导，且本 snippet 渲染在 #main-content-frame 内，
-  Turbo 切页时随正文一起重渲染，因此 data-scope-path 永远与当前页一致：
+  Turbo 切页时随正文一起重渲染，因此 data-scope-path 默认与当前页一致：
     - 首页：无范围，走全站搜索
     - 其余：取 page.parent；父级为首页或取不到时退回 page 自身
+  输入框内可删除 badge：用户点 × 后清空 data-scope-path，本页会话内切为全站。
 {% endcomment %}
 {% assign scope_path = '' %}
 {% assign scope_title = '' %}
@@ -18,11 +19,9 @@
   {% assign scope_title = scope_page.link_text | default: scope_page.title %}
 {% endif %}
 {% assign show_ai_chat = false %}
-{% if site.ai_search_enabled? %}
-  {% assign _enable_ai_chat = site.settings.enable_ai_chat_search | default: true %}
-  {% if _enable_ai_chat != false and _enable_ai_chat != 'false' and _enable_ai_chat != 0 and _enable_ai_chat != '0' %}
-    {% assign show_ai_chat = true %}
-  {% endif %}
+{% capture show_ai_chat_flag %}{% render 'index/ai_chat_enabled' %}{% endcapture %}
+{% if show_ai_chat_flag != blank %}
+  {% assign show_ai_chat = true %}
 {% endif %}
 {% if show_ai_chat %}
   {% assign search_ask_ai_section = "snippets.search.ask_ai_section" | t: "向 AI 助手提问" %}
@@ -41,54 +40,52 @@
   <div
     class="modal-box fixed left-1/2 top-[5vh] flex max-h-[min(85vh,760px)] w-[calc(100vw_-_1rem)] max-w-none -translate-x-1/2 flex-col gap-0 overflow-hidden rounded-2xl border border-base-300 bg-base-100 p-0 shadow-2xl sm:w-[calc(100vw_-_2rem)] lg:w-[min(100vw_-_3rem,calc(var(--max-content-width)_*_2_/_3))]"
   >
-    <div class="shrink-0 space-y-2 border-b border-base-300 bg-base-100 px-3 py-3 sm:px-4 lg:px-6">
-      {% comment %} 栏目范围 badge：与输入框分行，避免被 label/icon 样式盖住 {% endcomment %}
+    <div class="shrink-0 border-b border-base-300 bg-base-100 px-3 py-3 sm:px-4 lg:px-6">
+      {% comment %}
+        栏目范围：可删除 badge 嵌在输入框左侧（搜索图标之后）。
+        点 × 清除 data-scope-path，当前会话内切为全站搜索；Turbo 切页后会按新 page 重渲染。
+      {% endcomment %}
       {% if scope_path != blank %}
         {% if scope_title != blank %}
           {% assign scope_label = scope_title %}
         {% else %}
           {% assign scope_label = scope_path %}
         {% endif %}
-        <div class="flex items-center gap-2">
-          <span class="text-[0.7rem] font-medium text-base-content/50">
-            {{ 'snippets.search.scope_label' | t: '搜索范围' }}
-          </span>
-          <span class="inline-flex max-w-[16rem] items-center rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
-            <span class="min-w-0 truncate" title="{{ scope_label | escape_once }}">{{ scope_label }}</span>
-          </span>
-        </div>
       {% endif %}
-
-      <div class="flex items-center gap-2">
-        <label class="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-base-300 bg-base-100 px-3.5 text-base-content transition focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10">
-          <i
-            class="ri-search-line shrink-0 text-lg leading-none text-base-content/50"
-            data-header-search-target="searchIcon"
-            aria-hidden="true"
-          ></i>
-          <input
-            type="search"
-            autocomplete="off"
-            class="min-w-0 grow truncate border-0 bg-transparent p-0 text-sm outline-none focus:outline-none"
-            placeholder="{{ 'search.placeholder' | t: '搜索...' }}"
-            data-header-search-target="modalInput"
-            data-action="input->header-search#onModalInput keydown->header-search#onModalKeydown"
-          />
-          <kbd class="hidden shrink-0 sm:inline">{{ 'search.esc_key' | t: 'ESC' }}</kbd>
-        </label>
+      <label class="flex h-12 min-w-0 w-full items-center gap-2 rounded-xl border border-base-300 bg-base-100 px-3.5 text-base-content transition focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10">
+        <i
+          class="ri-search-line shrink-0 text-lg leading-none text-base-content/50"
+          data-header-search-target="searchIcon"
+          aria-hidden="true"
+        ></i>
         {% if scope_path != blank %}
-          <a
-            href="{{ site.search_path }}"
-            data-turbo-frame="_top"
-            data-header-search-target="searchAll"
-            data-action="click->header-search#searchAll"
-            class="btn btn-ghost h-12 shrink-0 gap-1.5 rounded-xl border border-base-300 bg-base-100 px-2.5 text-xs font-medium text-base-content/70 hover:border-primary/40 hover:bg-primary/10 hover:text-primary sm:px-3 sm:text-sm"
+          <span
+            data-header-search-target="scopeBadge"
+            class="inline-flex max-w-[9rem] shrink-0 items-center rounded-md bg-primary/10 text-xs font-medium text-primary sm:max-w-[14rem]"
+            title="{{ 'snippets.search.scope_label' | t: '搜索范围' }}：{{ scope_label | escape_once }}"
           >
-            <i class="ri-global-line text-base leading-none" aria-hidden="true"></i>
-            <span>{{ 'snippets.search.search_all' | t: '搜索全站' }}</span>
-          </a>
+            <span class="min-w-0 truncate py-0.5 pl-2 pr-1.5">{{ scope_label }}</span>
+            <span class="my-1 w-px self-stretch bg-primary/25" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="inline-flex size-6 shrink-0 items-center justify-center rounded-r-md text-primary/70 transition hover:bg-primary/15 hover:text-primary"
+              data-action="click->header-search#clearScope"
+              aria-label="{{ 'snippets.search.clear_scope' | t: '清除栏目范围，改为全站搜索' }}"
+            >
+              <i class="ri-close-line text-sm leading-none" aria-hidden="true"></i>
+            </button>
+          </span>
         {% endif %}
-      </div>
+        <input
+          type="search"
+          autocomplete="off"
+          class="min-w-0 grow truncate border-0 bg-transparent p-0 text-sm outline-none focus:outline-none"
+          placeholder="{{ 'search.placeholder' | t: '搜索...' }}"
+          data-header-search-target="modalInput"
+          data-action="input->header-search#onModalInput keydown->header-search#onModalKeydown"
+        />
+        <kbd class="hidden shrink-0 sm:inline">{{ 'search.esc_key' | t: 'ESC' }}</kbd>
+      </label>
     </div>
 
     <div

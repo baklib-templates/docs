@@ -83,7 +83,8 @@
   {% endif %}
   {% render 'index/card/page_pager', page: page %}
 
-  {% if site.ai_search_enabled? and site.settings.enable_ai_chat_search %}
+  {% capture show_ai_chat_flag %}{% render 'index/ai_chat_enabled' %}{% endcapture %}
+  {% if show_ai_chat_flag != blank %}
     {% render 'index/page_ai_input' %}
   {% endif %}
 </article>
