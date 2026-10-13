@@ -1,0 +1,30 @@
+skill:
+  version: 1
+  preset: docs
+  writer: wiki_space
+  summary: "产品文档：知识库里的目录和文章直接投影成站点，首页提供搜索、入门指引和最新文档。"
+  home:
+    template: index.classic
+    hero_fields: [home_hero_title, home_hero_description]
+    seed_fields: [search_hot_keywords, home_guide_section_title, home_latest_title, home_help_title, home_help_description]
+    slots: 0
+  page_types:
+    - template: page
+      role: "文档文章：目录下的使用说明、操作步骤、常见问题"
+      writable: [title, description, content]
+  limits:
+    channels: 8
+    pages: 40
+  industries:
+    - key: general
+      label: "通用产品帮助"
+      seed: seeds/industries/general.yml
+      keywords: []
+    - key: software
+      label: "软件与 SaaS"
+      seed: seeds/industries/software.yml
+      keywords: [软件, SaaS, saas, 平台, 系统, App, 应用, 接口, API, 开发者, 云, 数字化, software]
+    - key: manufacturing
+      label: "设备与硬件"
+      seed: seeds/industries/manufacturing.yml
+      keywords: [设备, 硬件, 机器, 仪器, 工厂, 制造, 安装, 维修, 保养, 零部件, 电气, manufacturing]

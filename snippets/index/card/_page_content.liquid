@@ -59,6 +59,7 @@
                       <span class="font-medium text-base-content hover:underline">{{ child.link_text }}</span>
                     </div>
                     {% assign child_desc = child.settings.description | presence %}
+                    {% unless child_desc %}{% assign child_desc = child.settings.content | strip_html | truncate: 90 %}{% endunless %}
                     {% if child_desc %}
                       <p class="line-clamp-2 text-sm text-base-content/70">{{ child_desc }}</p>
                     {% endif %}

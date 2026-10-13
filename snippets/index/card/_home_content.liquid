@@ -129,6 +129,7 @@
               {% assign fallback_icon = 'ri-flag-line' %}
           {% endcase %}
           {% assign card_desc = card_page.settings.description | presence %}
+          {% unless card_desc %}{% assign card_desc = card_page.settings.content | strip_html | truncate: 90 %}{% endunless %}
           {% assign icon_url = card_page.settings.icon | presence %}
           <a
             href="{{ card_page.path }}"

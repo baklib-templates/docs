@@ -180,6 +180,7 @@
                 {% assign fallback_icon = 'ri-code-box-line' %}
             {% endcase %}
             {% assign card_desc = channel.settings.description | presence %}
+            {% unless card_desc %}{% assign card_desc = channel.settings.content | strip_html | truncate: 90 %}{% endunless %}
             {% assign icon_url = channel.settings.icon | presence %}
             <a
               href="{{ channel.path }}"
@@ -225,6 +226,7 @@
                 {% assign fallback_icon = 'ri-code-line' %}
             {% endcase %}
             {% assign card_desc = card_page.settings.description | presence %}
+            {% unless card_desc %}{% assign card_desc = card_page.settings.content | strip_html | truncate: 90 %}{% endunless %}
             {% assign icon_url = card_page.settings.icon | presence %}
             <a
               href="{{ card_page.path }}"
