@@ -14,15 +14,15 @@
           type="password"
           name="{{ form.password_field_name }}"
           placeholder="{{ input_password_placeholder }}"
-          class="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white"
+          class="min-w-0 flex-1 rounded-lg border border-base-300 bg-base-200 px-3 py-2.5 text-sm text-base-content outline-none transition placeholder:text-base-content/40 focus:border-primary focus:bg-base-100"
         >
         <button
           type="submit"
-          class="shrink-0 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-black"
+          class="shrink-0 rounded-lg bg-base-content px-4 py-2.5 text-sm font-medium text-base-100 transition hover:opacity-90"
         >{{ login_button_text }}</button>
       </div>
       {% if form.error_message != blank %}
-        <p class="mt-2 text-sm text-red-600">{{ form.error_message }}</p>
+        <p class="mt-2 text-sm text-error">{{ form.error_message }}</p>
       {% endif %}
     {% endform_tag %}
   </template>

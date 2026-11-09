@@ -1,75 +1,26 @@
 import { Controller } from "@hotwired/stimulus";
 
+// Docs wiki 主题只跟随系统 prefers-color-scheme，不提供手动切换、不持久化用户偏好。
+// 首屏由 layout 中的内联脚本同步写入 data-theme 以避免闪白；此处保证 Turbo 导航
+// 与系统偏好变化时 html 上的 data-theme / .dark 始终与当前模式一致。
 export default class extends Controller {
-  static targets = ["autoIcon", "lightIcon", "darkIcon", "currentIcon"];
-
   connect() {
-    // Docs wiki 主题：强制浅色模式（禁用暗黑/自动模式）
-    this.#updateTheme("light");
+    this.systemThemeMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    this.handleSystemThemeChange = this.#updateTheme.bind(this);
+    this.systemThemeMediaQuery.addEventListener("change", this.handleSystemThemeChange);
+    document.addEventListener("turbo:load", this.handleSystemThemeChange);
+    this.#updateTheme();
   }
 
   disconnect() {
+    this.systemThemeMediaQuery.removeEventListener("change", this.handleSystemThemeChange);
+    document.removeEventListener("turbo:load", this.handleSystemThemeChange);
   }
 
-  handleSystemThemeChange() {
-  }
-
-  toggle(event) {
-    event?.preventDefault?.();
-    this.#updateTheme("light");
-  }
-
-  get theme() {
-    return "light";
-  }
-
-  set theme(name) {
-    localStorage.removeItem("theme");
-  }
-
-  get systemDark() {
-    return false;
-  }
-
-  #updateTheme(name) {
-    // 更新主题
-    switch (name) {
-      case "dark":
-        this.element.dataset.theme = "dark";
-        this.element.classList.add("dark");
-        break;
-      case "light":
-      default:
-        this.element.dataset.theme = "light";
-        this.element.classList.remove("dark");
-        break;
-    }
-    this.#updateIcons(name);
-  }
-
-  #updateIcons(mode) {
-    let icon = null
-    // 显示对应模式的图标
-    switch (mode) {
-      case "light":
-        icon = this.hasLightIconTarget ? this.lightIconTarget : null;
-        break;
-      case "dark":
-        icon = this.hasDarkIconTarget ? this.darkIconTarget : null;
-        break;
-      case "auto":
-      default:
-        icon = this.hasAutoIconTarget ? this.autoIconTarget : null;
-        break;
-    }
-    if (!icon) {
-      return;
-    }
-
-    // clone icon
-    icon = icon.cloneNode(true);
-    icon.setAttribute("data-theme-target", this.currentIconTarget.dataset.themeTarget);
-    icon.setAttribute("class", this.currentIconTarget.classList);
-    this.currentIconTarget.outerHTML = icon.outerHTML;
+  #updateTheme() {
+    const isDark = this.systemThemeMediaQuery.matches;
+    this.element.dataset.theme = isDark ? "dark" : "light";
+    this.element.classList.toggle("dark", isDark);
+    this.element.style.colorScheme = isDark ? "dark" : "light";
   }
 }

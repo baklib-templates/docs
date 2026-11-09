@@ -23,6 +23,12 @@
   --color-warning-content: hsl(var(--theme-color-warning-content));
   --color-error: hsl(var(--theme-color-error));
   --color-error-content: hsl(var(--theme-color-error-content));
+  /* AI 侧栏自定义底色：浅色沿用站点设置，暗色在下面混回底色，避免浅蓝底 + 浅色文字 */
+  --ai-chat-bg: var(--ai-chat-bg-light, var(--color-base-100));
+}
+
+[data-theme="dark"] {
+  --ai-chat-bg: color-mix(in oklab, var(--ai-chat-bg-light, var(--color-base-100)) 18%, var(--color-base-100));
 }
 
 :root:has(input.theme-controller[value="dark"]:checked),
@@ -347,7 +353,7 @@ kbd {
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
   letter-spacing: 0.03em;
-  color: #334155;
+  color: var(--color-base-content);
   white-space: nowrap;
   user-select: none;
   vertical-align: 0.08em;
@@ -365,4 +371,54 @@ kbd {
 
 .feedback-toast-dialog[open] {
   display: block;
+}
+
+.docs-nav-resizable {
+  position: relative;
+}
+
+.docs-nav-resize-bar {
+  @apply absolute inset-y-0 right-0 hidden w-3 cursor-col-resize items-center justify-center;
+  touch-action: none;
+  user-select: none;
+}
+
+.docs-nav-resize-bar::before {
+  @apply absolute inset-y-0 right-0 w-px bg-base-content/20 transition-colors;
+  content: "";
+}
+
+.docs-nav-resize-bar:hover::before,
+.docs-nav-resize-bar:focus-visible::before {
+  @apply bg-primary;
+}
+
+.docs-nav-resize-grip {
+  @apply z-10 flex h-9 w-3 items-center justify-center rounded-full border border-base-content/20 bg-base-100 text-base-content/60 shadow-sm;
+}
+
+.docs-nav-resize-grip::before {
+  width: 5px;
+  height: 14px;
+  border-right: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+  content: "";
+}
+
+.docs-nav-resize-bar:focus-visible {
+  @apply rounded-sm outline-2 outline-offset-2 outline-primary;
+}
+
+.resize-bar-dragging .docs-nav-resize-bar {
+  @apply !cursor-col-resize;
+}
+
+@media (min-width: 64rem) {
+  .docs-nav-resizable {
+    width: var(--docs-left-sidebar-width, var(--left-sidebar-width));
+  }
+
+  .docs-nav-resize-bar {
+    display: flex;
+  }
 }

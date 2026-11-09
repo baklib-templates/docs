@@ -1,9 +1,26 @@
 <!doctype html>
-<html lang="{{ site.language }}" class="scroll-smooth" data-theme="light">
+<html lang="{{ site.language }}" class="scroll-smooth">
   <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta name="turbo-prefetch" content="false">
+    <script>
+      // 仅跟随系统偏好：在样式表加载前同步写入 data-theme，避免首屏闪白。
+      // 主题不提供手动切换，也不读写 localStorage 中的用户主题偏好。
+      (function () {
+        var query = window.matchMedia('(prefers-color-scheme: dark)');
+        var apply = function () {
+          var root = document.documentElement;
+          var isDark = query.matches;
+          root.dataset.theme = isDark ? 'dark' : 'light';
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        };
+        apply();
+        if (query.addEventListener) { query.addEventListener('change', apply); }
+      })();
+    </script>
     {% meta_tags %}
     {{ 'stylesheets/application.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
     {{ 'baklib/shared/main.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
@@ -23,6 +40,7 @@
       {%- assign header_height = '64px' -%}
 
       :root {
+        --ai-chat-bg-light: {{ site.settings.ai_chat_bg_color | default: '#E8F4FC' | escape }};
         --max-content-width: {{ screen_width }};
         --left-sidebar-width: {{ left_sidebar_width }};
         --right-sidebar-width: {{ right_sidebar_width  }};
