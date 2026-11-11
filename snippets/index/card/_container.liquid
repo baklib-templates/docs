@@ -150,13 +150,33 @@
       <div class="drawer-side z-50 max-lg:h-dvh max-lg:max-h-dvh max-lg:overflow-hidden lg:sticky lg:top-[var(--header-height)] lg:max-h-[calc(100vh-var(--header-height))]">
         <label for="my-drawer-3" aria-label="{{ 'snippets.card.nav.close_sidebar' | t: '关闭导航菜单' }}" class="drawer-overlay"></label>
         <aside
-          class="flex h-dvh max-h-dvh min-h-0 w-[var(--left-sidebar-width)] flex-col overflow-hidden border-r border-base-300 bg-base-100 lg:h-[calc(100vh-var(--header-height))] lg:max-h-[calc(100vh-var(--header-height))]"
+          class="docs-nav-resizable relative flex h-dvh max-h-dvh min-h-0 w-[var(--left-sidebar-width)] flex-col overflow-hidden bg-base-100 lg:h-[calc(100vh-var(--header-height))] lg:max-h-[calc(100vh-var(--header-height))]"
+          data-controller="resize-bar"
+          data-resize-bar-target="target"
+          data-resize-bar-min-size-value="200"
+          data-resize-bar-max-size-value="600"
+          data-resize-bar-remember-value="true"
+          data-resize-bar-key-value="docs-navigation-width"
+          data-resize-bar-css-var-value="--docs-left-sidebar-width"
+          data-resize-bar-css-var-only-value="true"
           @click="
             const a = $event.target.closest('a[href]');
             const href = a?.getAttribute('href');
             if (a && href && href !== '#') closeMobileDrawer();
           "
         >
+          <div
+            class="docs-nav-resize-bar"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="{{ 'templates.page.resize_sidebar' | t: '调整导航栏宽度' }}"
+            aria-valuemin="200"
+            aria-valuemax="600"
+            tabindex="0"
+            data-resize-bar-target="bar"
+          >
+            <span class="docs-nav-resize-grip" aria-hidden="true"></span>
+          </div>
           {% render 'index/card/sidebar' %}
           <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-4 lg:px-3">
             {% render 'index/card/nav_tree_list', current_path: base_page.path %}
@@ -191,6 +211,7 @@
                 :class="isAiOpen ? 'lg:grid-cols-1' : 'lg:grid-cols-1 lg:group-[.has-toc]:grid-cols-[minmax(0,var(--container-3xl))_minmax(11rem,15rem)]'"
               >
                 <main class="min-w-0 flex flex-col">
+                  {% render 'source_article', page: base_page %}
                   {% if page.path == site.index_path %}
                     {% render 'index/card/home_content', page: page %}
                   {% else %}

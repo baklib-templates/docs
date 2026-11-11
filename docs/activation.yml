@@ -1,0 +1,16 @@
+apply: wiki_space
+page_template: page
+ask_path: /
+arrangements:
+  - key: original
+    title: 按原目录
+    description: 按知识库或导入文件的目录保留层级。
+    rule: original
+  - key: top
+    title: 按顶层分成几个栏目
+    description: 每个顶层目录成为一个栏目。
+    rule: top_folder
+  - key: flat
+    title: 先平铺
+    description: 先都放在根下，之后再归类。
+    rule: flat

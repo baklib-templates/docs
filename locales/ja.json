@@ -178,6 +178,7 @@
   "templates": {
     "search": {
       "no_results": "関連する結果が見つかりません",
+      "ai_answer": "AI の回答",
       "featured_label": "おすすめ",
       "title": "ドキュメントを検索",
       "placeholder": "ドキュメント、ガイド、API を検索…",
@@ -188,6 +189,7 @@
     "page": {
       "copy_success": "リンクをコピーしました",
       "page_toc": "目次",
+      "resize_sidebar": "ナビゲーション幅を調整",
       "llm_prompt_template": "読み込み %{url} の内容, 私はそれについて質問することができます。",
       "llm_copying": "コピー中...",
       "llm_copied": "コピーされました"

@@ -2,7 +2,18 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Baklib **Wiki** documentation theme (`theme_scope`: `wiki`, version **1.2.3**): product docs with sidebar navigation, in-page TOC, search, AI Q&A sidebar, page tools (including share-to-LLM), feedback, and Turbo-driven navigation—not a generic help-center or FAQ portal.
+This is a product documentation site. Body text comes from a knowledge base; the site presents it, with search and an AI sidebar. Use it for product docs, API guides, and internal wikis. Do not use it for short FAQs, tickets, or community posts.
+
+Read `docs/` in this order. The rest of this file is build and preview setup, not the content model. The docs are in Chinese.
+
+| File | Read it to learn |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Index of the docs |
+| [docs/overview.md](docs/overview.md) | What it is, and when to use it |
+| [docs/structure.md](docs/structure.md) | Home variants and how pages relate |
+| [docs/schema.md](docs/schema.md) | Field ids, and which ones are writable |
+| [docs/usage.md](docs/usage.md) | How to set the site up |
+| [docs/activation.yml](docs/activation.yml) | Get-started arrangement recipe |
 
 ## Features
 
@@ -33,32 +44,7 @@ Baklib **Wiki** documentation theme (`theme_scope`: `wiki`, version **1.2.3**): 
 
 ## Templates
 
-### Home
-
-`templates/index.<variant>.liquid` — pick one as the site home template in Baklib.
-
-| Template | Variant | At a glance |
-| --- | --- | --- |
-| `index.classic.liquid` | Classic layout | Gradient hero, channel entry cards, recommended list; the safest default for product docs |
-| `index.tree.liquid` | Tree docs layout | Hero, quick-guide cards, recommended list, and bottom help / feedback banner |
-| `index.card.liquid` | Card docs layout | Left sidebar with logo, search, and site nav; outline cards and pill-style search |
-
-**Home behavior:** set `home_page_path` to a site page path (e.g. `/docs/getting-started`) to show that page at `/`, or leave it empty to render the variant’s default home sections (hero, hot keywords, quick guide, etc.). Pages can join the home quick guide via **Show on home quick guide** in page settings.
-
-Variant-specific markup lives under `snippets/index/<variant>/`. Shared pieces include `snippets/index/_ai_sidebar.liquid`, `_ai_chat_messages.liquid`, and home feedback modals.
-
-### Article
-
-`templates/page.liquid` — documentation content pages; layout follows `site.pages['/'].template_style` (`classic`, `tree`, or `card`).
-
-### Other
-
-| File | Role |
-| --- | --- |
-| `templates/search.liquid` | Reserved |
-| `templates/feedback_*_turbo_stream.liquid` | Turbo Stream responses for in-page feedback |
-| `statics/about.liquid` | Example static page |
-| `statics/page/nav_tree.liquid` | Nav tree static endpoint |
+Page templates, variants, and fields are in [docs/structure.md](docs/structure.md) and [docs/schema.md](docs/schema.md).
 
 ## Locales
 

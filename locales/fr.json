@@ -178,6 +178,7 @@
   "templates": {
     "search": {
       "no_results": "Aucun résultat trouvé",
+      "ai_answer": "Réponse de l'IA",
       "featured_label": "À la une",
       "title": "Rechercher dans la doc",
       "placeholder": "Rechercher docs, guides et API…",
@@ -188,6 +189,7 @@
     "page": {
       "copy_success": "Lien copié",
       "page_toc": "Table des matières",
+      "resize_sidebar": "Ajuster la largeur de navigation",
       "llm_prompt_template": "Lis %{url} pour que je puisse poser des questions à son sujet.",
       "llm_copying": "Copie en cours…",
       "llm_copied": "Copié"

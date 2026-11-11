@@ -192,6 +192,7 @@
     },
     "search": {
       "no_results": "没有找到相关结果",
+      "ai_answer": "AI 回答",
       "featured_label": "精选",
       "title": "搜索文档",
       "placeholder": "搜索文档、指南与 API…",
@@ -202,6 +203,7 @@
     "page": {
       "copy_success": "链接已复制",
       "page_toc": "页内目录",
+      "resize_sidebar": "调整导航栏宽度",
       "llm_prompt_template": "读取 %{url} 的内容，以便我可以询问关于它的问题。",
       "llm_copying": "复制中...",
       "llm_copied": "已复制"

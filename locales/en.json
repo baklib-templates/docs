@@ -192,6 +192,7 @@
     },
     "search": {
       "no_results": "No results found",
+      "ai_answer": "AI answer",
       "featured_label": "Featured",
       "title": "Search docs",
       "placeholder": "Search docs, guides, and APIs…",
@@ -202,6 +203,7 @@
     "page": {
       "copy_success": "Link copied",
       "page_toc": "Table of Contents",
+      "resize_sidebar": "Resize navigation width",
       "llm_prompt_template": "Read from %{url} so I can ask questions about it.",
       "llm_copying": "Copying...",
       "llm_copied": "Copied"

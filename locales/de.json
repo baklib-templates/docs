@@ -178,6 +178,7 @@
   "templates": {
     "search": {
       "no_results": "Keine Ergebnisse gefunden",
+      "ai_answer": "KI-Antwort",
       "featured_label": "Empfohlen",
       "title": "Dokumentation durchsuchen",
       "placeholder": "Dokumente, Guides und APIs suchen…",
@@ -188,6 +189,7 @@
     "page": {
       "copy_success": "Link kopiert",
       "page_toc": "Inhaltsverzeichnis",
+      "resize_sidebar": "Navigationsbreite anpassen",
       "llm_prompt_template": "Lies %{url}, damit ich Fragen dazu stellen kann.",
       "llm_copying": "Kopieren…",
       "llm_copied": "Kopiert"

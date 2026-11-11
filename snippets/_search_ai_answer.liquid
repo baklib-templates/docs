@@ -1,0 +1,86 @@
+{% comment %}
+  搜索页顶部的 AI 回答：打开页面即用搜索词向 AI 提问，答案流式显示在结果列表上方。
+  参数：question（搜索词）
+{% endcomment %}
+{% assign ai_reading_text = "ai.reading" | t: "正在阅读文档…" | presence %}
+{% assign ai_thinking_text = "ai.thinking_status" | t: "AI 正在思考..." %}
+{% assign ai_network_error = "ai.network_error" | t: "网络错误，请重试" | presence %}
+{% assign ai_timeout_error = "ai.timeout_error" | t: "响应超时，请重试" | presence %}
+{% assign ai_copy_success = "ai.copy_success" | t: "已复制" | presence %}
+{% assign ai_copy_error = "ai.copy_error" | t: "复制失败" | presence %}
+{% assign ai_completed_text = site.settings.ai_search_completed_text | presence %}
+{% unless ai_completed_text %}
+  {% assign ai_completed_text = "ai.completed" | t: "AI 回答完毕." | presence %}
+{% endunless %}
+
+<section
+  class="mb-8 rounded-2xl border border-base-300 bg-base-200/30 px-4 py-4"
+  data-controller="ai-search"
+  data-ai-search-url-value="{{ site.index_path }}-/ai-search-completion"
+  data-ai-search-chats-url-value="{{ site.index_path }}-/ai_chats"
+  data-ai-search-timeout-value="60"
+  data-ai-search-auto-submit-value="true"
+  data-ai-search-message-value="{{ question | escape }}"
+  data-ai-search-messages-value='{"thinking":"{{ ai_thinking_text | escape }}","reading":"{{ ai_reading_text | escape }}","thinking_status":"{{ ai_thinking_text | escape }}","completed":"{{ ai_completed_text | escape }}","network_error":"{{ ai_network_error | escape }}","timeout_error":"{{ ai_timeout_error | escape }}","copy_success":"{{ ai_copy_success | escape }}","copy_error":"{{ ai_copy_error | escape }}"}'
+  data-ai-search-query-value='{"path":"{{ site.index_path | escape }}"}'
+>
+  <h2 class="mb-3 flex items-center gap-2 text-sm font-semibold text-base-content">
+    <i class="ri-sparkling-2-line text-primary leading-none" aria-hidden="true"></i>
+    {{ "templates.search.ai_answer" | t: "AI 回答" }}
+  </h2>
+
+  {% render 'index/ai_chat_messages',
+    variant: 'search',
+    wrapper_class: '',
+    messages_class: 'flex flex-col gap-3'
+  %}
+
+  <template data-ai-search-target="userMessageTemplate">
+    <div class="ai-chat-user-round hidden"><p class="ai-user-message"></p></div>
+  </template>
+
+  <template data-ai-search-target="statusMessageTemplate">
+    <div class="ai-chat-status flex items-center gap-2 text-[0.875rem] leading-[1.65] text-base-content/60" role="status" aria-live="polite">
+      <span class="loading loading-spinner loading-xs shrink-0 text-primary" aria-hidden="true"></span>
+      <span class="ai-chat-status-text"></span>
+    </div>
+  </template>
+
+  <template data-ai-search-target="assistantMessageTemplate">
+    <div class="ai-chat-assistant-round flex flex-col gap-1">
+      <div class="w-full rounded-2xl border border-base-200 bg-base-100 px-3 py-2" data-controller="markdown">
+        <pre class="hidden" data-markdown-target="content"></pre>
+        <div class="chat-message max-w-none break-words text-base-content" data-markdown-target="renderedContent"></div>
+      </div>
+      <div class="ai-message-actions hidden items-center gap-1">
+        <button
+          class="btn btn-ghost btn-sm btn-square text-base-content/60 hover:text-base-content"
+          type="button"
+          data-action="click->ai-search#copyResponse"
+          aria-label="{{ "snippets.ai.copy_response" | t: "复制回答" }}"
+        >
+          <i class="ri-file-copy-line leading-none" aria-hidden="true"></i>
+        </button>
+        <button
+          class="btn btn-ghost btn-sm btn-square text-base-content/60 hover:text-base-content"
+          type="button"
+          data-action="click->ai-search#retryLastResponse"
+          aria-label="{{ 'snippets.ai.retry_response' | t: '重新生成' }}"
+        >
+          <i class="ri-refresh-line leading-none" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <button
+    type="button"
+    class="hidden btn btn-ghost btn-xs btn-square align-middle text-base-content/70"
+    data-ai-search-target="retryButton"
+    data-action="click->ai-search#retryFromButton"
+    aria-label="{{ 'snippets.ai.retry_response' | t: '重新生成' }}"
+  >
+    <i class="ri-refresh-line leading-none" aria-hidden="true"></i>
+  </button>
+  <div data-ai-search-target="error" class="hidden"></div>
+</section>

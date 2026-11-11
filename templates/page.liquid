@@ -15,6 +15,75 @@
 	"thumb_url": "images/theme/${lang}/page.png",
 	"sub_page_templates": ["page"],
 	"force_sub_page_template": true,
+	"context_schema": {
+	  "key": "docs",
+	  "label": "知识文档",
+	  "version": 1,
+	  "content_types": [
+	    {
+	      "key": "document",
+	      "label": "文档页",
+	      "templates": [
+	        "page"
+	      ],
+	      "fields": [
+	        {
+	          "key": "topics",
+	          "label": "文档主题",
+	          "type": "tags",
+	          "policy": "ai_auto"
+	        },
+	        {
+	          "key": "summary",
+	          "label": "文档摘要",
+	          "type": "textarea",
+	          "policy": "ai_suggest"
+	        },
+	        {
+	          "key": "audience",
+	          "label": "适用对象",
+	          "type": "text",
+	          "policy": "ai_suggest"
+	        },
+	        {
+	          "key": "prerequisites",
+	          "label": "前置条件",
+	          "type": "textarea",
+	          "policy": "ai_suggest"
+	        },
+	        {
+	          "key": "steps",
+	          "label": "操作步骤",
+	          "type": "textarea",
+	          "policy": "ai_suggest"
+	        }
+	      ],
+	      "relations": [
+	        {
+	          "type": "related_to",
+	          "label": "相关文档",
+	          "inverse": "related_to",
+	          "cardinality": "many",
+	          "policy": "suggest"
+	        },
+	        {
+	          "type": "supersedes",
+	          "label": "替代旧版文档",
+	          "inverse": "superseded_by",
+	          "cardinality": "many",
+	          "policy": "review"
+	        },
+	        {
+	          "type": "superseded_by",
+	          "label": "被新版文档替代",
+	          "inverse": "supersedes",
+	          "cardinality": "many",
+	          "policy": "review"
+	        }
+	      ]
+	    }
+	  ]
+	},
 	"settings": [
 		{
 			"type": "header",

@@ -1,0 +1,25 @@
+setup:
+  version: 1
+  workflow: wiki_knowledge
+  preset: docs
+  content_target: wiki_space
+  page_template: page
+  arrangements: [original, top_folder, flat]
+  goal_keys: [product_documentation]
+  source_modes: [existing_space, url, files, empty]
+  default_index_style: classic
+  fields:
+    - { target: site, field_id: name }
+    - { target: site, field_id: language }
+    - { target: setup_attribute, field_id: index_style }
+    - { target: theme_settings, field_id: logo_url }
+    - { target: index_settings, template: index.classic, field_id: home_hero_title }
+    - { target: index_settings, template: index.classic, field_id: home_hero_description }
+    - { target: index_settings, template: index.classic, field_id: home_page_path }
+    - { target: index_settings, template: index.tree, field_id: home_hero_title }
+    - { target: index_settings, template: index.tree, field_id: home_hero_description }
+    - { target: index_settings, template: index.tree, field_id: home_page_path }
+    - { target: index_settings, template: index.card, field_id: home_hero_title }
+    - { target: index_settings, template: index.card, field_id: home_hero_description }
+    - { target: index_settings, template: index.card, field_id: home_page_path }
+  extra_checks: []

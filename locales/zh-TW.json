@@ -178,6 +178,7 @@
   "templates": {
     "search": {
       "no_results": "沒有找到相關結果",
+      "ai_answer": "AI 回答",
       "featured_label": "精選",
       "title": "搜尋文件",
       "placeholder": "搜尋文件、指南與 API…",
@@ -188,7 +189,8 @@
     "page": {
       "copy_success": "連結已複製",
       "page_toc": "頁內目錄",
-      "llm_prompt_template": "讀取 %{url} 的內容，以便我可以詢問關於它的問題。",
+      "resize_sidebar": "調整導覽列寬度",
+      "llm_prompt_template":  "讀取 %{url} 的內容，以便我可以詢問關於它的問題。",
       "llm_copying": "複製中...",
       "llm_copied": "已複製"
     },

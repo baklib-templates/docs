@@ -2,7 +2,18 @@
 
 [English](README.md) | 简体中文
 
-Baklib **Wiki** 纯文档主题（`theme_scope`: `wiki`，版本 **1.2.3**）：侧栏导航、页内目录、搜索与 AI 问答侧栏、页面工具（含分享到 LLM）、反馈与 Turbo 导航，面向产品文档与 API 指南，而非通用帮助中心 / FAQ 门户。
+这是产品文档站。正文来自知识库，站点负责呈现、检索和 AI 问答。适合产品文档、API 指南和内部知识库。不适合短问答、工单或社区帖子。
+
+要知道结构、字段和怎么用，按顺序读 `docs/`。本文件后半是构建和预览图，不要从那里推断内容模型。
+
+| 文件 | 读它是为了 |
+| --- | --- |
+| [docs/README.md](docs/README.md) | 分册目录 |
+| [docs/overview.md](docs/overview.md) | 是什么、什么场合用 |
+| [docs/structure.md](docs/structure.md) | 首页变体和页面关系 |
+| [docs/schema.md](docs/schema.md) | 字段 id，以及能不能改 |
+| [docs/usage.md](docs/usage.md) | 建站后怎么配 |
+| [docs/activation.yml](docs/activation.yml) | 快速开始的编排配方 |
 
 ## 特性
 
@@ -33,32 +44,7 @@ Baklib **Wiki** 纯文档主题（`theme_scope`: `wiki`，版本 **1.2.3**）：
 
 ## 模板
 
-### 首页
-
-`templates/index.<variant>.liquid` — 在 Baklib 后台将其中一套设为站点首页模板。
-
-| 模板 | 变体 | 说明 |
-| --- | --- | --- |
-| `index.classic.liquid` | Class经典布局 | 渐变 Hero、频道入门卡片、推荐阅读；产品文档默认推荐 |
-| `index.tree.liquid` | Tree文档布局 | Hero、快速指引卡片、推荐列表与底部求助/反馈横幅 |
-| `index.card.liquid` | Card文档布局 | 左侧栏集成 Logo、搜索与全站导航；描边卡片与 Pill 搜索 |
-
-**首页逻辑：** 填写 `home_page_path`（如 `/docs/getting-started`）可在 `/` 展示指定站内页面；留空则使用当前变体的默认首页区块（主标题、热门搜索、快速指引等）。子页面可在页面设置中勾选 **显示在首页快速指引**。
-
-各变体片段位于 `snippets/index/<variant>/`；共用片段包括 `snippets/index/_ai_sidebar.liquid`、`_ai_chat_messages.liquid` 及首页反馈相关 partial。
-
-### 内容页
-
-`templates/page.liquid` — 文档正文页；布局随 `site.pages['/'].template_style` 与首页一致（`classic`、`tree` 或 `card`）。
-
-### 其他
-
-| 文件 | 作用 |
-| --- | --- |
-| `templates/search.liquid` | 预留 |
-| `templates/feedback_*_turbo_stream.liquid` | 页面反馈的 Turbo Stream 响应 |
-| `statics/about.liquid` | 静态页示例 |
-| `statics/page/nav_tree.liquid` | 导航树静态端点 |
+页面模板、变体和字段见 [docs/structure.md](docs/structure.md) 与 [docs/schema.md](docs/schema.md)。
 
 ## 支持的语言
 

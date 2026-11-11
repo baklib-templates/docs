@@ -52,16 +52,6 @@
 {% elsif can_baklib_login %}
   <div class="flex shrink-0 items-center gap-1 sm:gap-2">
     {% form_tag 'sign_in_with_baklib' %}
-      <input type="hidden" name="sign_up" value="true">
-      <button
-        type="submit"
-        class="btn btn-ghost btn-sm h-9 min-h-9 px-2 font-normal text-base-content/70 hover:bg-base-200 hover:text-base-content"
-        data-disable-with='{{ "snippets.header_user_account.signin_loading" | t: "登录中..." }}'
-      >
-        {{ 'snippets.header_user_account.create_account' | t: '创建账户' }}
-      </button>
-    {% endform_tag %}
-    {% form_tag 'sign_in_with_baklib' %}
       <button
         type="submit"
         class="btn btn-outline btn-sm h-9 min-h-9 border-base-content/20 px-3 font-normal text-base-content/80 hover:border-base-content/35 hover:bg-base-200"

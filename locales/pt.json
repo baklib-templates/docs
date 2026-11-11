@@ -184,6 +184,7 @@
     },
     "search": {
       "no_results": "Nenhum resultado encontrado",
+      "ai_answer": "Resposta da IA",
       "featured_label": "Destaque",
       "title": "Pesquisar documentação",
       "placeholder": "Pesquisar docs, guias e APIs…",
@@ -194,6 +195,7 @@
     "page": {
       "copy_success": "Link copiado",
       "page_toc": "Índice",
+      "resize_sidebar": "Ajustar a largura da navegação",
       "llm_prompt_template": "Leia %{url} para que eu possa fazer perguntas sobre o conteúdo.",
       "llm_copying": "Copiando…",
       "llm_copied": "Copiado"

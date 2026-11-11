@@ -96,6 +96,11 @@
       {% endif %}
     </header>
 
+    {% capture show_ai_chat_flag %}{% render 'index/ai_chat_enabled' %}{% endcapture %}
+    {% if search_keywords != blank and show_ai_chat_flag != blank %}
+      {% render 'search_ai_answer', question: search_keywords %}
+    {% endif %}
+
     {% if has_query %}
       <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-base-200 pb-3">
         <h2 class="text-sm font-semibold text-base-content/70">

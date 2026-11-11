@@ -1,30 +1,127 @@
 skill:
-  version: 1
+  version: 2
   preset: docs
   writer: wiki_space
-  summary: "产品文档：知识库里的目录和文章直接投影成站点，首页提供搜索、入门指引和最新文档。"
+  summary: 先把真实资料写进知识库，再同步为文档站点。
   home:
     template: index.classic
-    hero_fields: [home_hero_title, home_hero_description]
-    seed_fields: [search_hot_keywords, home_guide_section_title, home_latest_title, home_help_title, home_help_description]
+    hero_fields:
+    - home_hero_title
+    - home_hero_description
     slots: 0
+  navigation: {}
+  site_fields:
+  - logo_url
+  - site_font_preset
+  - page_restricted_text
+  - enable_ai_chat_search
+  - ai_search_completed_text
+  - ai_chat_bg_color
+  - show_published_at
+  - show_author
+  - show_page_tools_dropdown
+  - feedback_enabled
+  - feedback_helper_text
   page_types:
-    - template: page
-      role: "文档文章：目录下的使用说明、操作步骤、常见问题"
-      writable: [title, description, content]
+  - template: '403'
+    role: '403'
+    writable: []
+  - template: 403_turbo_stream
+    role: 403_turbo_stream
+    writable: []
+  - template: feedback_error_turbo_stream
+    role: feedback_error_turbo_stream
+    writable: []
+  - template: feedback_success_turbo_stream
+    role: feedback_success_turbo_stream
+    writable: []
+  - template: feedback_turbo_stream
+    role: feedback_turbo_stream
+    writable: []
+  - template: index.card
+    role: index.card
+    writable:
+    - home_page_path
+    - home_hero_title
+    - home_hero_description
+    - search_hot_keywords
+    - home_guide_section_title
+    - home_show_guide_section
+    - home_latest_title
+    - home_show_latest
+    - home_recommended_title
+    - home_show_recommended
+    - home_help_title
+    - home_help_description
+    - screen_width
+    - left_sidebar_width
+    - right_sidebar_width
+  - template: index.classic
+    role: index.classic
+    writable:
+    - home_page_path
+    - home_hero_title
+    - home_hero_description
+    - search_hot_keywords
+    - home_guide_section_title
+    - home_show_guide_section
+    - home_latest_title
+    - home_show_latest
+    - home_recommended_title
+    - home_show_recommended
+    - home_help_title
+    - home_help_description
+    - home_show_section_nav
+    - home_section_nav_color
+    - screen_width
+    - left_sidebar_width
+    - right_sidebar_width
+  - template: index.tree
+    role: index.tree
+    writable:
+    - home_page_path
+    - home_hero_title
+    - home_hero_description
+    - search_hot_keywords
+    - home_guide_section_title
+    - home_show_guide_section
+    - home_latest_title
+    - home_show_latest
+    - home_recommended_title
+    - home_show_recommended
+    - home_help_title
+    - home_help_description
+    - screen_width
+    - left_sidebar_width
+  - template: page
+    role: page
+    writable:
+    - show_list
+    - show_on_home_guide
+    - icon
+    - description
+    - tags
+  - template: search
+    role: search
+    writable: []
   limits:
-    channels: 8
-    pages: 40
-  industries:
-    - key: general
-      label: "通用产品帮助"
-      seed: seeds/industries/general.yml
-      keywords: []
-    - key: software
-      label: "软件与 SaaS"
-      seed: seeds/industries/software.yml
-      keywords: [软件, SaaS, saas, 平台, 系统, App, 应用, 接口, API, 开发者, 云, 数字化, software]
-    - key: manufacturing
-      label: "设备与硬件"
-      seed: seeds/industries/manufacturing.yml
-      keywords: [设备, 硬件, 机器, 仪器, 工厂, 制造, 安装, 维修, 保养, 零部件, 电气, manufacturing]
+    channels: 20
+    pages: 100
+  industries: []
+  content_model:
+    hierarchy:
+    - page
+    body_field: content
+    default_access: public
+    source_of_truth: knowledge_base
+    boundaries:
+    - 正文保存在知识库，不能覆盖站点的只读投影
+  customization:
+    mode: organization_candidate
+    protected:
+    - content_model
+    - source_references
+    - permissions
+    - identity
+    - forms
+    - dam_references

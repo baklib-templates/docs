@@ -178,6 +178,7 @@
   "templates": {
     "search": {
       "no_results": "관련 결과를 찾을 수 없습니다",
+      "ai_answer": "AI 답변",
       "featured_label": "추천",
       "title": "문서 검색",
       "placeholder": "문서, 가이드 및 API 검색…",
@@ -188,6 +189,7 @@
     "page": {
       "copy_success": "링크가 복사되었습니다",
       "page_toc": "목차",
+      "resize_sidebar": "탐색 창 너비 조정",
       "llm_prompt_template": "읽기 %{url} 의 내용, 나는 그것에 대해 질문할 수 있습니다.",
       "llm_copying": "복사 중...",
       "llm_copied": "복사되었습니다"

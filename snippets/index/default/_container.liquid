@@ -136,7 +136,7 @@
 
     {% comment %} channels（桌面顶栏；移动端面包屑在 main-content-frame 内以便随文章导航更新） {% endcomment %}
     {% assign channels = index_page.children_in_nav_menu %}
-    <div class="sticky top-[var(--header-height)] z-30 hidden w-full border-b border-base-300 bg-base-200 lg:block">
+    <div class="sticky top-[var(--header-height)] z-30 hidden w-full bg-base-300 lg:block">
       <div class="mx-auto h-12 max-w-[var(--max-content-width)] px-2 lg:px-6">
         <div class="flex h-full gap-6 overflow-x-auto overflow-y-hidden" x-cloak>
           {% for channel in channels %}
@@ -159,20 +159,40 @@
     </div>
 
     <turbo-frame id="left-base-content-frame" class='w-full'>
-      <div class="drawer lg:drawer-open mx-auto max-w-[var(--max-content-width)] px-4 md:px-3">
+      <div class="drawer lg:drawer-open mx-auto max-w-[var(--max-content-width)] bg-base-200">
         <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
         <div
-          class="drawer-side z-99 max-lg:h-dvh max-lg:max-h-dvh max-lg:overflow-hidden border-r border-base-300 lg:sticky lg:top-[calc(var(--header-height)+3.2rem)] lg:max-h-[calc(100vh-var(--header-height)-4.1rem)] lg:overflow-y-auto lg:bg-base-100"
+          class="drawer-side z-99 max-lg:h-dvh max-lg:max-h-dvh max-lg:overflow-hidden lg:sticky lg:top-[calc(var(--header-height)+3.2rem)] lg:max-h-[calc(100vh-var(--header-height)-4.1rem)] lg:overflow-y-auto"
         >
           <label for="my-drawer-3" aria-label="close sidebar" class="drawer-overlay"></label>
           <aside
-            class="flex h-dvh max-h-dvh min-h-0 w-[var(--left-sidebar-width)] flex-col overflow-hidden bg-base-100 px-4 pt-4 lg:h-auto lg:max-h-none lg:overflow-visible lg:px-0 lg:pt-10 lg:pb-12"
+            class="docs-nav-resizable relative flex h-dvh max-h-dvh min-h-0 w-[var(--left-sidebar-width)] flex-col overflow-hidden px-4 pt-4 md:px-3 lg:h-auto lg:max-h-none lg:overflow-visible lg:pt-4 lg:pb-12"
+            data-controller="resize-bar"
+            data-resize-bar-target="target"
+            data-resize-bar-min-size-value="200"
+            data-resize-bar-max-size-value="600"
+            data-resize-bar-remember-value="true"
+            data-resize-bar-key-value="docs-navigation-width"
+            data-resize-bar-css-var-value="--docs-left-sidebar-width"
+            data-resize-bar-css-var-only-value="true"
             @click="
               const a = $event.target.closest('a[href]');
               const href = a?.getAttribute('href');
               if (a && href && href !== '#') closeMobileDrawer();
             "
           >
+            <div
+              class="docs-nav-resize-bar"
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="{{ 'templates.page.resize_sidebar' | t: '调整导航栏宽度' }}"
+              aria-valuemin="200"
+              aria-valuemax="600"
+              tabindex="0"
+              data-resize-bar-target="bar"
+            >
+              <span class="docs-nav-resize-grip" aria-hidden="true"></span>
+            </div>
             <div class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pb-8 lg:flex-none lg:overflow-visible lg:pb-0">
             {% comment %} 移动端频道折叠：位于文档树之前 {% endcomment %}
             {% assign channels_count = channels | size %}
@@ -230,7 +250,7 @@
           </aside>
         </div>
 
-        <div class="flex flex-col flex-1 min-w-0 drawer-content">
+        <div class="flex flex-col flex-1 min-w-0 drawer-content bg-base-100 px-4 md:px-3">
           <turbo-frame id="main-content-frame" class='w-full' x-init="
                                 $el.addEventListener('turbo:before-fetch-request', () => {
                                   $el.scrollTop = 0
@@ -261,6 +281,7 @@
                 :class="isAiOpen ? 'lg:grid-cols-1' : 'lg:grid-cols-1 lg:group-[.has-toc]:grid-cols-[minmax(0,1fr)_minmax(11rem,15rem)]'">
                 {% comment %} 主内容 {% endcomment %}
                 <main class="min-w-0 flex flex-col">
+                  {% render 'source_article', page: base_page %}
                   {% if page.path == site.index_path %}
                     {% render 'index/default/home_content', page: page %}
                   {% else %}
