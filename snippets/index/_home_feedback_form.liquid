@@ -30,7 +30,8 @@
           </div>
         </div>
 
-        {% if useful_types.size > 0 %}
+        {% assign useful_types_count = useful_types | size %}
+        {% if useful_types_count > 0 %}
           <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/45">
             {{ 'snippets.home_feedback.type_label' | t: '反馈类型' }}
           </p>
@@ -79,7 +80,7 @@
             <button
               type="submit"
               class="btn btn-primary rounded-xl px-6"
-              {% if useful_types.size > 0 %}:disabled="!selected"{% endif %}
+              {% if useful_types_count > 0 %}:disabled="!selected"{% endif %}
             >
               {{ fb_submit }}
             </button>

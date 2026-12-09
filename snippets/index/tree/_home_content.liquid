@@ -68,7 +68,8 @@
       ></i>
     </div>
 
-    {% if hot_keywords.size > 0 %}
+    {% assign hot_keywords_count = hot_keywords | size %}
+    {% if hot_keywords_count > 0 %}
       <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-left">
         <span class="text-sm text-base-content/60">{{ 'layout.theme.search_keywords_label' | t: '热门搜索' }}：</span>
         {% for kw in hot_keywords %}

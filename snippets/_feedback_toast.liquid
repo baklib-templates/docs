@@ -13,7 +13,8 @@
   {% assign toast_icon_color = 'text-success' %}
   {% assign toast_line = toast_message | presence | default: toast_title %}
   {% assign toast_detail = '' %}
-  {% if toast_message != blank and toast_message != toast_title and toast_message.size > 18 %}
+  {% assign toast_message_len = toast_message | size %}
+  {% if toast_message != blank and toast_message != toast_title and toast_message_len > 18 %}
     {% assign toast_line = toast_title %}
     {% assign toast_detail = toast_message %}
   {% endif %}

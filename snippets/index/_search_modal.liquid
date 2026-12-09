@@ -93,11 +93,12 @@
       data-header-search-target="resultsScroll"
       data-action="mouseleave->header-search#clearListSelection mouseenter->header-search#resultsEnter"
     >
+      {% assign hot_keywords_count = hot_keywords | size %}
       <div
-        class="mb-1 flex flex-col gap-2 {% unless hot_keywords.size > 0 %}hidden{% endunless %}"
+        class="mb-1 flex flex-col gap-2 {% unless hot_keywords_count > 0 %}hidden{% endunless %}"
         data-header-search-target="hotSection"
       >
-        {% if hot_keywords.size > 0 %}
+        {% if hot_keywords_count > 0 %}
           <p class="px-0.5 text-[0.7rem] font-semibold uppercase tracking-wide text-base-content/50">
             {{ 'layout.theme.search_keywords_label' | t: '热门搜索' }}
           </p>

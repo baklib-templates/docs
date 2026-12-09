@@ -10,8 +10,9 @@
 {% assign guide_section_title = page.settings.home_guide_section_title %}
 
 {% assign channel_cards = page.children_in_list %}
+{% assign channel_cards_count = channel_cards | size %}
 {% assign guide_use_channels = false %}
-{% if channel_cards.size > 0 %}
+{% if channel_cards_count > 0 %}
   {% assign guide_use_channels = true %}
 {% endif %}
 
@@ -124,7 +125,8 @@
 
       {% render 'index/search_ai_controls', variant: 'hero' %}
 
-      {% if hot_keywords.size > 0 %}
+      {% assign hot_keywords_count = hot_keywords | size %}
+      {% if hot_keywords_count > 0 %}
         <div class="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-2">
           <span class="text-xs text-base-content/50">{{ 'layout.theme.search_keywords_label' | t: '热门搜索' }}：</span>
           {% for kw in hot_keywords %}

@@ -135,7 +135,8 @@
             </a>
             {% assign idx = idx | plus: 1 %}
           {% else %}
-            {% if search.extends.size == 0 %}
+            {% assign extends_count = search.extends | size %}
+            {% if extends_count == 0 %}
               <div class="rounded-2xl border border-dashed border-base-300 bg-base-200/30 px-6 py-12 text-center">
                 <i class="ri-search-eye-line mb-3 text-3xl text-base-content/35" aria-hidden="true"></i>
                 <p class="text-sm text-base-content/70">{{ empty_message }}</p>

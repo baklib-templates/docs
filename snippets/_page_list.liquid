@@ -10,7 +10,8 @@
   </header>
 
   {% # 标签 %}
-  {% if page.settings.tags and page.settings.tags.size > 0 %}
+  {% assign page_tags_count = page.settings.tags | size %}
+  {% if page.settings.tags and page_tags_count > 0 %}
     <section class="flex flex-wrap items-center gap-2 mb-4 px-4">
       {% for tag in page.settings.tags %}
         {% render 'tag', tag: tag %}

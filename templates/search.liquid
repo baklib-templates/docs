@@ -78,7 +78,8 @@
         </label>
       {% endform_tag %}
 
-      {% if hot_keywords.size > 0 %}
+      {% assign hot_keywords_count = hot_keywords | size %}
+      {% if hot_keywords_count > 0 %}
         <div class="mt-4 flex flex-wrap items-center gap-2">
           <span class="text-xs font-medium text-base-content/50">{{ 'layout.theme.search_keywords_label' | t: '热门搜索' }}</span>
           {% for kw in hot_keywords %}
@@ -137,7 +138,8 @@
 
         {% paginate_tag search.pages, as: 'items', per: 20 %}
           {% assign items_size = items | size %}
-          {% if items_size > 0 or search.extends.size > 0 %}
+          {% assign extends_size = search.extends | size %}
+          {% if items_size > 0 or extends_size > 0 %}
             {% for result in items %}
               {% capture bc_joined %}
                 {% for crumb in result.breadcrumb %}
