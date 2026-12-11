@@ -1,5 +1,5 @@
 <header
-  class="js--header sticky top-0 z-40 h-[var(--header-height)]  bg-base-200 backdrop-blur-md"
+  class="js--header sticky top-0 z-40 h-[var(--header-height)] docs-classic-header border-b border-base-300/60 backdrop-blur-md"
 >
   <div
     class="mx-auto grid h-full max-w-[var(--max-content-width)] grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-4 lg:px-6">
@@ -28,7 +28,7 @@
       {% assign header_menu_html = site.settings.header_menu_html | presence %}
       {% if header_menu_html %}
         <div class="hidden lg:flex flex-1 justify-end min-w-0">
-          <div class="flex items-center gap-6">{{ header_menu_html }}</div>
+          <div class="flex items-center gap-6 [&_a]:text-sm [&_a]:font-medium [&_a]:text-base-content/70 [&_a]:transition-colors hover:[&_a]:text-primary">{{ header_menu_html }}</div>
         </div>
       {% endif %}
       {% render 'header_user_account' %}
@@ -60,7 +60,7 @@
           <div tabindex="0" role="button" class="btn btn-ghost btn-sm btn-square h-7 w-7 min-h-0 p-0">
             <i class="ri-more-2-line text-base leading-none" aria-hidden="true"></i>
           </div>
-          <div class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+          <div class="dropdown-content menu bg-base-100 border border-base-300/80 rounded-box z-1 w-52 p-2 shadow-lg">
               {{ header_menu_html }}
           </div>
         </div>

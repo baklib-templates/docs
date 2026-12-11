@@ -8,7 +8,7 @@
 {% assign parent_path = parent_path | default: '/' %}
 
 <div
-  class="min-w-0 w-full max-w-full [&_li_ul]:relative [&_li_ul]:pl-6 [&_li_ul]:before:absolute [&_li_ul]:before:top-3 [&_li_ul]:before:bottom-3 [&_li_ul]:before:left-[1.125rem] [&_li_ul]:before:w-px [&_li_ul]:before:bg-base-content [&_li_ul]:before:opacity-10 [&_li_ul]:before:content-['']"
+  class="min-w-0 w-full max-w-full [&_li_ul]:relative [&_li_ul]:pl-6 [&_li_ul]:before:absolute [&_li_ul]:before:top-3 [&_li_ul]:before:bottom-3 [&_li_ul]:before:left-[1.125rem] [&_li_ul]:before:w-px [&_li_ul]:before:bg-base-300/80 [&_li_ul]:before:content-['']"
   data-controller="turbo-nav-tree"
   data-turbo-nav-tree-nav-tree-value='{{ nav_tree | to_json | escape }}'
   data-turbo-nav-tree-depth-value='{{ depth }}'
@@ -21,7 +21,7 @@
     {% raw %}
       {{#hasChildren}}
       <div
-        class="group/menu-row relative flex min-w-0 max-w-full w-full scroll-m-4 items-stretch gap-0.5 first:scroll-m-20 rounded-lg [&[active]]:bg-primary/12 [&[active]>a]:font-bold [&[active]>*]:text-primary hover:bg-base-200/60 dark:hover:bg-base-300/40"
+        class="group/menu-row relative flex min-w-0 max-w-full w-full scroll-m-4 items-stretch gap-0.5 first:scroll-m-20 rounded-lg transition-colors [&[active]]:bg-primary/12 [&[active]>a]:font-semibold [&[active]>*]:text-primary hover:bg-base-content/[0.05]"
         data-title="{{link_text}}"
       >
         <a
@@ -66,11 +66,11 @@
       {{/hasChildren}}
       {{^hasChildren}}
       <div
-        class="group/menu-row relative min-w-0 max-w-full w-full scroll-m-4 first:scroll-m-20 rounded-lg [&[active]]:bg-primary/12 [&[active]>a]:font-bold [&[active]>a]:text-primary hover:bg-base-200/60 dark:hover:bg-base-300/40"
+        class="group/menu-row relative min-w-0 max-w-full w-full scroll-m-4 first:scroll-m-20 rounded-lg transition-colors [&[active]]:bg-primary/12 [&[active]>a]:font-semibold [&[active]>a]:text-primary hover:bg-base-content/[0.05]"
         data-title="{{link_text}}"
       >
         <a
-          class="group flex min-w-0 flex-1 items-start px-3 py-2 cursor-pointer gap-x-3 text-left rounded w-full outline-offset-[-1px] text-base-content/80"
+          class="group flex min-w-0 flex-1 items-start px-3 py-2 cursor-pointer gap-x-3 text-left rounded w-full outline-offset-[-1px] text-base-content/80 hover:text-base-content"
           href="{{path}}"
           data-turbo-frame="main-content-frame"
           data-turbo-action="advance"

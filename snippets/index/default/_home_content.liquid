@@ -96,18 +96,18 @@
     id="section-hero"
     data-home-section-nav-target="section"
     data-nav-title="{{ nav_title_hero | escape_once }}"
-    class="relative mb-10 overflow-hidden rounded-2xl border border-base-300/80 md:mb-14 {{ section_anchor_class }}"
+    class="relative mb-10 overflow-hidden rounded-2xl border border-primary/15 bg-base-100 shadow-2xs md:mb-12 {{ section_anchor_class }}"
   >
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/15 via-base-100 to-secondary/10"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.09] via-base-100 to-base-200/70"
       aria-hidden="true"
     ></div>
     <div
-      class="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-primary/10 blur-3xl"
+      class="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-primary/12 blur-3xl"
       aria-hidden="true"
     ></div>
     <div
-      class="pointer-events-none absolute -bottom-20 -left-10 size-48 rounded-full bg-secondary/10 blur-3xl"
+      class="pointer-events-none absolute -bottom-20 -left-10 size-48 rounded-full bg-primary/[0.07] blur-3xl"
       aria-hidden="true"
     ></div>
 
@@ -134,7 +134,7 @@
             {% if kw_trim != blank %}
               <button
                 type="button"
-                class="badge badge-outline badge-sm cursor-pointer border-base-300/80 bg-base-100/80 font-normal text-base-content/70 hover:border-primary hover:bg-primary/10 hover:text-primary"
+                class="badge badge-sm h-6 cursor-pointer rounded-full border border-base-300/80 bg-base-100/90 px-2.5 font-normal text-base-content/70 transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
                 data-action="click->header-search#applyHotKeyword"
                 data-kw="{{ kw_trim | escape_once }}"
               >
@@ -169,16 +169,10 @@
             {% assign mod = guide_cards_shown | modulo: 3 %}
             {% case mod %}
               {% when 0 %}
-                {% assign accent_ring = 'ring-primary/25' %}
-                {% assign accent_icon = 'bg-primary/10 text-primary' %}
                 {% assign fallback_icon = 'ri-book-open-line' %}
               {% when 1 %}
-                {% assign accent_ring = 'ring-secondary/25' %}
-                {% assign accent_icon = 'bg-secondary/10 text-secondary' %}
                 {% assign fallback_icon = 'ri-lightbulb-line' %}
               {% else %}
-                {% assign accent_ring = 'ring-accent/25' %}
-                {% assign accent_icon = 'bg-accent/15 text-accent' %}
                 {% assign fallback_icon = 'ri-code-box-line' %}
             {% endcase %}
             {% assign card_desc = channel.settings.description | presence %}
@@ -188,10 +182,10 @@
               href="{{ channel.path }}"
               data-turbo-frame="main-content-frame"
               data-turbo-action="advance"
-              class="group flex flex-col rounded-2xl border border-base-300 bg-base-100 p-5  ring-1 ring-transparent transition hover:border-primary/30 hover:shadow-md {{ accent_ring }}"
+              class="group flex flex-col rounded-2xl border border-base-300/75 bg-base-100 p-5 shadow-2xs transition hover:border-primary/35 hover:bg-base-200/25 hover:shadow-sm"
             >
               <div class="mb-4 flex items-start justify-between gap-2">
-                <div class="flex size-11 items-center justify-center rounded-xl {{ accent_icon }} transition group-hover:scale-105">
+                <div class="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:scale-105">
                   {% if icon_url %}
                     <img src="{{ icon_url | asset_url }}" alt="" class="size-6 rounded object-cover" width="24" height="24" loading="lazy" decoding="async" />
                   {% else %}
@@ -218,13 +212,10 @@
             {% assign mod = guide_cards_shown | modulo: 3 %}
             {% case mod %}
               {% when 0 %}
-                {% assign accent_icon = 'bg-primary/10 text-primary' %}
                 {% assign fallback_icon = 'ri-flag-line' %}
               {% when 1 %}
-                {% assign accent_icon = 'bg-secondary/10 text-secondary' %}
                 {% assign fallback_icon = 'ri-question-answer-line' %}
               {% else %}
-                {% assign accent_icon = 'bg-accent/15 text-accent' %}
                 {% assign fallback_icon = 'ri-code-line' %}
             {% endcase %}
             {% assign card_desc = card_page.settings.description | presence %}
@@ -234,9 +225,9 @@
               href="{{ card_page.path }}"
               data-turbo-frame="main-content-frame"
               data-turbo-action="advance"
-              class="group flex flex-col rounded-2xl border border-primary/30 bg-base-100 p-5  transition hover:border-primary/80 hover:shadow-md"
+              class="group flex flex-col rounded-2xl border border-base-300/75 bg-base-100 p-5 shadow-2xs transition hover:border-primary/35 hover:bg-base-200/25 hover:shadow-sm"
             >
-              <div class="mb-4 flex size-11 items-center justify-center rounded-xl {{ accent_icon }}">
+              <div class="mb-4 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:scale-105">
                 {% if icon_url %}
                   <img src="{{ icon_url }}" alt="" class="size-5 rounded object-cover" width="20" height="20" loading="lazy" decoding="async" />
                 {% else %}
@@ -266,14 +257,14 @@
       data-nav-title="{{ nav_title_latest | escape_once }}"
       class="mb-10 md:mb-12 {{ section_anchor_class }}"
     >
-      <div class="overflow-hidden rounded-2xl border border-base-300 bg-base-100">
-        <div class="flex items-center justify-between gap-3 border-b border-base-300 bg-base-200/30 px-5 py-3.5">
+      <div class="overflow-hidden rounded-2xl border border-base-300/75 bg-base-100 shadow-2xs">
+        <div class="flex items-center justify-between gap-3 border-b border-base-200 bg-base-200/45 px-5 py-3.5">
           <h3 class="flex items-center gap-2 text-sm font-bold text-base-content">
             <i class="ri-time-line text-base text-primary" aria-hidden="true"></i>
             {{ latest_section_title }}
           </h3>
         </div>
-        <ul role="list" class="divide-y divide-base-300">
+        <ul role="list" class="divide-y divide-base-200/80">
           {% if latest_has_pages %}
             {% assign latest_shown = 0 %}
             {% for doc in latest_pages %}
@@ -284,10 +275,10 @@
                   href="{{ doc.path }}"
                   data-turbo-frame="main-content-frame"
                   data-turbo-action="advance"
-                  class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3.5 transition-colors hover:bg-primary/5 sm:flex-nowrap"
+                  class="group flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3.5 transition-colors hover:bg-primary/[0.04] sm:flex-nowrap"
                 >
                   <div class="flex min-w-0 items-center gap-3">
-                    <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/8 text-primary transition-colors group-hover:bg-primary/15">
                       <i class="ri-file-text-line text-sm" aria-hidden="true"></i>
                     </span>
                     <span class="line-clamp-2 font-medium text-base-content">{{ doc.link_text }}</span>
@@ -312,8 +303,8 @@
       data-nav-title="{{ nav_title_recommended | escape_once }}"
       class="mb-10 md:mb-12 {{ section_anchor_class }}"
     >
-      <div class="overflow-hidden rounded-2xl border border-base-300 bg-base-100">
-        <div class="flex items-center justify-between gap-3 border-b border-base-300 bg-base-200/30 px-5 py-3.5">
+      <div class="overflow-hidden rounded-2xl border border-base-300/75 bg-base-100 shadow-2xs">
+        <div class="flex items-center justify-between gap-3 border-b border-base-200 bg-base-200/45 px-5 py-3.5">
           <h3 class="text-sm font-bold text-base-content">{{ recommended_title }}</h3>
           {% if first_channel %}
             <a
@@ -326,17 +317,17 @@
             </a>
           {% endif %}
         </div>
-        <ul role="list" class="divide-y divide-base-300">
+        <ul role="list" class="divide-y divide-base-200/80">
           {% for doc in recommended_pages %}
             <li>
               <a
                 href="{{ doc.path }}"
                 data-turbo-frame="main-content-frame"
                 data-turbo-action="advance"
-                class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3.5 transition-colors hover:bg-primary/5 sm:flex-nowrap"
+                class="group flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3.5 transition-colors hover:bg-primary/[0.04] sm:flex-nowrap"
               >
                 <div class="flex min-w-0 items-center gap-3">
-                  <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/8 text-primary transition-colors group-hover:bg-primary/15">
                     <i class="ri-file-text-line text-sm" aria-hidden="true"></i>
                   </span>
                   <span class="line-clamp-2 font-medium text-base-content">{{ doc.link_text }}</span>

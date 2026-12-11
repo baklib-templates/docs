@@ -355,7 +355,7 @@
       },
       "ai_chat_bg_color": {
         "label": "AI chat panel background",
-        "info": "Main background color for the AI assistant sidebar and mobile panel. Defaults to light blue."
+        "info": "Main background color for the AI assistant sidebar and mobile panel. Leave blank to follow the active theme palette."
       }
     }
   }

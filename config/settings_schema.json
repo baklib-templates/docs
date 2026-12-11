@@ -363,7 +363,7 @@
         "type": "color",
         "label": "t:schema.settings.ai_chat.ai_chat_bg_color.label",
         "info": "t:schema.settings.ai_chat.ai_chat_bg_color.info",
-        "default": "#E8F4FC"
+        "default": ""
       }
     ]
   },

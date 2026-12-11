@@ -21,9 +21,13 @@
   {% endif %}
   {% if variant == 'sidebar' %}
     {% assign search_btn_class = 'btn btn-ghost btn-sm h-9 min-w-0 flex-1 gap-1.5 rounded-full border border-base-300/80 bg-base-100 px-3 text-base-content/70 hover:border-primary/40 hover:text-base-content' %}
+    {% assign ai_btn_class = 'btn btn-ghost btn-sm btn-square h-9 w-9 shrink-0 rounded-full border border-base-300/80 bg-base-100 text-base-content/70 hover:border-primary/40 hover:text-primary' %}
+    {% assign ai_icon_class = 'ri-sparkling-2-line text-[0.95rem] leading-none text-primary' %}
     {% assign search_wrap_class = 'flex w-full min-w-0 items-center gap-1.5' %}
   {% else %}
-    {% assign search_btn_class = 'btn btn-ghost btn-sm h-9 min-w-[14rem] max-w-[24rem] gap-1.5 rounded-full border border-base-300/80 bg-base-100 px-3 text-base-content/70 hover:border-primary/40 hover:text-base-content sm:min-w-[16rem]' %}
+    {% assign search_btn_class = 'btn btn-ghost btn-sm h-9 min-w-[14rem] max-w-[24rem] gap-2 rounded-full border border-base-300/75 bg-base-200/60 px-3.5 font-normal text-base-content/65 shadow-none transition-colors hover:border-primary/35 hover:bg-base-200/90 hover:text-base-content sm:min-w-[16rem]' %}
+    {% assign ai_btn_class = 'btn btn-ghost btn-sm btn-square h-9 w-9 shrink-0 rounded-full border border-primary/20 bg-primary/10 text-primary shadow-none transition-colors hover:border-primary/40 hover:bg-primary/18' %}
+    {% assign ai_icon_class = 'ri-sparkling-2-line text-[0.95rem] leading-none text-current' %}
     {% assign search_wrap_class = 'flex shrink-0 items-center gap-1.5' %}
   {% endif %}
   <div class="{{ search_wrap_class }}">
@@ -40,11 +44,11 @@
     {% if show_ai_chat %}
       <button
         type="button"
-        class="btn btn-ghost btn-sm btn-square h-9 w-9 shrink-0 rounded-full border border-base-300/80 bg-base-100 text-base-content/70 hover:border-primary/40 hover:text-primary"
+        class="{{ ai_btn_class }}"
         @click="toggleAiAssistant()"
         aria-label="{{ 'snippets.header.ask_ai' | t: '问 AI' }}"
       >
-        <i class="ri-sparkling-2-line text-[0.95rem] leading-none text-primary" aria-hidden="true"></i>
+        <i class="{{ ai_icon_class }}" aria-hidden="true"></i>
       </button>
     {% endif %}
   </div>
@@ -57,7 +61,7 @@
   <div class="mx-auto flex w-full max-w-2xl flex-col gap-2 sm:flex-row sm:items-stretch">
     <button
       type="button"
-      class="flex h-12 w-full min-w-0 flex-1 cursor-pointer items-center rounded-xl border border-base-300/80 bg-base-100/90 py-2 px-3.5 text-left text-[0.85rem] text-base-content/70 backdrop-blur-sm transition hover:border-primary/40 hover:bg-base-100 sm:px-4"
+      class="flex h-12 w-full min-w-0 flex-1 cursor-pointer items-center rounded-xl border border-base-300/85 bg-base-100 py-2 px-3.5 text-left text-[0.875rem] text-base-content/65 shadow-xs transition hover:border-primary/45 sm:px-4"
       data-action="click->header-search#openModal"
       aria-haspopup="dialog"
     >
@@ -67,11 +71,11 @@
     {% if show_ai_chat %}
       <button
         type="button"
-        class="btn btn-ghost flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-base-300/80 bg-base-100/90 px-4 text-base-content/70 backdrop-blur-sm hover:border-primary/40 hover:bg-base-100 hover:text-primary"
+        class="btn btn-ghost flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-primary/25 bg-primary/10 px-4 text-primary shadow-xs transition hover:border-primary hover:bg-primary hover:text-primary-content"
         @click="toggleAiAssistant()"
         aria-label="{{ 'snippets.header.ask_ai' | t: '问 AI' }}"
       >
-        <i class="ri-sparkling-2-line text-base leading-none text-primary" aria-hidden="true"></i>
+        <i class="ri-sparkling-2-line text-base leading-none text-current" aria-hidden="true"></i>
         <span class="text-sm font-medium">{{ 'snippets.header.ask_ai' | t: '问 AI' }}</span>
       </button>
     {% endif %}

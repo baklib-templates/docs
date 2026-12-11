@@ -21,7 +21,7 @@
         data-turbo-frame="main-content-frame"
         data-turbo-action="advance"
         class="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
-        :class="channelPathActive('{{ page.path }}', 0, true) ? 'bg-primary/10 text-primary' : 'text-base-content/80 hover:bg-base-200/60'"
+        :class="channelPathActive('{{ page.path }}', 0, true) ? 'bg-primary/10 text-primary' : 'text-base-content/80 hover:bg-base-content/[0.05] hover:text-base-content'"
       >{{ page.link_text }}</a>
     </div>
   {% endif %}

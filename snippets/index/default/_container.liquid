@@ -136,13 +136,13 @@
 
     {% comment %} channels（桌面顶栏；移动端面包屑在 main-content-frame 内以便随文章导航更新） {% endcomment %}
     {% assign channels = index_page.children_in_nav_menu %}
-    <div class="sticky top-[var(--header-height)] z-30 hidden w-full bg-base-300 lg:block">
-      <div class="mx-auto h-12 max-w-[var(--max-content-width)] px-2 lg:px-6">
-        <div class="flex h-full gap-6 overflow-x-auto overflow-y-hidden" x-cloak>
+    <div class="sticky top-[var(--header-height)] z-30 hidden w-full docs-classic-channels border-b border-base-300/75 backdrop-blur-md lg:block">
+      <div class="mx-auto h-11 max-w-[var(--max-content-width)] px-2 lg:px-6">
+        <div class="no-scrollbar flex h-full gap-6 overflow-x-auto overflow-y-hidden" x-cloak>
           {% for channel in channels %}
             <a href="{{ channel.path }}"
-              class="flex items-center whitespace-nowrap transition-all duration-300 border-b-[3px] space-x-1 text-base"
-              :class="channelPathActive('{{ channel.path }}', {{ forloop.index }}) ? ' border-primary text-primary ' : 'border-transparent text-base-content/70 hover:text-base-content'"
+              class="flex h-full items-center gap-1.5 whitespace-nowrap border-b-2 px-0.5 text-sm transition-colors duration-200"
+              :class="channelPathActive('{{ channel.path }}', {{ forloop.index }}) ? 'border-primary font-semibold text-primary' : 'border-transparent font-medium text-base-content/65 hover:border-base-content/20 hover:text-base-content'"
               data-turbo-frame="left-base-content-frame"
               data-turbo-action="advance"
               x-cloak
@@ -159,14 +159,14 @@
     </div>
 
     <turbo-frame id="left-base-content-frame" class='w-full'>
-      <div class="drawer lg:drawer-open mx-auto max-w-[var(--max-content-width)] bg-base-200">
+      <div class="drawer lg:drawer-open mx-auto max-w-[var(--max-content-width)] bg-base-100">
         <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
         <div
-          class="drawer-side z-99 max-lg:h-dvh max-lg:max-h-dvh max-lg:overflow-hidden lg:sticky lg:top-[calc(var(--header-height)+3.2rem)] lg:max-h-[calc(100vh-var(--header-height)-4.1rem)] lg:overflow-y-auto"
+          class="drawer-side z-99 max-lg:h-dvh max-lg:max-h-dvh max-lg:overflow-hidden lg:sticky lg:top-[calc(var(--header-height)+2.75rem)] lg:h-[calc(100vh-var(--header-height)-2.75rem)] lg:max-h-[calc(100vh-var(--header-height)-2.75rem)] lg:overflow-hidden"
         >
           <label for="my-drawer-3" aria-label="close sidebar" class="drawer-overlay"></label>
           <aside
-            class="docs-nav-resizable relative flex h-dvh max-h-dvh min-h-0 w-[var(--left-sidebar-width)] flex-col overflow-hidden px-4 pt-4 md:px-3 lg:h-auto lg:max-h-none lg:overflow-visible lg:pt-4 lg:pb-12"
+            class="docs-nav-resizable docs-classic-sidebar relative flex h-dvh max-h-dvh min-h-0 w-[var(--left-sidebar-width)] flex-col overflow-hidden px-4 pt-4 md:px-3 lg:h-full lg:max-h-full lg:pt-4"
             data-controller="resize-bar"
             data-resize-bar-target="target"
             data-resize-bar-min-size-value="200"
@@ -193,14 +193,14 @@
             >
               <span class="docs-nav-resize-grip" aria-hidden="true"></span>
             </div>
-            <div class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pb-8 lg:flex-none lg:overflow-visible lg:pb-0">
+            <div class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pb-8 lg:pb-10">
             {% comment %} 移动端频道折叠：位于文档树之前 {% endcomment %}
             {% assign channels_count = channels | size %}
             {% if channels_count > 0 %}
               <div class="lg:hidden -mt-1 border-b border-base-300 pb-2" x-data="{ channelsOpen: false }">
                 <button
                   type="button"
-                  class="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-base-content hover:bg-base-200/60"
+                  class="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-base-content hover:bg-base-content/[0.05]"
                   @click="channelsOpen = !channelsOpen"
                   :aria-expanded="channelsOpen.toString()"
                   aria-controls="mobile-channels-panel"
@@ -222,7 +222,7 @@
                     <a
                       href="{{ channel.path }}"
                       class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors"
-                      :class="channelPathActive('{{ channel.path }}', {{ forloop.index }}) ? 'bg-primary/10 font-medium text-primary' : 'text-base-content/80 hover:bg-base-200/60'"
+                      :class="channelPathActive('{{ channel.path }}', {{ forloop.index }}) ? 'bg-primary/10 font-medium text-primary' : 'text-base-content/80 hover:bg-base-content/[0.05]'"
                       data-turbo-frame="left-base-content-frame"
                       data-turbo-action="advance"
                     >
@@ -258,7 +258,7 @@
                                 })
                               ">
             {% comment %} 移动端顶栏：放在 frame 内，上一篇/下一篇等导航时面包屑同步更新 {% endcomment %}
-            <div class="sticky top-[var(--header-height)] z-30 -mx-4 border-b border-base-300 bg-base-200 px-2 md:-mx-3 lg:hidden">
+            <div class="sticky top-[var(--header-height)] z-30 -mx-4 docs-classic-channels border-b border-base-300/75 px-2 backdrop-blur-md md:-mx-3 lg:hidden">
               <div class="flex h-12 items-center space-x-2 overflow-hidden">
                 <label for="my-drawer-3" class="btn btn-ghost btn-sm btn-square text-base-content/70" aria-label="{{ 'snippets.default.nav.open_sidebar' | t: '打开导航菜单' }}">
                   <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -293,7 +293,7 @@
 
                 {% comment %} 右侧toc目录：lg+ 且有标题时显示；AI 侧栏打开时关闭 {% endcomment %}
                 <aside
-                  class="print:hidden hidden w-full min-w-0 overflow-y-auto transition-opacity duration-300 max-h-[calc(100vh-var(--header-height)-3.1rem)] sticky top-[calc(var(--header-height)+3.1rem)] space-y-3 text-[0.85rem] pt-10 lg:group-[.has-toc]:block"
+                  class="print:hidden hidden w-full min-w-0 overflow-y-auto transition-opacity duration-300 max-h-[calc(100vh-var(--header-height)-2.75rem)] sticky top-[calc(var(--header-height)+2.75rem)] space-y-3 text-[0.85rem] pt-10 lg:group-[.has-toc]:block"
                   x-show="!isAiOpen"
                   x-transition:enter="transition ease-out duration-200"
                   x-transition:enter-start="opacity-0"

@@ -38,14 +38,26 @@
         恢复页眉页脚后，请改回使用 site.settings.header_height。
       {%- endcomment -%}
       {%- assign header_height = '64px' -%}
+      {%- assign ai_chat_bg_custom = site.settings.ai_chat_bg_color | presence -%}
+      {%- assign ai_chat_bg_down = ai_chat_bg_custom | downcase -%}
+      {%- if ai_chat_bg_down == '#e8f4fc' -%}
+        {%- assign ai_chat_bg_custom = nil -%}
+      {%- endif -%}
 
       :root {
-        --ai-chat-bg-light: {{ site.settings.ai_chat_bg_color | default: '#E8F4FC' | escape }};
         --max-content-width: {{ screen_width }};
         --left-sidebar-width: {{ left_sidebar_width }};
         --right-sidebar-width: {{ right_sidebar_width  }};
         --header-height: {{ header_height }};
       }
+      {%- if ai_chat_bg_custom %}
+      :root {
+        --ai-chat-bg: {{ ai_chat_bg_custom | escape }};
+      }
+      [data-theme="dark"] {
+        --ai-chat-bg: color-mix(in oklab, {{ ai_chat_bg_custom | escape }} 18%, var(--color-base-100));
+      }
+      {%- endif %}
     </style>
 
     {% assign head_html = site.settings.head_html | presence %}
