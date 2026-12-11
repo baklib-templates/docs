@@ -1,26 +1,62 @@
 import { Controller } from "@hotwired/stimulus";
 
-// Docs wiki 主题只跟随系统 prefers-color-scheme，不提供手动切换、不持久化用户偏好。
-// 首屏由 layout 中的内联脚本同步写入 data-theme 以避免闪白；此处保证 Turbo 导航
-// 与系统偏好变化时 html 上的 data-theme / .dark 始终与当前模式一致。
+const STORAGE_KEY = "docs-theme";
+
 export default class extends Controller {
   connect() {
     this.systemThemeMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    this.handleSystemThemeChange = this.#updateTheme.bind(this);
-    this.systemThemeMediaQuery.addEventListener("change", this.handleSystemThemeChange);
-    document.addEventListener("turbo:load", this.handleSystemThemeChange);
-    this.#updateTheme();
+    this.handleSystemChange = () => {
+      if (!this.#storedTheme()) this.#applyTheme(this.#resolvedTheme());
+    };
+    this.handleSync = () => this.#applyTheme(this.#resolvedTheme());
+    this.systemThemeMediaQuery.addEventListener("change", this.handleSystemChange);
+    document.addEventListener("turbo:load", this.handleSync);
+    document.addEventListener("turbo:frame-load", this.handleSync);
+    document.addEventListener("turbo:render", this.handleSync);
+    window.addEventListener("storage", this.handleSync);
+    this.#applyTheme(this.#resolvedTheme());
   }
 
   disconnect() {
-    this.systemThemeMediaQuery.removeEventListener("change", this.handleSystemThemeChange);
-    document.removeEventListener("turbo:load", this.handleSystemThemeChange);
+    this.systemThemeMediaQuery.removeEventListener("change", this.handleSystemChange);
+    document.removeEventListener("turbo:load", this.handleSync);
+    document.removeEventListener("turbo:frame-load", this.handleSync);
+    document.removeEventListener("turbo:render", this.handleSync);
+    window.removeEventListener("storage", this.handleSync);
   }
 
-  #updateTheme() {
-    const isDark = this.systemThemeMediaQuery.matches;
+  toggle(event) {
+    event?.preventDefault?.();
+    const current = this.element.dataset.theme === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch (_) {}
+    this.#applyTheme(next);
+  }
+
+  #storedTheme() {
+    try {
+      const val = localStorage.getItem(STORAGE_KEY);
+      return val === "dark" || val === "light" ? val : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  #resolvedTheme() {
+    const stored = this.#storedTheme();
+    if (stored) return stored;
+    return this.systemThemeMediaQuery.matches ? "dark" : "light";
+  }
+
+  #applyTheme(theme) {
+    const isDark = theme === "dark";
     this.element.dataset.theme = isDark ? "dark" : "light";
     this.element.classList.toggle("dark", isDark);
     this.element.style.colorScheme = isDark ? "dark" : "light";
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    });
   }
 }

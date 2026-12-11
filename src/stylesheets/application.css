@@ -158,11 +158,50 @@ summary:has(.menu-active) {
   @apply bg-primary/12 font-semibold text-primary;
 }
 
+.docs-theme-icon-dark {
+  display: none;
+}
+
+[data-theme="dark"] .docs-theme-icon-light {
+  display: none;
+}
+
+[data-theme="dark"] .docs-theme-icon-dark {
+  display: inline-block;
+}
+
 /* 正文容器有 .ProseMirror（三套布局）与 #page-content.ProseMirror（页面列表）两种写法，
    统一用重复类名提高优先级，覆盖平台 editor-render.css。平台部分规则直接引用
-   --theme-color-*（只有亮色值），这里改回 --color-*，正文才会跟随暗色模式。 */
+   --theme-color-*（只有亮色值），这里将 BKE 变量与相关块改回 --color-*，正文才会完整跟随暗色模式。 */
 .ProseMirror.ProseMirror {
+  --bke-content-text: var(--color-base-content);
+  --bke-content-text-muted: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+  --bke-content-blockquote-border: var(--color-base-300);
+  --bke-content-blockquote-text: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+  --bke-link-color: var(--color-primary);
+  --bke-internal-link-color: var(--color-primary);
+  --bke-link-color-hover: var(--color-primary);
+  --bke-table-th-bg-color: var(--color-base-200);
+  --bke-table-border-color: var(--color-base-300);
+  --bke-table-selected-bg-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  --bke-table-resize-handle-bg-color: var(--color-primary);
+  --bke-table-resizing-bg-color: color-mix(in oklab, var(--color-primary) 16%, transparent);
+  --bke-table-tr-hover-bg-color: color-mix(in oklab, var(--color-primary) 7%, var(--color-base-200) 55%);
+  --table-th-bg-color: var(--bke-table-th-bg-color);
+  --table-border-color: var(--bke-table-border-color);
+  --table-selected-bg-color: var(--bke-table-selected-bg-color);
+  --table-resize-handle-bg-color: var(--bke-table-resize-handle-bg-color);
+  --table-resizing-bg-color: var(--bke-table-resizing-bg-color);
+  --table-tr-hover-bg-color: var(--bke-table-tr-hover-bg-color);
   color: var(--color-base-content);
+}
+
+.ProseMirror.ProseMirror :is(h1, h2, h3, h4, h5) {
+  color: var(--color-base-content);
+}
+
+.ProseMirror.ProseMirror h6 {
+  color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
 }
 
 .ProseMirror.ProseMirror a {
@@ -190,10 +229,100 @@ summary:has(.menu-active) {
 .ProseMirror.ProseMirror table th {
   word-break: normal;
   overflow-wrap: break-word;
+  color: var(--color-base-content);
+  border-color: var(--color-base-300);
+}
+
+.ProseMirror.ProseMirror table th {
+  background-color: var(--color-base-200);
+}
+
+.ProseMirror.ProseMirror table tr:hover {
+  background-color: var(--table-tr-hover-bg-color);
 }
 
 .ProseMirror.ProseMirror code {
   @apply text-sm;
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror {
+  --bke-table-tr-hover-bg-color: color-mix(in oklab, var(--color-primary) 12%, var(--color-base-200) 65%);
+  --table-tr-hover-bg-color: var(--bke-table-tr-hover-bg-color);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror :not(pre) > code {
+  background-color: var(--color-base-200);
+  color: color-mix(in oklab, var(--color-base-content) 82%, var(--color-primary));
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror hr {
+  border-top-color: var(--color-base-300);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror a[bke-link-type="internal"]:not([bke-link-display="card"]) {
+  background-color: color-mix(in oklab, var(--color-primary) 15%, transparent);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror a[bke-link-type="internal"]:not([bke-link-display="card"]):hover {
+  background-color: color-mix(in oklab, var(--color-primary) 24%, transparent);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="file"],
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="link_node"] {
+  background-color: var(--color-base-200);
+  border-color: var(--color-base-300);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="file"]:hover,
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="link_node"]:hover {
+  border-color: color-mix(in oklab, var(--color-base-content) 25%, var(--color-base-300));
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="file"] [bke-file-icon-container] {
+  background-color: var(--color-base-300);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="link_node"] [bke-link-title] {
+  color: var(--color-base-content);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="link_node"] [bke-link-description],
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="link_node"] [bke-link-url] {
+  color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror details[bke-role="details"],
+[data-theme="dark"] .ProseMirror.ProseMirror details[bke-role="details"] > [bke-role="details-content"] {
+  border-color: var(--color-base-300);
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="column"] {
+  background-color: var(--color-base-200);
+}
+
+/* Callout 高亮框暗色适配：覆盖内联浅色背景/深色文字，保留 10% 透明度的调色板微光 */
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="callout"]:not([bke-callout-bg-color$="1a" i]),
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="callout"][bke-callout-bg-color="#0000001a" i] {
+  background-color: color-mix(in oklab, var(--color-base-200) 88%, var(--color-primary) 12%) !important;
+  border: 1px solid color-mix(in oklab, var(--color-base-300) 75%, var(--color-primary) 25%) !important;
+  color: var(--color-base-content) !important;
+}
+
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="callout"][bke-callout-bg-color$="1a" i]:not([bke-callout-bg-color="#0000001a" i]):not([bke-callout-text-color]),
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="callout"][bke-callout-text-color="#000000" i],
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="callout"][bke-callout-text-color="#000" i],
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="callout"][bke-callout-text-color="#333333" i],
+[data-theme="dark"] .ProseMirror.ProseMirror [bke-role="callout"][bke-callout-text-color="#333" i] {
+  color: var(--color-base-content) !important;
+}
+
+[data-theme="dark"] {
+  --bke-wc-swatch-slate-soft: color-mix(in oklab, #64748b 24%, var(--color-base-200));
+  --bke-wc-swatch-gray-soft: color-mix(in oklab, #9ca3af 20%, var(--color-base-200));
+  --bke-wc-swatch-purple-soft: color-mix(in oklab, #8b5cf6 24%, var(--color-base-200));
+  --bke-wc-swatch-blue-soft: color-mix(in oklab, #3b82f6 24%, var(--color-base-200));
+  --bke-wc-swatch-green-soft: color-mix(in oklab, #22c55e 22%, var(--color-base-200));
+  --bke-wc-swatch-amber-soft: color-mix(in oklab, #f59e0b 24%, var(--color-base-200));
 }
 
 .no-scrollbar {
@@ -282,12 +411,6 @@ summary:has(.menu-active) {
 
 @import "./tooltip.css";
 @import "viewerjs/dist/viewer.css";
-
-.ProseMirror {
-  [bke-role="column"] {
-    @apply dark:bg-base-300;
-  }
-}
 
 /* loading-spinner */
 .turbo-frame-loading-container {

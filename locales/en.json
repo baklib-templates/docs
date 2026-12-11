@@ -6,7 +6,8 @@
   },
   "snippets": {
     "header": {
-      "ask_ai": "Ask AI"
+      "ask_ai": "Ask AI",
+      "toggle_theme": "Toggle color theme"
     },
     "header_user_account": {
       "user_center": "Account",

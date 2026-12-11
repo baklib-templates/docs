@@ -1,0 +1,13 @@
+{% assign toggle_label = 'snippets.header.toggle_theme' | t: '切换明暗模式' %}
+<button
+  type="button"
+  data-theme-toggle
+  data-action="click->theme#toggle"
+  class="btn btn-ghost btn-sm btn-square h-9 w-9 min-h-0 shrink-0 rounded-lg border border-base-300/75 bg-base-100/70 text-base-content/75 shadow-none transition-colors hover:border-primary/35 hover:bg-base-200/80 hover:text-primary"
+  aria-label="{{ toggle_label | escape_once }}"
+  title="{{ toggle_label | escape_once }}"
+  aria-pressed="false"
+>
+  <i class="ri-moon-clear-line docs-theme-icon-light text-base leading-none" aria-hidden="true"></i>
+  <i class="ri-sun-line docs-theme-icon-dark text-base leading-none" aria-hidden="true"></i>
+</button>

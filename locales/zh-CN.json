@@ -6,7 +6,8 @@
   },
   "snippets": {
     "header": {
-      "ask_ai": "问 AI"
+      "ask_ai": "问 AI",
+      "toggle_theme": "切换明暗模式"
     },
     "header_user_account": {
       "user_center": "个人中心",

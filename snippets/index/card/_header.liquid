@@ -27,8 +27,9 @@
         </nav>
       {% endif %}
 
-      <div class="hidden lg:flex">
+      <div class="hidden items-center gap-2 lg:flex">
         {% render 'header_user_account' %}
+        {% render 'theme_toggle' %}
       </div>
 
       <div class="flex items-center gap-1 lg:hidden">
@@ -69,6 +70,7 @@
           </div>
         {% endif %}
         {% render 'header_user_account' %}
+        {% render 'theme_toggle' %}
       </div>
     </div>
   </div>

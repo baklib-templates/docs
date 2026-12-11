@@ -22,7 +22,7 @@
 {% endif %}
 
 <div class="min-h-screen bg-base-100 text-base-content">
-  <header class="sticky top-0 z-40 h-[var(--header-height)] border-b border-base-300 bg-base-200 backdrop-blur-md">
+  <header class="sticky top-0 z-40 h-[var(--header-height)] docs-classic-header border-b border-base-300/60 backdrop-blur-md">
     <div class="mx-auto flex h-full max-w-[var(--max-content-width)] items-center justify-between gap-4 px-4 lg:px-6">
       {% assign default_site_icon = 'images/default-site-icon.svg' | asset_url %}
       <a href="{{ site.index_path }}" class="flex min-w-0 shrink-0 items-center gap-2 font-semibold tracking-tight text-base-content">
@@ -38,13 +38,16 @@
         {% endif %}
       </a>
 
-      <a
-        href="{{ site.index_path }}"
-        class="btn btn-ghost btn-sm gap-1.5 rounded-lg text-base-content/70 hover:text-base-content"
-      >
-        <i class="ri-arrow-left-line text-base" aria-hidden="true"></i>
-        <span class="hidden sm:inline">{{ back_home }}</span>
-      </a>
+      <div class="flex items-center gap-2">
+        <a
+          href="{{ site.index_path }}"
+          class="btn btn-ghost btn-sm gap-1.5 rounded-lg text-base-content/70 hover:text-base-content"
+        >
+          <i class="ri-arrow-left-line text-base" aria-hidden="true"></i>
+          <span class="hidden sm:inline">{{ back_home }}</span>
+        </a>
+        {% render 'theme_toggle' %}
+      </div>
     </div>
   </header>
 

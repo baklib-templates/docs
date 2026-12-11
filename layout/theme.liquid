@@ -1,24 +1,36 @@
 <!doctype html>
-<html lang="{{ site.language }}" class="scroll-smooth">
+<html lang="{{ site.language }}" class="scroll-smooth" data-controller="theme">
   <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-prefetch" content="false">
     <script>
-      // 仅跟随系统偏好：在样式表加载前同步写入 data-theme，避免首屏闪白。
-      // 主题不提供手动切换，也不读写 localStorage 中的用户主题偏好。
       (function () {
+        var STORAGE_KEY = 'docs-theme';
         var query = window.matchMedia('(prefers-color-scheme: dark)');
+        var getStored = function () {
+          try {
+            var v = localStorage.getItem(STORAGE_KEY);
+            return v === 'dark' || v === 'light' ? v : null;
+          } catch (_) {
+            return null;
+          }
+        };
         var apply = function () {
           var root = document.documentElement;
-          var isDark = query.matches;
+          var stored = getStored();
+          var isDark = stored ? stored === 'dark' : query.matches;
           root.dataset.theme = isDark ? 'dark' : 'light';
           root.classList.toggle('dark', isDark);
           root.style.colorScheme = isDark ? 'dark' : 'light';
         };
         apply();
-        if (query.addEventListener) { query.addEventListener('change', apply); }
+        if (query.addEventListener) {
+          query.addEventListener('change', function () {
+            if (!getStored()) apply();
+          });
+        }
       })();
     </script>
     {% meta_tags %}
